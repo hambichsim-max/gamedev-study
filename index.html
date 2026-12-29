@@ -1,0 +1,2363 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한빛의 겜데브 공부장</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #EEF0F3;
+    --text: #111214;
+    --quiet: #5E646E;
+    --faint: #8C929C;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --green: #15803D;
+    --green-bg: #DCFCE7;
+    --red: #B91C1C;
+    --red-bg: #FEE2E2;
+    --amber: #B45309;
+    --amber-bg: #FEF3C7;
+    --blue: #1D4ED8;
+    --blue-bg: #DBEAFE;
+    --purple: #6D28D9;
+    --purple-bg: #EDE9FE;
+    --code-bg: #15171C;
+    --code-text: #ECEEF2;
+    --r-card: 20px;
+    --r-in: 12px;
+    --line: #DDE1E7;
+    --shadow-float: 0 8px 28px rgb(0 0 0 / .14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F4F5F7;
+      --quiet: #B0B5C0;
+      --faint: #7A808D;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --green: #4ADE80;
+      --green-bg: rgb(74 222 128 / .16);
+      --red: #F87171;
+      --red-bg: rgb(248 113 113 / .16);
+      --amber: #FBBF24;
+      --amber-bg: rgb(251 191 36 / .16);
+      --blue: #60A5FA;
+      --blue-bg: rgb(96 165 250 / .16);
+      --purple: #A78BFA;
+      --purple-bg: rgb(167 139 250 / .16);
+      --code-bg: #0C0E12;
+      --line: rgb(255 255 255 / .12);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--ground); color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all; overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100%;
+  }
+  button, input, textarea { font: inherit; color: inherit; appearance: none; -webkit-appearance: none; }
+  button { cursor: pointer; border: 0; background: none; padding: 0; transition: transform 120ms ease-out, opacity 120ms ease-out, background 150ms ease-out; }
+  button:active { transform: scale(.96); }
+  svg.glyph { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .app {
+    max-width: 820px; margin: 0 auto;
+    padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+    min-height: 100dvh;
+  }
+
+  /* Top stat bar (Duolingo-like minimal) */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .topbar-title { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+  .topbar-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--quiet); }
+  .stats-pills { display: flex; align-items: center; gap: 6px; }
+  .pill-stat {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--card); border-radius: 999px;
+    padding: 7px 11px; font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  }
+  .pill-stat.btn { background: var(--key); color: var(--on-key); }
+  .amber-txt { color: var(--amber); }
+  .blue-txt { color: var(--blue); }
+
+  /* Chips */
+  .chip-strip {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+    margin-bottom: 12px; scrollbar-width: none; min-width: 0;
+  }
+  .chip-strip::-webkit-scrollbar { display: none; }
+  .chip {
+    min-height: 38px; padding: 0 14px; border-radius: 999px;
+    background: var(--card); color: var(--quiet);
+    font-size: 13px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  }
+  .chip.active { background: var(--key); color: var(--on-key); }
+
+  /* Progress banner */
+  .stat-banner {
+    background: var(--card); border-radius: var(--r-card);
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .stat-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+  .stat-fig { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+  .stat-fig span { font-size: 14px; font-weight: 500; color: var(--quiet); margin-left: 3px; }
+  .stat-caption { font-size: 12.5px; color: var(--quiet); }
+  .bar-track { width: 100%; height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--green); transition: width 220ms ease-out; }
+
+  /* Review banner */
+  .review-bar {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    background: var(--amber-bg); border-radius: 16px; padding: 12px 15px;
+    margin-bottom: 14px; min-height: 48px; text-align: left;
+  }
+  .review-bar-main { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; }
+  .review-bar-main svg { color: var(--amber); }
+  .review-bar-sub { font-size: 12px; color: var(--amber); font-weight: 700; }
+
+  /* Duolingo-style Vertical Roadmap Path */
+  .stage-banner {
+    background: var(--card); border-radius: 16px;
+    padding: 13px 16px; margin: 18px 0 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .stage-banner-title { margin: 0; font-size: 15px; font-weight: 700; }
+  .stage-banner-sub { margin: 2px 0 0; font-size: 12px; color: var(--quiet); }
+  .stage-badge {
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; background: var(--fill); color: var(--quiet);
+  }
+  .stage-badge.done { background: var(--green-bg); color: var(--green); }
+
+  .path {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 8px 0 10px; position: relative; gap: 16px;
+  }
+  .path-item {
+    display: flex; flex-direction: column; align-items: center;
+    position: relative; width: 100%;
+  }
+  .path-node-wrap {
+    display: flex; flex-direction: column; align-items: center;
+    transition: transform 120ms ease-out;
+    max-width: 240px; text-align: center;
+  }
+  .path-item.left .path-node-wrap { transform: translateX(-34px); }
+  .path-item.right .path-node-wrap { transform: translateX(34px); }
+  @media (min-width: 600px) {
+    .path-item.left .path-node-wrap { transform: translateX(-52px); }
+    .path-item.right .path-node-wrap { transform: translateX(52px); }
+  }
+  .node-btn {
+    width: 68px; height: 68px; border-radius: 50%;
+    background: var(--card); color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 5px 0 var(--line);
+    position: relative; font-weight: 700; font-size: 13px;
+  }
+  .node-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--line); }
+  .node-btn.done {
+    background: var(--green); color: #FFFFFF;
+    box-shadow: 0 5px 0 #0f612d;
+  }
+  .node-btn.next {
+    background: var(--key); color: var(--on-key);
+    box-shadow: 0 5px 0 var(--quiet);
+  }
+  .node-tag {
+    position: absolute; top: -10px;
+    background: var(--amber); color: #111214;
+    font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .node-title {
+    margin: 9px 0 2px; font-size: 13.5px; font-weight: 700; line-height: 1.3;
+  }
+  .node-meta {
+    margin: 0; font-size: 11.5px; color: var(--quiet);
+    display: flex; align-items: center; gap: 5px; justify-content: center;
+  }
+  .mini-tag {
+    font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+    background: var(--fill); color: var(--quiet);
+  }
+  .mini-tag.blue { background: var(--blue-bg); color: var(--blue); }
+  .mini-tag.amber { background: var(--amber-bg); color: var(--amber); }
+
+  /* Card */
+  .card { background: var(--card); border-radius: var(--r-card); padding: 18px; min-width: 0; }
+
+  /* Compare box (vs) */
+  .compare-box {
+    margin-top: 12px; background: var(--fill);
+    border-radius: var(--r-in); padding: 12px 14px;
+  }
+  .compare-head {
+    font-size: 12px; font-weight: 800; color: var(--blue);
+    margin: 0 0 8px; display: flex; align-items: center; gap: 5px;
+  }
+  .compare-item { margin-bottom: 8px; font-size: 13.5px; line-height: 1.5; }
+  .compare-item:last-child { margin-bottom: 0; }
+  .compare-item b { color: var(--text); display: block; margin-bottom: 2px; }
+  .compare-item span { color: var(--quiet); }
+
+  pre.code {
+    margin: 10px 0 0; padding: 14px; border-radius: var(--r-in);
+    background: var(--code-bg); color: var(--code-text);
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px; line-height: 1.55; overflow-x: auto; white-space: pre;
+  }
+
+  /* Study Session */
+  .study-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .icon-btn {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--card);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .study-prog { flex: 1; min-width: 0; }
+  .study-prog-text { font-size: 12px; color: var(--quiet); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .concept-title { margin: 8px 0 12px; font-size: 22px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+  .concept-block { margin-bottom: 16px; }
+  .concept-block h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+  .concept-block p { margin: 0; font-size: 15px; line-height: 1.65; }
+
+  .tag {
+    display: inline-flex; align-items: center; padding: 2px 8px;
+    border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: var(--fill); color: var(--quiet);
+  }
+  .tag.blue { background: var(--blue-bg); color: var(--blue); }
+  .tag.purple { background: var(--purple-bg); color: var(--purple); }
+  .tag.green { background: var(--green-bg); color: var(--green); }
+  .tag.amber { background: var(--amber-bg); color: var(--amber); }
+
+  /* Quiz */
+  .q-kind {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: var(--fill); color: var(--quiet); margin-bottom: 10px;
+  }
+  .q-kind.review { background: var(--amber-bg); color: var(--amber); }
+  .q-kind.code { background: var(--blue-bg); color: var(--blue); }
+  .q-kind.retry { background: var(--red-bg); color: var(--red); }
+  .q-prompt { margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.45; text-wrap: balance; }
+  .q-sub { margin: 0 0 12px; font-size: 13.5px; color: var(--quiet); }
+  .options { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+  .opt-btn {
+    width: 100%; min-height: 52px; text-align: left; padding: 12px 15px;
+    border-radius: 14px; background: var(--fill); font-size: 15px; font-weight: 500;
+    line-height: 1.4; display: flex; align-items: flex-start; gap: 10px;
+    box-shadow: 0 3px 0 var(--line);
+  }
+  .opt-btn:active { transform: translateY(2px); box-shadow: none; }
+  .opt-num {
+    width: 24px; height: 24px; border-radius: 999px; background: var(--card); color: var(--quiet);
+    font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .opt-btn.selected { background: var(--key); color: var(--on-key); box-shadow: 0 3px 0 var(--quiet); }
+  .opt-btn.selected .opt-num { background: rgb(255 255 255 / .22); color: inherit; }
+  .opt-btn.correct { background: var(--green-bg); color: var(--green); box-shadow: none; }
+  .opt-btn.correct .opt-num { background: var(--green); color: #fff; }
+  .opt-btn.wrong { background: var(--red-bg); color: var(--red); box-shadow: none; }
+  .opt-btn.wrong .opt-num { background: var(--red); color: #fff; }
+
+  /* Code Editor */
+  .editor-wrap { margin-top: 12px; border-radius: 14px; overflow: hidden; background: var(--code-bg); }
+  .editor-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; font-size: 12px; color: #9CA3AF; background: rgb(255 255 255 / .05);
+  }
+  .editor-area {
+    width: 100%; min-height: 132px; padding: 12px 14px; border: 0; outline: none;
+    background: transparent; color: var(--code-text);
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13.5px; line-height: 1.6; resize: vertical; tab-size: 2;
+  }
+  .editor-area:focus { box-shadow: inset 0 0 0 2px #60A5FA; }
+  .sym-bar {
+    display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px 10px;
+    scrollbar-width: none; background: rgb(255 255 255 / .04);
+  }
+  .sym-bar::-webkit-scrollbar { display: none; }
+  .sym-btn {
+    min-width: 38px; height: 36px; padding: 0 10px; border-radius: 8px;
+    background: rgb(255 255 255 / .12); color: #F3F4F6;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; flex-shrink: 0;
+  }
+  .html-preview-wrap { margin-top: 10px; border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+  .preview-label { font-size: 11px; font-weight: 600; color: var(--quiet); background: var(--fill); padding: 6px 12px; }
+  .html-preview { width: 100%; height: 140px; border: 0; background: #FFFFFF; display: block; }
+  .hint-box { margin-top: 10px; padding: 11px 13px; border-radius: 12px; background: var(--fill); font-size: 13px; line-height: 1.5; color: var(--quiet); }
+
+  .feedback { margin-top: 14px; padding: 14px; border-radius: 14px; font-size: 14px; line-height: 1.55; }
+  .feedback.ok { background: var(--green-bg); }
+  .feedback.bad { background: var(--red-bg); }
+  .feedback b { display: block; margin-bottom: 4px; font-size: 14px; }
+  .feedback.ok b { color: var(--green); }
+  .feedback.bad b { color: var(--red); }
+  .checklist { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+  .checklist li { display: flex; align-items: center; gap: 6px; }
+  .chk-ok { color: var(--green); font-weight: 700; }
+  .chk-no { color: var(--red); font-weight: 700; }
+
+  .btn-main {
+    width: 100%; min-height: 50px; border-radius: 14px;
+    background: var(--key); color: var(--on-key); font-size: 15px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px;
+    box-shadow: 0 3px 0 var(--quiet);
+  }
+  .btn-main:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+  .btn-sub {
+    width: 100%; min-height: 44px; border-radius: 12px;
+    background: var(--fill); color: var(--text); font-size: 13.5px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px;
+  }
+  .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+  .btn-row > button { flex: 1; margin-top: 0; }
+
+  /* Glossary & VS */
+  .search-box { position: relative; margin-bottom: 12px; }
+  .search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--quiet); pointer-events: none; }
+  .search-input {
+    width: 100%; min-height: 46px; border: 0; border-radius: 14px;
+    background: var(--card); padding: 0 14px 0 42px; font-size: 15px; outline: none;
+  }
+  .search-input::placeholder { color: var(--faint); }
+  .search-input:focus { box-shadow: 0 0 0 2px var(--key); }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .term-card { background: var(--card); border-radius: 16px; padding: 14px 16px; text-align: left; }
+  .term-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .term-name { margin: 0; font-size: 15.5px; font-weight: 700; }
+  .term-kr { font-size: 12.5px; color: var(--quiet); margin: 2px 0 0; }
+  .term-desc { margin: 8px 0 0; font-size: 14px; line-height: 1.5; }
+  .term-ex { margin: 6px 0 0; font-size: 12.5px; color: var(--quiet); }
+
+  .vs-title { display: flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 700; margin: 0 0 6px; }
+  .vs-pill { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--blue-bg); color: var(--blue); }
+
+  .flashcard {
+    background: var(--card); border-radius: var(--r-card); padding: 28px 20px;
+    min-height: 220px; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; width: 100%;
+  }
+  .flash-term { margin: 0; font-size: 24px; font-weight: 700; }
+  .flash-sub { margin: 8px 0 0; font-size: 14px; color: var(--quiet); }
+  .flash-def { margin: 12px 0 0; font-size: 15px; line-height: 1.6; max-width: 520px; }
+  .flash-ex { margin: 10px 0 0; font-size: 13px; color: var(--quiet); background: var(--fill); padding: 8px 12px; border-radius: 10px; }
+
+  .empty { background: var(--card); border-radius: var(--r-card); padding: 26px 20px; text-align: center; color: var(--quiet); font-size: 14px; }
+  .empty b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+
+  .summary-fig { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; margin: 4px 0; }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
+  .summary-cell { background: var(--fill); border-radius: var(--r-in); padding: 12px; text-align: center; }
+  .summary-cell b { display: block; font-size: 20px; }
+  .summary-cell span { font-size: 12px; color: var(--quiet); }
+
+  /* Fixed 3-tab bottom navigation */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--card); padding: 6px 12px calc(8px + env(safe-area-inset-bottom));
+    display: flex; justify-content: center; box-shadow: 0 -4px 20px rgb(0 0 0 / .06); z-index: 20;
+  }
+  .bottom-nav-inner {
+    width: 100%; max-width: 560px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  }
+  .nav-btn {
+    min-height: 52px; border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; font-size: 12px; font-weight: 600; color: var(--quiet); position: relative;
+  }
+  .nav-btn.active { color: var(--text); background: var(--fill); }
+  .nav-dot {
+    position: absolute; top: 6px; right: calc(50% - 22px);
+    min-width: 16px; height: 16px; border-radius: 999px;
+    background: var(--amber); color: #111214; font-size: 10px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); background: var(--key); color: var(--on-key);
+    padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    box-shadow: var(--shadow-float); z-index: 50; opacity: 0; pointer-events: none;
+    transition: opacity 160ms ease-out; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+</style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="겜데브공부장">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23111214'/%3E%3Ctext x='90' y='118' font-size='90' text-anchor='middle'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111214'/%3E%3Ctext x='50' y='67' font-size='52' text-anchor='middle'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="glyph-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="glyph-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="glyph-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="glyph-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="glyph-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="glyph-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-1 2-2.5 3.5-3 3.5 0-3-1.5-5-3-6.5C8 6 5 9.5 5 15c0 4 3 7 7 7z"/></symbol>
+  <symbol id="glyph-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+</svg>
+<div class="app" id="app"></div>
+
+<nav class="bottom-nav" id="bottom-nav" aria-label="학습 탭">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn" data-tab="school">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg>
+      <span>학교 공부</span>
+      <span class="nav-dot" id="nav-review-dot" hidden></span>
+    </button>
+    <button class="nav-btn" data-tab="design">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-target"></use></svg>
+      <span>게임 기획</span>
+    </button>
+    <button class="nav-btn" data-tab="terms">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg>
+      <span>용어 학습</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// C# 기초 → 실전 → Unity 게임 제작 (20레슨, 총 60+문제)
+window.CSHARP_LESSONS = [
+  // ---- 기초 (1~4) ----
+  {
+    id: 'cs1', track: 'school', sub: 'C#', level: '기초', badge: 'C# 1',
+    title: '변수와 자료형: 메모리 칸 만들기', est: '6분',
+    concepts: [
+      {
+        h: 'C#은 자료형을 먼저 적고 세미콜론(;)으로 끝낸다',
+        p: 'int(정수), float(소수, 끝에 f), double(정밀 소수), string(문자열, 큰따옴표), char(문자 1개, 작은따옴표), bool(true/false)이 기본 6종입니다. var는 대입되는 값으로 타입을 자동 추론하지만 지역 변수에만 씁니다.',
+        code: `int hp = 100;\nfloat speed = 5.5f;\ndouble pi = 3.141592;\nstring name = "Hero";\nchar rank = 'S';\nbool isAlive = true;`,
+        compare: [
+          ['int vs float', 'int는 10, -3 같은 정수만, float는 3.5f처럼 소수를 담습니다. float 리터럴 끝의 f는 필수입니다.'],
+          ['string vs char', 'string은 "ABC"(큰따옴표), char는 \'A\'(작은따옴표, 딱 1글자)입니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'cs1_q1', kind: 'mc',
+        prompt: '컴파일 오류가 나는 변수 선언은?',
+        options: ['int count = 0;', 'float jumpPower = 8.5;', 'char key = \'E\';', 'bool isGrounded = true;'],
+        answer: 1,
+        explain: '8.5는 double로 취급되므로 float 변수에 넣으려면 8.5f라고 써야 합니다.'
+      },
+      {
+        id: 'cs1_c1', kind: 'code', lang: 'csharp',
+        prompt: '직접 작성: int hp = 100; 과 float speed = 4.5f; 두 줄을 작성하세요.',
+        starter: '', placeholder: 'int hp = 100;\nfloat speed = 4.5f;',
+        hint: 'float 값 뒤에 f, 각 줄 끝에 ; 를 잊지 마세요.',
+        solution: `int hp = 100;\nfloat speed = 4.5f;`,
+        checks: [
+          { label: 'int hp = 100;', re: /\bint\s+hp\s*=\s*100\s*;/ },
+          { label: 'float speed = 4.5f;', re: /\bfloat\s+speed\s*=\s*4\.5[fF]\s*;/ }
+        ],
+        explain: '정수·실수 선언 패턴은 모든 게임 수치 코드의 출발점입니다.'
+      },
+      {
+        id: 'cs1_c2', kind: 'code', lang: 'csharp',
+        prompt: '직접 작성: string tag에 "Enemy", bool isAlive에 true를 선언하세요.',
+        starter: '', placeholder: 'string tag = "Enemy";\nbool isAlive = true;',
+        hint: '문자열은 큰따옴표("), 불리언은 true/false 소문자입니다.',
+        solution: `string tag = "Enemy";\nbool isAlive = true;`,
+        checks: [
+          { label: 'string tag = "Enemy";', re: /\bstring\s+tag\s*=\s*"Enemy"\s*;/ },
+          { label: 'bool isAlive = true;', re: /\bbool\s+isAlive\s*=\s*true\s*;/ }
+        ],
+        explain: '태그 비교와 생존 플래그는 전투 코드에서 매 프레임 쓰입니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs2', track: 'school', sub: 'C#', level: '기초', badge: 'C# 2',
+    title: '연산자 · 형변환 · 문자열 보간', est: '6분',
+    concepts: [
+      {
+        h: '정수 나눗셈 함정과 $"..." 보간',
+        p: 'int / int 결과는 소수점이 버려집니다(5 / 2 == 2). 실수 비율(예: 체력바 hp / maxHp)을 구할 때는 반드시 한쪽을 (float)로 형변환해야 합니다. 출력할 때는 $"HP: {hp}" 문자열 보간이 가장 깔끔합니다.',
+        code: `float ratio = (float)hp / maxHp;\nint rem = 10 % 3;            // 1\nscore += 50;\nstring ui = $"HP: {hp}/{maxHp}";`,
+        compare: [
+          ['= vs ==', '= 는 값 대입(저장), == 는 동등 비교(true/false)입니다.'],
+          ['"HP:" + hp vs $"HP:{hp}"', '문자열 보간($"...")은 + 덧셈보다 읽기 쉽고 실수가 적습니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'cs2_q1', kind: 'mc',
+        prompt: 'int hp = 50; int maxHp = 100; 일 때 float r = hp / maxHp; 의 값은?',
+        options: ['0f', '0.5f', '1f', '컴파일 오류'],
+        answer: 0,
+        explain: '대입하기 전에 int / int가 먼저 계산되어 0이 되고, 그 0이 float 0f로 들어갑니다. (float)hp / maxHp 로 써야 0.5f가 됩니다.'
+      },
+      {
+        id: 'cs2_c1', kind: 'code', lang: 'csharp',
+        prompt: '체력 비율 ratio를 소수점으로 정확히 구하는 한 줄을 작성하세요. (hp, maxHp는 int 변수)',
+        starter: 'float ratio = ', placeholder: 'float ratio = (float)hp / maxHp;',
+        hint: 'hp 앞에 (float)를 붙여 실수 나눗셈이 되게 하세요.',
+        solution: `float ratio = (float)hp / maxHp;`,
+        checks: [
+          { label: 'float ratio =', re: /\bfloat\s+ratio\s*=/ },
+          { label: '(float) 형변환 사용', re: /\(\s*float\s*\)\s*hp\s*\/\s*maxHp|hp\s*\/\s*\(\s*float\s*\)\s*maxHp/ },
+          { label: '세미콜론(;)', re: /;\s*$/ }
+        ],
+        explain: 'UI 체력바 Fill Amount 계산에서 가장 자주 나는 0 버그를 막는 한 줄입니다.'
+      },
+      {
+        id: 'cs2_c2', kind: 'code', lang: 'csharp',
+        prompt: '문자열 보간($)을 써서 msg 변수에 "Score: {score}" 형태를 저장하세요.',
+        starter: '', placeholder: 'string msg = $"Score: {score}";',
+        hint: '따옴표 앞에 $ 를 붙이고 변수를 { } 로 감쌉니다.',
+        solution: `string msg = $"Score: {score}";`,
+        checks: [
+          { label: 'string msg = $', re: /\bstring\s+msg\s*=\s*\$/ },
+          { label: '{score} 보간 포함', re: /\{score\}/ },
+          { label: '세미콜론(;)', re: /;\s*$/ }
+        ],
+        explain: 'Unity UI 텍스트 갱신 시 가장 많이 쓰는 패턴입니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs3', track: 'school', sub: 'C#', level: '기초', badge: 'C# 3',
+    title: '조건문 if / else / switch · 삼항', est: '6분',
+    concepts: [
+      {
+        h: '게임 규칙을 코드로 번역하기',
+        p: 'if / else if / else는 범위 판정에, switch는 고정 상태(State/Enum) 분기에, 삼항 연산자(조건 ? 참값 : 거짓값)는 짧은 값 선택에 씁니다.',
+        code: `if (hp <= 0) Die();\nelse if (hp < 30) WarnLowHp();\n\nstring label = isClear ? "WIN" : "RETRY";`,
+        compare: [
+          ['&& vs ||', '&&는 둘 다 참, ||는 하나만 참이어도 참입니다.'],
+          ['if vs 삼항(?:)', '긴 로직은 if, 단순 값 두 개 중 선택은 삼항 연산자가 간결합니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'cs3_q1', kind: 'mc',
+        prompt: '공격 가능 조건: 스태미나가 10 이상이고(>=) 기절 상태가 아닐 때(!isStunned)',
+        options: ['stamina >= 10 || !isStunned', 'stamina >= 10 && !isStunned', 'stamina > 10 && isStunned', 'stamina = 10 && !isStunned'],
+        answer: 1,
+        explain: '두 조건을 모두 만족해야 하므로 &&, 기절 아님은 !isStunned 입니다.'
+      },
+      {
+        id: 'cs3_c1', kind: 'code', lang: 'csharp',
+        prompt: 'hp가 0 이하이면 Die(); 를 호출하고, 그렇지 않으면 Debug.Log("Alive"); 를 실행하는 if/else를 작성하세요.',
+        starter: '', placeholder: 'if (hp <= 0) {\n    Die();\n} else {\n    Debug.Log("Alive");\n}',
+        hint: 'if (hp <= 0) { Die(); } else { Debug.Log("Alive"); } 구조입니다.',
+        solution: `if (hp <= 0) {\n    Die();\n} else {\n    Debug.Log("Alive");\n}`,
+        checks: [
+          { label: 'if (hp <= 0)', re: /if\s*\(\s*hp\s*<=\s*0\s*\)/ },
+          { label: 'Die(); 호출', re: /Die\s*\(\s*\)\s*;/ },
+          { label: 'else 블록', re: /\belse\s*\{[\s\S]*Debug\.Log\s*\(\s*"Alive"\s*\)\s*;/ }
+        ],
+        explain: '조건 판정과 사망 처리의 가장 기본 틀입니다.'
+      },
+      {
+        id: 'cs3_c2', kind: 'code', lang: 'csharp',
+        prompt: '삼항 연산자(?:)로 isAlive가 true면 "ON", false면 "OFF"를 state 문자열 변수에 넣으세요.',
+        starter: '', placeholder: 'string state = isAlive ? "ON" : "OFF";',
+        hint: '조건 ? 참값 : 거짓값 순서입니다.',
+        solution: `string state = isAlive ? "ON" : "OFF";`,
+        checks: [
+          { label: 'isAlive ? "ON" : "OFF"', re: /isAlive\s*\?\s*"ON"\s*:\s*"OFF"\s*;/ }
+        ],
+        explain: '간단한 텍스트 토글이나 값 보정에 매우 유용합니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs4', track: 'school', sub: 'C#', level: '기초', badge: 'C# 4',
+    title: '반복문 for / while / foreach', est: '6분',
+    concepts: [
+      {
+        h: '반복·탐색·누적 계산',
+        p: 'for는 인덱스 제어(스폰, 2중 격자 맵), while은 조건 대기(재시도, 코루틴 루프), foreach는 컬렉션 순회에 씁니다. break는 완전 탈출, continue는 이번 회차만 건너뜁니다.',
+        code: `int sum = 0;\nfor (int i = 1; i <= 5; i++) {\n    sum += i; // 15\n}\nforeach (Enemy e in enemies) {\n    if (e == null) continue;\n    e.ResetState();\n}`,
+        compare: [
+          ['break vs continue', 'break는 반복문 끝으로 즉시 나가고, continue는 다음 i로 넘어갑니다.'],
+          ['for vs foreach', 'foreach 안에서는 컬렉션에 Add/Remove를 하면 예외가 납니다. 수정/삭제할 땐 뒤에서 앞으로 도는 for문을 씁니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'cs4_q1', kind: 'mc',
+        prompt: 'List를 순회하면서 조건에 맞는 원소를 안전하게 RemoveAt 하려면?',
+        options: ['foreach문 사용', '0부터 올라가는 for문', 'Count - 1부터 0으로 내려오는 역순 for문', 'while(true) 사용'],
+        answer: 2,
+        explain: '뒤에서 앞으로 지워야 남은 앞쪽 인덱스가 밀리지 않아 누락·오류가 없습니다.'
+      },
+      {
+        id: 'cs4_c1', kind: 'code', lang: 'csharp',
+        prompt: '0부터 count - 1까지 반복하며 SpawnEnemy(i); 를 호출하는 for문을 작성하세요.',
+        starter: '', placeholder: 'for (int i = 0; i < count; i++) {\n    SpawnEnemy(i);\n}',
+        hint: 'i = 0; i < count; i++ 세 부분을 채우세요.',
+        solution: `for (int i = 0; i < count; i++) {\n    SpawnEnemy(i);\n}`,
+        checks: [
+          { label: 'for (int i = 0; i < count; i++)', re: /for\s*\(\s*int\s+i\s*=\s*0\s*;\s*i\s*<\s*count\s*;\s*i\+\+\s*\)/ },
+          { label: 'SpawnEnemy(i); 호출', re: /SpawnEnemy\s*\(\s*i\s*\)\s*;/ }
+        ],
+        explain: '웨이브 몬스터 스폰 로직의 원형입니다.'
+      },
+      {
+        id: 'cs4_c2', kind: 'code', lang: 'csharp',
+        prompt: 'enemies 리스트의 각 Enemy e에 대해 e.TakeDamage(10); 을 호출하는 foreach문을 작성하세요.',
+        starter: '', placeholder: 'foreach (Enemy e in enemies) {\n    e.TakeDamage(10);\n}',
+        hint: 'foreach (타입 변수 in 컬렉션) { ... } 구조입니다.',
+        solution: `foreach (Enemy e in enemies) {\n    e.TakeDamage(10);\n}`,
+        checks: [
+          { label: 'foreach (Enemy e in enemies)', re: /foreach\s*\(\s*(?:Enemy|var)\s+e\s+in\s+enemies\s*\)/ },
+          { label: 'e.TakeDamage(10);', re: /e\.TakeDamage\s*\(\s*10\s*\)\s*;/ }
+        ],
+        explain: '광역 스킬(범위 내 모든 적 피해)을 구현할 때 자주 씁니다.'
+      }
+    ]
+  },
+
+  // ---- 초중급 (5~9) ----
+  {
+    id: 'cs5', track: 'school', sub: 'C#', level: '초중급', badge: 'C# 5',
+    title: '배열 · List<T> · Dictionary', est: '7분',
+    concepts: [
+      {
+        h: '게임 데이터를 담는 3대 컬렉션',
+        p: 'Array는 크기 고정, List<T>는 순서 있는 가변 목록, Dictionary<K, V>는 키(이름/ID)로 값을 O(1)에 찾는 사전입니다. 없는 키를 바로 꺼내면 에러가 나므로 TryGetValue()를 쓰는 것이 안전합니다.',
+        code: `List<string> bag = new List<string>();\nbag.Add("Potion");\n\nDictionary<string, int> items = new Dictionary<string, int>();\nitems["Potion"] = 3;\nif (items.TryGetValue("Potion", out int qty)) { /* 사용 */ }`,
+        compare: [
+          ['.Length vs .Count', '배열은 .Length, List와 Dictionary는 .Count 입니다.'],
+          ['List vs Dictionary', '인덱스(0,1,2)로 순서대로 돌 땐 List, ID나 이름으로 즉시 조회할 땐 Dictionary가 훨씬 빠릅니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'cs5_q1', kind: 'mc',
+        prompt: 'Dictionary에서 키가 없을 때 예외(KeyNotFoundException) 없이 안전하게 값을 꺼내는 메서드는?',
+        options: ['Get()', 'Find()', 'TryGetValue()', 'Pop()'],
+        answer: 2,
+        explain: 'TryGetValue(key, out value)는 존재 여부를 bool로 반환해 안전합니다.'
+      },
+      {
+        id: 'cs5_c1', kind: 'code', lang: 'csharp',
+        prompt: 'string을 담는 List<string> 변수 inventory를 new로 생성하고 "Sword"를 Add하는 두 줄을 작성하세요.',
+        starter: '', placeholder: 'List<string> inventory = new List<string>();\ninventory.Add("Sword");',
+        hint: '제네릭 <string>과 생성자 () 를 빠뜨리지 마세요.',
+        solution: `List<string> inventory = new List<string>();\ninventory.Add("Sword");`,
+        checks: [
+          { label: 'List<string> inventory 생성', re: /List\s*<\s*string\s*>\s*inventory\s*=\s*new\s+List\s*<\s*string\s*>\s*\(\s*\)\s*;/ },
+          { label: 'inventory.Add("Sword");', re: /inventory\.Add\s*\(\s*"Sword"\s*\)\s*;/ }
+        ],
+        explain: '인벤토리·버프 목록·스폰 리스트의 기본 구조입니다.'
+      },
+      {
+        id: 'cs5_c2', kind: 'code', lang: 'csharp',
+        prompt: 'items Dictionary에서 "Potion" 키의 값을 TryGetValue로 qty 변수에 안전하게 꺼내는 if문을 작성하세요.',
+        starter: '', placeholder: 'if (items.TryGetValue("Potion", out int qty)) {\n    \n}',
+        hint: 'if (items.TryGetValue("Potion", out int qty)) { } 형태입니다.',
+        solution: `if (items.TryGetValue("Potion", out int qty)) {\n    Debug.Log(qty);\n}`,
+        checks: [
+          { label: 'items.TryGetValue("Potion", out int qty)', re: /items\.TryGetValue\s*\(\s*"Potion"\s*,\s*out\s+(?:int\s+)?qty\s*\)/ }
+        ],
+        explain: '아이템 ID 조회 시 크래시를 예방하는 실무 정석 패턴입니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs6', track: 'school', sub: 'C#', level: '초중급', badge: 'C# 6',
+    title: 'enum(열거형)과 상태 관리', est: '5분',
+    concepts: [
+      {
+        h: '매직 넘버(0, 1, 2) 대신 이름 붙은 상수',
+        p: 'state == 2라고 적으면 2가 공격인지 사망인지 헷갈립니다. enum을 쓰면 GameState.Playing, EnemyState.Attack처럼 읽기 쉽고 switch와 궁합이 완벽합니다.',
+        code: `public enum EnemyState { Idle, Chase, Attack, Dead }\nEnemyState state = EnemyState.Idle;`
+      }
+    ],
+    questions: [
+      {
+        id: 'cs6_c1', kind: 'code', lang: 'csharp',
+        prompt: 'Idle, Run, Jump 3가지 상태를 가진 public enum PlayerState를 직접 선언하세요.',
+        starter: '', placeholder: 'public enum PlayerState { Idle, Run, Jump }',
+        hint: 'public enum 이름 { 항목1, 항목2, 항목3 } 형식입니다. (끝에 ; 없어도 됨)',
+        solution: `public enum PlayerState { Idle, Run, Jump }`,
+        checks: [
+          { label: 'public enum PlayerState', re: /\bpublic\s+enum\s+PlayerState\b/ },
+          { label: 'Idle, Run, Jump 포함', re: /\{[\s\S]*Idle[\s\S]*Run[\s\S]*Jump[\s\S]*\}/ }
+        ],
+        explain: '캐릭터 상태, 무기 종류, 아이템 등급 관리에 필수입니다.'
+      },
+      {
+        id: 'cs6_q1', kind: 'mc',
+        prompt: '숫자(0, 1, 2) 대신 enum을 쓰는 가장 큰 이유는?',
+        options: ['실행 속도가 100배 빨라져서', '가독성과 타입 안전성이 좋아져 버그가 줄어들어서', '메모리가 0바이트라서', 'Unity에서만 쓸 수 있어서'],
+        answer: 1,
+        explain: '의미 없는 숫자(매직 넘버)와 오타로 인한 버그를 컴파일 단계에서 막아 줍니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs7', track: 'school', sub: 'C#', level: '초중급', badge: 'C# 7',
+    title: '함수 · 매개변수 · 오버로딩 · out/ref', est: '7분',
+    concepts: [
+      {
+        h: '작고 재사용 가능한 단위로 쪼개기',
+        p: '반환값이 없으면 void, 있으면 return을 사용합니다. 오버로딩은 같은 이름 함수를 매개변수 구성만 다르게 여러 개 만드는 것입니다. ref는 기존 변수를 수정해 넘길 때, out은 함수 안에서 반드시 새 값을 채워 돌려줄 때 씁니다.',
+        code: `int CalcDamage(int atk, int def) {\n    int dmg = atk - def;\n    return dmg < 1 ? 1 : dmg; // 최소 데미지 1\n}`
+      }
+    ],
+    questions: [
+      {
+        id: 'cs7_q1', kind: 'mc',
+        prompt: 'Physics.Raycast(ray, out RaycastHit hit) 처럼 함수 안에서 값을 채워 돌려줄 때 쓰는 키워드는?',
+        options: ['ref', 'out', 'in', 'new'],
+        answer: 1,
+        explain: 'out 매개변수는 호출 전 초기화가 필요 없고 함수 내부에서 반드시 할당해야 합니다.'
+      },
+      {
+        id: 'cs7_c1', kind: 'code', lang: 'csharp',
+        prompt: 'atk와 def를 받아 최소 1 이상의 데미지를 반환하는 int CalcDamage(int atk, int def) 함수를 작성하세요.',
+        starter: 'int CalcDamage(int atk, int def) {\n    int dmg = atk - def;\n    \n}',
+        hint: 'if (dmg < 1) return 1; return dmg; 또는 Math.Max를 사용하세요.',
+        solution: `int CalcDamage(int atk, int def) {\n    int dmg = atk - def;\n    if (dmg < 1) return 1;\n    return dmg;\n}`,
+        checks: [
+          { label: 'int CalcDamage(int atk, int def)', re: /int\s+CalcDamage\s*\(\s*int\s+atk\s*,\s*int\s+def\s*\)/ },
+          { label: 'dmg < 1 최소값 방어 로직', re: /dmg\s*<\s*1|Math\.Max|Mathf\.Max/ },
+          { label: 'return 반환문', re: /\breturn\b/ }
+        ],
+        explain: '방어력이 공격력보다 높아도 체력이 오히려 회복되는(-데미지) 버그를 막는 실전 함수입니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs8', track: 'school', sub: 'C#', level: '초중급', badge: 'C# 8',
+    title: '클래스 · 객체 · 생성자 · static', est: '7분',
+    concepts: [
+      {
+        h: '인스턴스 멤버 vs static 멤버',
+        p: '일반 필드는 객체마다 따로 가집니다(슬라임 A의 hp, 슬라임 B의 hp). 반면 static 필드는 클래스 전체가 딱 하나만 공유합니다(전체 처치 수, GameManager.Instance).',
+        code: `public class Enemy {\n    public static int TotalCount;\n    public int hp;\n    public Enemy(int hp) {\n        this.hp = hp;\n        TotalCount++;\n    }\n}`
+      }
+    ],
+    questions: [
+      {
+        id: 'cs8_q1', kind: 'mc',
+        prompt: 'Enemy 객체를 3번 new로 생성했을 때 static int TotalCount의 값은?',
+        options: ['0', '1', '3', '에러'],
+        answer: 2,
+        explain: 'static 변수는 모든 인스턴스가 하나를 공유하므로 생성자가 3번 돌며 3이 됩니다.'
+      },
+      {
+        id: 'cs8_c1', kind: 'code', lang: 'csharp',
+        prompt: 'hp를 받아 this.hp = hp; 로 초기화하는 public Enemy(int hp) 생성자를 작성하세요.',
+        starter: 'public class Enemy {\n    public int hp;\n    \n}',
+        hint: '생성자는 클래스 이름과 같고 반환 타입(void 포함)이 없습니다.',
+        solution: `public class Enemy {\n    public int hp;\n    public Enemy(int hp) {\n        this.hp = hp;\n    }\n}`,
+        checks: [
+          { label: 'public Enemy(int hp)', re: /public\s+Enemy\s*\(\s*int\s+hp\s*\)/ },
+          { label: 'this.hp = hp;', re: /this\.hp\s*=\s*hp\s*;/ }
+        ],
+        explain: '매개변수 이름과 필드 이름이 같을 때 this. 로 내 필드를 구분합니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs9', track: 'school', sub: 'C#', level: '초중급', badge: 'C# 9',
+    title: '접근 제한자 · 캡슐화 · 프로퍼티', est: '6분',
+    concepts: [
+      {
+        h: 'public 남발하지 않기',
+        p: '필드는 private(또는 Unity 인스펙터 노출이 필요하면 [SerializeField] private)으로 숨기고, 외부에는 프로퍼티 { get; private set; }로 공개하면 누가 어디서 값을 망가뜨리는지 바로 추적됩니다.',
+        code: `[SerializeField] private int maxHp = 100;\npublic int Hp { get; private set; }`
+      }
+    ],
+    questions: [
+      {
+        id: 'cs9_c1', kind: 'code', lang: 'csharp',
+        prompt: '외부는 읽기만, 내부만 수정할 수 있는 public int Score 프로퍼티를 작성하세요.',
+        starter: '', placeholder: 'public int Score { get; private set; }',
+        hint: 'get; private set; 패턴을 사용하세요.',
+        solution: `public int Score { get; private set; }`,
+        checks: [
+          { label: 'public int Score { get; private set; }', re: /public\s+int\s+Score\s*\{\s*get\s*;\s*private\s+set\s*;\s*\}/ }
+        ],
+        explain: '게임 매니저의 점수·체력·재화 관리에서 가장 안전한 표준 형태입니다.'
+      }
+    ]
+  },
+
+  // ---- 중급 (10~14) ----
+  {
+    id: 'cs10', track: 'school', sub: 'C#', level: '중급', badge: 'C# 10',
+    title: '상속 · 다형성 · 인터페이스', est: '7분',
+    concepts: [
+      {
+        h: '공통 기반은 상속, 능력 규약은 인터페이스',
+        p: '몬스터·상자·문처럼 종류는 다르지만 "데미지를 받을 수 있다"는 공통 능력이 필요하면 IDamageable 인터페이스로 묶습니다. 그러면 플레이어 공격 코드는 대상을 구분할 필요가 없습니다.',
+        code: `public interface IDamageable {\n    void TakeDamage(int dmg);\n}\npublic class Crate : IDamageable {\n    public void TakeDamage(int dmg) { /* 파괴 */ }\n}`,
+        compare: [
+          ['상속 vs 인터페이스', 'C# 클래스 상속은 1개만 가능(is-a), 인터페이스는 여러 개 동시 구현 가능(can-do).']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'cs10_c1', kind: 'code', lang: 'csharp',
+        prompt: 'void TakeDamage(int dmg); 메서드를 요구하는 public interface IDamageable을 작성하세요.',
+        starter: '', placeholder: 'public interface IDamageable {\n    void TakeDamage(int dmg);\n}',
+        hint: '인터페이스 안에는 구현 본문 { } 없이 세미콜론 ; 만 적습니다.',
+        solution: `public interface IDamageable {\n    void TakeDamage(int dmg);\n}`,
+        checks: [
+          { label: 'public interface IDamageable', re: /public\s+interface\s+IDamageable\b/ },
+          { label: 'void TakeDamage(int dmg);', re: /void\s+TakeDamage\s*\(\s*int\s+\w+\s*\)\s*;/ }
+        ],
+        explain: '인터페이스를 쓰면 총알·근접 공격 코드가 어떤 대상이든 한 줄로 처리할 수 있습니다.'
+      },
+      {
+        id: 'cs10_q1', kind: 'mc',
+        prompt: '부모의 virtual 메서드를 자식 클래스에서 덮어쓸 때 붙이는 키워드는?',
+        options: ['overload', 'override', 'sealed', 'static'],
+        answer: 1,
+        explain: 'virtual(부모) ↔ override(자식) 한 쌍이 다형성의 기본입니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs11', track: 'school', sub: 'C#', level: '중급', badge: 'C# 11',
+    title: 'struct(값) vs class(참조) · Null 안전', est: '7분',
+    concepts: [
+      {
+        h: '복사할 때 값이 복사되나, 주소가 복사되나',
+        p: 'struct(Vector3, int, float)는 대입 시 값 자체가 복사됩니다. class(Player, Enemy)는 주소(참조)만 복사되므로 한쪽을 바꾸면 다른 쪽도 바뀝니다. null 안전 연산자 ?. 와 ?? 로 크래시를 막습니다.',
+        code: `target?.TakeDamage(10);          // null이면 호출 생략\nstring n = userName ?? "Guest";  // null이면 기본값`,
+        compare: [
+          ['?. vs ??', '?. 는 앞이 null이면 뒤 접근/호출을 건너뛰고, ?? 는 앞이 null일 때 대신 쓸 기본값을 돌려줍니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'cs11_c1', kind: 'code', lang: 'csharp',
+        prompt: 'null 조건 연산자(?.)를 써서 target이 null이 아닐 때만 TakeDamage(10); 을 호출하세요.',
+        starter: '', placeholder: 'target?.TakeDamage(10);',
+        hint: 'target 뒤에 ?. 를 붙이면 됩니다.',
+        solution: `target?.TakeDamage(10);`,
+        checks: [
+          { label: 'target?.TakeDamage(10);', re: /target\?\.TakeDamage\s*\(\s*10\s*\)\s*;/ }
+        ],
+        explain: 'NullReferenceException을 막는 가장 간결한 C# 문법입니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs12', track: 'school', sub: 'C#', level: '중급', badge: 'C# 12',
+    title: '델리게이트 · 이벤트 · 람다식', est: '8분',
+    concepts: [
+      {
+        h: 'UI가 플레이어를 계속 감시하지 않게 하는 Observer 패턴',
+        p: '체력이 바뀔 때 Player가 UI를 직접 알 필요 없이 event Action<int> OnHpChanged; 를 발행하면, 체력바 UI가 += 로 구독만 해 두면 됩니다. 씬 전환·파괴 시 -= 해지를 잊지 마세요!',
+        code: `public event Action<int> OnHpChanged;\nOnHpChanged?.Invoke(hp);`
+      }
+    ],
+    questions: [
+      {
+        id: 'cs12_c1', kind: 'code', lang: 'csharp',
+        prompt: 'int 값을 전달하는 이벤트 OnHpChanged를 안전하게 호출(Invoke)하는 한 줄을 작성하세요.',
+        starter: '', placeholder: 'OnHpChanged?.Invoke(hp);',
+        hint: '구독자가 없을 때를 대비해 ?.Invoke(hp); 를 쓰세요.',
+        solution: `OnHpChanged?.Invoke(hp);`,
+        checks: [
+          { label: 'OnHpChanged?.Invoke(hp);', re: /OnHpChanged\?\.Invoke\s*\(\s*hp\s*\)\s*;/ }
+        ],
+        explain: '코드 간 결합도를 낮추는 Unity/C# 핵심 습관입니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs13', track: 'school', sub: 'C#', level: '중급', badge: 'C# 13',
+    title: 'LINQ 기초와 람다(매 프레임 주의)', est: '6분',
+    concepts: [
+      {
+        h: '필터·정렬·검색을 한 줄로',
+        p: 'LINQ의 Where, OrderBy, FirstOrDefault는 랭킹 정렬이나 인벤토리 필터에 매우 편리합니다. 단, GC 메모리를 할당하므로 Update() 안에서는 피하고 이벤트/버튼 클릭 시에만 씁니다.',
+        code: `var alive = enemies.Where(e => e.hp > 0).ToList();\nvar top = scores.OrderByDescending(s => s).FirstOrDefault();`
+      }
+    ],
+    questions: [
+      {
+        id: 'cs13_q1', kind: 'mc',
+        prompt: 'Unity의 Update() 안에서 LINQ(Where/ToList)를 매 프레임 호출하면 생기기 쉬운 문제는?',
+        options: ['화면이 흑백이 된다', 'GC(가비지 컬렉션) 메모리 할당 증가로 프레임 드롭', '사운드가 사라진다', '빌드가 실패한다'],
+        answer: 1,
+        explain: '매 프레임 새 리스트·델리게이트 객체가 쌓이면 GC가 돌며 순간 렉(스터터링)이 발생합니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs14', track: 'school', sub: 'C#', level: '중급', badge: 'C# 14',
+    title: 'JSON 세이브/로드 · 예외 처리', est: '6분',
+    concepts: [
+      {
+        h: '게임 데이터를 파일로 저장·복구하기',
+        p: 'Unity에서는 [System.Serializable] 클래스를 JsonUtility.ToJson() / FromJson()으로 문자열로 바꿔 PlayerPrefs 또는 File.WriteAllText(Application.persistentDataPath + "/save.json", json)에 저장합니다.',
+        code: `[System.Serializable]\npublic class SaveData { public int stage; public int gold; }\nstring json = JsonUtility.ToJson(data);\nSaveData loaded = JsonUtility.FromJson<SaveData>(json);`
+      }
+    ],
+    questions: [
+      {
+        id: 'cs14_q1', kind: 'mc',
+        prompt: 'Unity에서 세이브 파일을 기기별로 안전하게 저장할 수 있는 기본 경로 속성은?',
+        options: ['Application.persistentDataPath', 'C:/Windows/System32', 'Application.unityVersion', 'Time.time'],
+        answer: 0,
+        explain: 'PC·모바일 모두 쓰기 권한이 보장되는 경로가 Application.persistentDataPath 입니다.'
+      }
+    ]
+  },
+
+  // ---- 마스터: Unity C# 실전 게임 제작 (15~20) ----
+  {
+    id: 'cs15', track: 'school', sub: 'C#', level: '마스터', badge: 'Unity 1',
+    title: 'MonoBehaviour 생명주기 (Awake~Update)', est: '7분',
+    concepts: [
+      {
+        h: '게임 오브젝트가 태어나고 도는 순서',
+        p: 'Awake(자기 자신 컴포넌트 캐싱) → OnEnable(이벤트 구독) → Start(다른 오브젝트 참조) → Update(입력·연출, 매 프레임) / FixedUpdate(물리 연산, 고정 0.02초) → OnDisable(이벤트 해지) → OnDestroy.',
+        compare: [
+          ['Awake vs Start', 'Awake는 스크립트가 비활성화돼도 오브젝트만 켜져 있으면 제일 먼저 실행됩니다. Start는 첫 프레임 직전에 한 번 실행됩니다.'],
+          ['Update vs FixedUpdate', '키 입력(GetKeyDown)은 Update, Rigidbody 힘(AddForce)은 FixedUpdate에서 처리해야 씹힘·떨림이 없습니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'cs15_q1', kind: 'mc',
+        prompt: 'Input.GetKeyDown(KeyCode.Space) 같은 단발성 키 입력은 어디에 넣어야 가장 안전한가?',
+        options: ['FixedUpdate()', 'Update()', 'Awake()', 'OnDestroy()'],
+        answer: 1,
+        explain: 'GetKeyDown은 한 프레임만 true이므로 Update()에서 읽어야 입력이 씹히지 않습니다.'
+      },
+      {
+        id: 'cs15_c1', kind: 'code', lang: 'csharp',
+        prompt: 'Awake() 안에서 Rigidbody2D 컴포넌트를 rb 변수에 캐싱하는 코드를 작성하세요.',
+        starter: 'void Awake() {\n    \n}',
+        hint: 'rb = GetComponent<Rigidbody2D>(); 한 줄입니다.',
+        solution: `void Awake() {\n    rb = GetComponent<Rigidbody2D>();\n}`,
+        checks: [
+          { label: 'void Awake()', re: /void\s+Awake\s*\(\s*\)/ },
+          { label: 'GetComponent<Rigidbody2D>()', re: /rb\s*=\s*GetComponent\s*<\s*Rigidbody2D\s*>\s*\(\s*\)\s*;/ }
+        ],
+        explain: 'GetComponent는 무거우므로 Awake에서 한 번만 찾아 필드에 캐싱하는 것이 정석입니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs16', track: 'school', sub: 'C#', level: '마스터', badge: 'Unity 2',
+    title: '이동 · 점프 · Time.deltaTime', est: '7분',
+    concepts: [
+      {
+        h: '프레임 사양과 무관하게 일정한 속도',
+        p: '60FPS PC와 144FPS PC에서 이동 속도가 같으려면 방향 벡터 × 속도 × Time.deltaTime을 곱합니다. 대각선 이동이 1.4배 빨라지지 않으려면 .normalized를 붙입니다.',
+        code: `float x = Input.GetAxisRaw("Horizontal");\nfloat y = Input.GetAxisRaw("Vertical");\nVector3 dir = new Vector3(x, y, 0).normalized;\ntransform.position += dir * speed * Time.deltaTime;`
+      }
+    ],
+    questions: [
+      {
+        id: 'cs16_c1', kind: 'code', lang: 'csharp',
+        prompt: 'transform.position에 dir * speed * Time.deltaTime을 더하는 이동 한 줄을 작성하세요.',
+        starter: '', placeholder: 'transform.position += dir * speed * Time.deltaTime;',
+        hint: '+= 연산자로 dir * speed * Time.deltaTime을 더합니다.',
+        solution: `transform.position += dir * speed * Time.deltaTime;`,
+        checks: [
+          { label: 'transform.position +=', re: /transform\.position\s*\+=/ },
+          { label: 'Time.deltaTime 곱셈', re: /Time\.deltaTime/ },
+          { label: '세미콜론(;)', re: /;\s*$/ }
+        ],
+        explain: '2D/3D를 막론하고 모든 프레임 독립 이동의 기본 공식입니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs17', track: 'school', sub: 'C#', level: '마스터', badge: 'Unity 3',
+    title: '충돌(Collision) · 트리거 · Raycast', est: '7분',
+    concepts: [
+      {
+        h: '부딪힐 땐 Collision, 통과 감지는 Trigger',
+        p: 'OnCollisionEnter2D는 물리적 충돌(벽·바닥), OnTriggerEnter2D는 Is Trigger가 켜진 통과 감지(코인·피격 판정)입니다. Raycast는 보이지 않는 광선으로 총알·바닥 체크를 합니다.',
+        code: `void OnTriggerEnter2D(Collider2D other) {\n    if (other.CompareTag("Coin")) {\n        Destroy(other.gameObject);\n    }\n}`,
+        compare: [
+          ['other.tag == "Coin" vs CompareTag("Coin")', 'CompareTag는 불필요한 문자열 메모리를 할당하지 않아 성능상 더 권장됩니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'cs17_c1', kind: 'code', lang: 'csharp',
+        prompt: 'other의 태그가 "Coin"인지 CompareTag로 검사해 Destroy(other.gameObject); 하는 if문을 작성하세요.',
+        starter: '', placeholder: 'if (other.CompareTag("Coin")) {\n    Destroy(other.gameObject);\n}',
+        hint: 'if (other.CompareTag("Coin")) { Destroy(other.gameObject); } 구조입니다.',
+        solution: `if (other.CompareTag("Coin")) {\n    Destroy(other.gameObject);\n}`,
+        checks: [
+          { label: 'other.CompareTag("Coin")', re: /other\.CompareTag\s*\(\s*"Coin"\s*\)/ },
+          { label: 'Destroy(other.gameObject);', re: /Destroy\s*\(\s*other\.gameObject\s*\)\s*;/ }
+        ],
+        explain: 'Destroy(other)만 쓰면 콜라이더 컴포넌트만 지워집니다. 오브젝트 전체는 .gameObject를 넘겨야 합니다!'
+      }
+    ]
+  },
+  {
+    id: 'cs18', track: 'school', sub: 'C#', level: '마스터', badge: 'Unity 4',
+    title: 'Prefab 생성(Instantiate) · 풀링', est: '7분',
+    concepts: [
+      {
+        h: '총알을 매번 만들고 지우지 않기',
+        p: 'Instantiate(prefab, pos, Quaternion.identity)로 동적 생성합니다. 탄막·이펙트처럼 1초에 수십 번 나오는 물체는 미리 만들어 SetActive(true/false)로 재사용하는 오브젝트 풀링을 씁니다.',
+        code: `Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);`
+      }
+    ],
+    questions: [
+      {
+        id: 'cs18_c1', kind: 'code', lang: 'csharp',
+        prompt: 'bulletPrefab을 firePoint.position 위치에 회전 없음(Quaternion.identity)으로 생성하는 한 줄을 작성하세요.',
+        starter: '', placeholder: 'Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);',
+        hint: 'Instantiate(프리팹, 위치, 회전); 3개 인자입니다.',
+        solution: `Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);`,
+        checks: [
+          { label: 'Instantiate(bulletPrefab, ...)', re: /Instantiate\s*\(\s*bulletPrefab\s*,/ },
+          { label: 'firePoint.position', re: /firePoint\.position/ },
+          { label: 'Quaternion.identity', re: /Quaternion\.identity/ }
+        ],
+        explain: '투사체 발사와 몬스터 스폰의 가장 기본 코드입니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs19', track: 'school', sub: 'C#', level: '마스터', badge: 'Unity 5',
+    title: 'Coroutine(쿨타임·연출 타이머)', est: '7분',
+    concepts: [
+      {
+        h: 'yield return으로 시간 지연 제어',
+        p: 'IEnumerator 함수 안에서 yield return new WaitForSeconds(시간)을 쓰면 Update에서 타이머 변수를 매번 세지 않고도 쿨타임, 무적 시간, 대사 출력을 깔끔하게 짤 수 있습니다.',
+        code: `IEnumerator AttackRoutine() {\n    canAttack = false;\n    yield return new WaitForSeconds(1f);\n    canAttack = true;\n}`
+      }
+    ],
+    questions: [
+      {
+        id: 'cs19_c1', kind: 'code', lang: 'csharp',
+        prompt: '코루틴 안에서 1.5초 대기하는 yield return 한 줄을 작성하세요.',
+        starter: '', placeholder: 'yield return new WaitForSeconds(1.5f);',
+        hint: 'new WaitForSeconds(1.5f) 를 yield return 합니다.',
+        solution: `yield return new WaitForSeconds(1.5f);`,
+        checks: [
+          { label: 'yield return new WaitForSeconds(1.5f);', re: /yield\s+return\s+new\s+WaitForSeconds\s*\(\s*1\.5[fF]\s*\)\s*;/ }
+        ],
+        explain: '1.5f 끝에 f를 붙이고 StartCoroutine(함수())로 실행합니다.'
+      }
+    ]
+  },
+  {
+    id: 'cs20', track: 'school', sub: 'C#', level: '마스터', badge: 'Unity 6',
+    title: 'FSM 상태머신 · ScriptableObject · 씬', est: '8분',
+    concepts: [
+      {
+        h: '작은 게임 하나를 끝까지 완성하는 아키텍처',
+        p: '몬스터/플레이어는 enum + switch 기반 FSM으로 상태를 분리하고, 아이템·스킬 스탯 데이터는 ScriptableObject 에셋으로 코드와 분리합니다. 씬 전환은 using UnityEngine.SceneManagement; 후 SceneManager.LoadScene("Stage1"); 을 씁니다.',
+        code: `SceneManager.LoadScene("GameScene");\n\n[CreateAssetMenu(menuName = "Game/Item")]\npublic class ItemData : ScriptableObject {\n    public string itemName; public int price;\n}`
+      }
+    ],
+    questions: [
+      {
+        id: 'cs20_c1', kind: 'code', lang: 'csharp',
+        prompt: 'SceneManager로 "Title" 씬을 불러오는 한 줄을 작성하세요.',
+        starter: '', placeholder: 'SceneManager.LoadScene("Title");',
+        hint: 'SceneManager.LoadScene("씬이름"); 입니다.',
+        solution: `SceneManager.LoadScene("Title");`,
+        checks: [
+          { label: 'SceneManager.LoadScene("Title");', re: /SceneManager\.LoadScene\s*\(\s*"Title"\s*\)\s*;/ }
+        ],
+        explain: 'Build Settings에 해당 씬이 등록되어 있어야 정상 로드됩니다.'
+      }
+    ]
+  }
+];
+
+// HTML/CSS (8레슨) + AI 자체 공부 (9레슨) — 기초 → 마스터
+window.WEB_AI_LESSONS = [
+  // ---- HTML/CSS (8 lessons) ----
+  {
+    id: 'ht1', track: 'school', sub: 'HTML', level: '기초', badge: 'HTML 1',
+    title: 'HTML 문서 뼈대와 제목·문단', est: '5분',
+    concepts: [
+      {
+        h: '구조를 만드는 마크업',
+        p: '<head>는 브라우저 탭 제목(<title>)과 설정, <body>는 실제 화면(<h1>~<h6>, <p>, <button>)입니다.',
+        code: `<!doctype html>\n<html lang="ko">\n<head><title>탭 제목</title></head>\n<body>\n  <h1>본문 큰 제목</h1>\n  <p>문단 내용</p>\n</body>\n</html>`,
+        compare: [
+          ['<title> vs <h1>', '<title>은 브라우저 탭 이름, <h1>은 화면 안의 가장 큰 제목입니다.'],
+          ['<head> vs <header>', '<head>는 비표시 메타영역, <header>는 화면 상단 머리말입니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'ht1_c1', kind: 'code', lang: 'html',
+        prompt: '<h1> 제목, <p> 설명 문단, <button> 시작 버튼을 각각 1개씩 작성하세요.',
+        starter: '<h1>제목</h1>\n', hint: '<h1>...</h1>, <p>...</p>, <button>...</button>',
+        solution: `<h1>웹 기초</h1>\n<p>태그를 직접 써 보는 연습입니다.</p>\n<button>시작</button>`,
+        checks: [
+          { label: '<h1>...</h1>', re: /<h1[^>]*>.+<\/h1>/i },
+          { label: '<p>...</p>', re: /<p[^>]*>.+<\/p>/i },
+          { label: '<button>...</button>', re: /<button[^>]*>.+<\/button>/i }
+        ],
+        explain: '여는 태그와 닫는 태그(/) 짝을 맞추는 습관이 가장 중요합니다.'
+      }
+    ]
+  },
+  {
+    id: 'ht2', track: 'school', sub: 'HTML', level: '기초', badge: 'HTML 2',
+    title: '링크 · 이미지 · 목록', est: '5분',
+    concepts: [
+      {
+        h: '속성으로 자원 연결하기',
+        p: '링크는 <a href="주소">, 이미지는 <img src="경로" alt="설명">, 순서 없는 목록은 <ul><li>, 순서 있는 목록은 <ol><li>입니다.',
+        compare: [
+          ['href vs src', 'href는 이동/참조 주소(<a>), src는 문서 안에 끼워 넣는 자원(<img>, <script>).'],
+          ['<ul> vs <ol>', '<ul>은 글머리 기호, <ol>은 번호 목록입니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'ht2_c1', kind: 'code', lang: 'html',
+        prompt: '<ul> 안에 <li> 2개 이상 + 아래에 <a href="https://example.com">이동</a> 링크를 작성하세요.',
+        starter: '<ul>\n  <li>항목 1</li>\n</ul>\n', hint: '<li>를 2개 이상 넣고 <a href="...">텍스트</a>를 추가하세요.',
+        solution: `<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>\n<a href="https://example.com">이동</a>`,
+        checks: [
+          { label: '<ul>...</ul>', re: /<ul[^>]*>[\s\S]*<\/ul>/i },
+          { label: '<li> 2개 이상', fn: v => (v.match(/<li[^>]*>[\s\S]*?<\/li>/gi) || []).length >= 2 },
+          { label: '<a href="...">', re: /<a\s+[^>]*href\s*=\s*["'][^"']+["'][^>]*>[\s\S]*?<\/a>/i }
+        ],
+        explain: '목록과 링크는 거의 모든 웹 메뉴·카드의 뼈대입니다.'
+      }
+    ]
+  },
+  {
+    id: 'ht3', track: 'school', sub: 'HTML', level: '초중급', badge: 'HTML 3',
+    title: '시맨틱 태그와 블록/인라인', est: '5분',
+    concepts: [
+      {
+        h: '의미가 드러나는 레이아웃',
+        p: '<header>, <nav>, <main>, <article>, <section>, <footer>는 화면의 역할을 명시해 접근성과 SEO를 높입니다.',
+        compare: [
+          ['block vs inline', 'block(div, p, h1)은 한 줄 전체 차지, inline(span, a, strong)은 내용 크기만큼만 차지합니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'ht3_q1', kind: 'mc',
+        prompt: '기본적으로 인라인(inline) 요소인 태그는?',
+        options: ['<div>', '<p>', '<span>', '<main>'],
+        answer: 2,
+        explain: '<span>은 문장 일부를 감쌀 때 쓰는 대표 인라인 요소입니다.'
+      }
+    ]
+  },
+  {
+    id: 'ht4', track: 'school', sub: 'HTML', level: '초중급', badge: 'HTML 4',
+    title: '폼(form)과 입력 요소', est: '6분',
+    concepts: [
+      {
+        h: '로그인·설문·검색 입력 받기',
+        p: '<form> 안에 <label>, <input type="text|password|email|checkbox|radio">, <select>, <textarea>를 배치합니다.',
+        compare: [
+          ['checkbox vs radio', 'checkbox는 다중 선택, radio(동일 name)는 단일 선택입니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'ht4_c1', kind: 'code', lang: 'html',
+        prompt: '<form> 안에 텍스트 입력창과 submit 버튼을 작성하세요.',
+        starter: '<form>\n  \n</form>', hint: '<input type="text"> 와 <button type="submit">제출</button>',
+        solution: `<form>\n  <input type="text" placeholder="이름">\n  <button type="submit">제출</button>\n</form>`,
+        checks: [
+          { label: '<form>...</form>', re: /<form[^>]*>[\s\S]*<\/form>/i },
+          { label: '<input type="text">', re: /<input[^>]*type\s*=\s*["']text["'][^>]*>/i },
+          { label: '<button type="submit">', re: /<button[^>]*type\s*=\s*["']submit["'][^>]*>[\s\S]*?<\/button>/i }
+        ],
+        explain: 'button type="submit"이 폼 제출 트리거입니다.'
+      }
+    ]
+  },
+  {
+    id: 'ht5', track: 'school', sub: 'HTML', level: '중급', badge: 'HTML 5',
+    title: '표(table)와 미디어 태그', est: '5분',
+    concepts: [
+      {
+        h: '데이터 표는 <table>, 영상/오디오는 <video>/<audio>',
+        p: '<table> 안에서 <thead>/<tbody>로 머리글과 본문을 나누고, <tr>은 행, <th>는 제목 셀, <td>는 데이터 셀입니다.'
+      }
+    ],
+    questions: [
+      {
+        id: 'ht5_c1', kind: 'code', lang: 'html',
+        prompt: '<table> 안에 <tr> 한 행을 만들고 <th>제목</th> 과 <td>값</td> 을 넣으세요.',
+        starter: '<table>\n  \n</table>', hint: '<tr><th>이름</th><td>점수</td></tr> 형태입니다.',
+        solution: `<table>\n  <tr><th>이름</th><td>100</td></tr>\n</table>`,
+        checks: [
+          { label: '<table>...</table>', re: /<table[^>]*>[\s\S]*<\/table>/i },
+          { label: '<tr>...</tr>', re: /<tr[^>]*>[\s\S]*<\/tr>/i },
+          { label: '<th> 및 <td>', re: /<th[^>]*>.+<\/th>[\s\S]*<td[^>]*>.+<\/td>/i }
+        ],
+        explain: '레이아웃용이 아니라 실제 표 데이터를 표현할 때만 table을 씁니다.'
+      }
+    ]
+  },
+  {
+    id: 'ht6', track: 'school', sub: 'HTML', level: '중급', badge: 'HTML 6',
+    title: 'CSS 선택자와 박스 모델', est: '6분',
+    concepts: [
+      {
+        h: '모든 요소는 네모 상자',
+        p: 'content → padding(안쪽 여백) → border(테두리) → margin(바깥 여백). box-sizing: border-box;를 켜면 너비 계산이 훨씬 쉬워집니다.',
+        compare: [
+          ['padding vs margin', 'padding은 배경색이 채워지는 내부 여백, margin은 요소 밖 다른 요소와의 간격입니다.'],
+          ['#id vs .class', '#id는 유일한 1개 요소, .class는 여러 요소 공통 스타일입니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'ht6_q1', kind: 'mc',
+        prompt: 'border 바깥쪽, 즉 이웃한 카드 사이 간격을 벌리는 CSS 속성은?',
+        options: ['padding', 'margin', 'line-height', 'color'],
+        answer: 1,
+        explain: '요소 바깥 간격은 margin입니다.'
+      }
+    ]
+  },
+  {
+    id: 'ht7', track: 'school', sub: 'HTML', level: '중급', badge: 'HTML 7',
+    title: 'Flexbox와 CSS Grid 레이아웃', est: '6분',
+    concepts: [
+      {
+        h: '1차원 정렬 vs 2차원 격자',
+        p: 'Flexbox(display: flex)는 한 줄 가로/세로 정렬, Grid(display: grid)는 행·열 2차원 배치에 최적입니다.',
+        code: `.row { display: flex; justify-content: space-between; gap: 12px; }\n.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }`
+      }
+    ],
+    questions: [
+      {
+        id: 'ht7_q1', kind: 'mc',
+        prompt: '행과 열을 동시에 제어하는 2차원 CSS 레이아웃 방식은?',
+        options: ['display: grid', 'display: inline', 'float: left', 'position: static'],
+        answer: 0,
+        explain: '2차원 격자 배치는 CSS Grid가 정석입니다.'
+      }
+    ]
+  },
+  {
+    id: 'ht8', track: 'school', sub: 'HTML', level: '마스터', badge: 'HTML 8',
+    title: '반응형 웹 · 접근성 · 기초 JS DOM', est: '6분',
+    concepts: [
+      {
+        h: '모바일~PC 모두 깨지지 않게 + 클릭 동작 연결',
+        p: '@media (min-width: 768px) 미디어 쿼리로 화면 크기에 맞춰 레이아웃을 바꿉니다. JS에서는 document.querySelector()로 요소를 잡고 addEventListener("click", ...)로 동작을 붙입니다.'
+      }
+    ],
+    questions: [
+      {
+        id: 'ht8_q1', kind: 'mc',
+        prompt: 'JavaScript에서 버튼 클릭 이벤트를 등록하는 표준 메서드는?',
+        options: ['onPress()', 'addEventListener("click", fn)', 'clickEvent()', 'bindClick()'],
+        answer: 1,
+        explain: 'addEventListener는 여러 핸들러를 안전하게 등록할 수 있는 표준 API입니다.'
+      }
+    ]
+  },
+
+  // ---- AI 자체 공부 (9 lessons, pure textbook) ----
+  {
+    id: 'ai1', track: 'school', sub: 'AI', level: '기초', badge: 'AI 1',
+    title: 'AI · 머신러닝 · 딥러닝 포함 관계', est: '5분',
+    concepts: [
+      {
+        h: '세 개념의 정확한 범위',
+        p: 'AI(규칙 기반 포함 지능 구현 전체) ⊃ 머신러닝(데이터로 패턴 학습) ⊃ 딥러닝(다층 인공신경망 사용).',
+        compare: [
+          ['규칙 기반 vs 머신러닝', '규칙 기반은 사람이 조건문을 직접 작성, 머신러닝은 데이터에서 파라미터를 자동 학습합니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'ai1_q1', kind: 'mc',
+        prompt: '포함 관계를 큰 범위 → 작은 범위 순서로 바르게 나열한 것은?',
+        options: ['딥러닝 > ML > AI', 'AI > 머신러닝 > 딥러닝', 'ML > AI > 딥러닝', '완전히 별개'],
+        answer: 1,
+        explain: 'AI ⊃ 머신러닝 ⊃ 딥러닝 순서입니다.'
+      }
+    ]
+  },
+  {
+    id: 'ai2', track: 'school', sub: 'AI', level: '기초', badge: 'AI 2',
+    title: '데이터 분할 · 학습 · 과적합', est: '5분',
+    concepts: [
+      {
+        h: 'Train / Validation / Test 3분할',
+        p: '훈련(Train)으로 가중치를 배우고, 검증(Val)으로 하이퍼파라미터를 고르고, 마지막 테스트(Test)로 실전 성능을 단 한 번 평가합니다.',
+        compare: [
+          ['과적합 vs 과소적합', '과적합은 훈련만 높고 실전에 약함(암기), 과소적합은 훈련·실전 모두 낮음(학습 부족).']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'ai2_q1', kind: 'mc',
+        prompt: '훈련 정확도 99%, 테스트 정확도 58%인 상태는?',
+        options: ['과적합(Overfitting)', '과소적합(Underfitting)', '정규화', '수렴 완료'],
+        answer: 0,
+        explain: '데이터 암기로 인해 일반화 성능이 떨어진 과적합입니다.'
+      }
+    ]
+  },
+  {
+    id: 'ai3', track: 'school', sub: 'AI', level: '초중급', badge: 'AI 3',
+    title: '지도 · 비지도 · 강화학습', est: '6분',
+    concepts: [
+      {
+        h: '학습 신호에 따른 3대 분류',
+        p: '지도학습은 정답 라벨(분류/회귀), 비지도학습은 정답 없이 군집·차원축소, 강화학습은 환경과 보상(Reward)을 통해 정책(Policy)을 학습합니다.',
+        compare: [
+          ['분류 vs 회귀', '분류는 범주 예측(스팸/정상), 회귀는 연속 숫자 예측(가격/온도).']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'ai3_q1', kind: 'mc',
+        prompt: '에이전트가 환경에서 행동을 선택하고 보상을 최대화하도록 학습하는 방식은?',
+        options: ['지도학습', '비지도학습', '강화학습', '선형 회귀'],
+        answer: 2,
+        explain: '상태·행동·보상 루프를 통한 학습이 강화학습입니다.'
+      }
+    ]
+  },
+  {
+    id: 'ai4', track: 'school', sub: 'AI', level: '초중급', badge: 'AI 4',
+    title: '퍼셉트론 · 활성화 함수 · 손실', est: '6분',
+    concepts: [
+      {
+        h: '뉴런 하나가 하는 일',
+        p: '입력(x)에 가중치(w)를 곱해 더하고 편향(b)을 더한 뒤, 비선형 활성화 함수(ReLU, Sigmoid)를 통과시킵니다. 비선형 함수가 없으면 층을 아무리 쌓아도 직선 계산과 똑같아집니다.'
+      }
+    ],
+    questions: [
+      {
+        id: 'ai4_q1', kind: 'mc',
+        prompt: '신경망에서 비선형성을 추가해 복잡한 패턴을 표현하게 해 주는 대표 활성화 함수는?',
+        options: ['ReLU', 'printf', 'Sort', 'Hash'],
+        answer: 0,
+        explain: 'ReLU(max(0, x))는 계산이 빠르고 기울기 소실 문제를 완화해 가장 널리 쓰입니다.'
+      }
+    ]
+  },
+  {
+    id: 'ai5', track: 'school', sub: 'AI', level: '초중급', badge: 'AI 5',
+    title: '역전파와 경사하강법', est: '6분',
+    concepts: [
+      {
+        h: '오차의 기울기를 따라 내려가며 가중치 수정',
+        p: '순전파로 예측값을 만들고 손실(Loss)을 계산한 뒤, 역전파(Backpropagation)로 각 가중치의 기울기를 구해 학습률(Learning Rate)만큼 반대 방향으로 이동합니다.',
+        compare: [
+          ['에폭(Epoch) vs 배치(Batch)', '1 에폭은 전체 데이터 1회 학습, 배치는 한 번에 가중치를 업데이트하는 데이터 묶음 크기입니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'ai5_q1', kind: 'mc',
+        prompt: '학습률(Learning Rate)이 지나치게 클 때 발생하기 쉬운 현상은?',
+        options: ['최적점을 지나쳐 손실이 발산', '항상 100% 정확도 달성', '데이터가 자동 삭제', '메모리가 0이 됨'],
+        answer: 0,
+        explain: '보폭이 너무 크면 최소값 근처에서 진동하거나 발산합니다.'
+      }
+    ]
+  },
+  {
+    id: 'ai6', track: 'school', sub: 'AI', level: '중급', badge: 'AI 6',
+    title: 'CNN · RNN · Transformer', est: '7분',
+    concepts: [
+      {
+        h: '이미지 · 시계열 · 언어의 대표 아키텍처',
+        p: 'CNN은 합성곱 필터로 공간 특징(이미지), RNN/LSTM은 순차 상태 전달(시계열), Transformer는 Self-Attention으로 문장 전체를 병렬 처리합니다.',
+        compare: [
+          ['RNN vs Transformer', 'RNN은 순차 처리라 병렬화가 어렵고 긴 문맥이 약함. Transformer는 모든 토큰 관계를 한 번에 계산합니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'ai6_q1', kind: 'mc',
+        prompt: '이미지 분류·객체 탐지에서 공간적 특징을 뽑는 데 특화된 구조는?',
+        options: ['CNN', 'KNN', 'Naive Bayes', 'SQL'],
+        answer: 0,
+        explain: '합성곱 신경망(CNN)은 필터 공유를 통해 이미지 패턴을 효율적으로 추출합니다.'
+      }
+    ]
+  },
+  {
+    id: 'ai7', track: 'school', sub: 'AI', level: '중급', badge: 'AI 7',
+    title: 'LLM · 토큰 · Temperature · 환각', est: '6분',
+    concepts: [
+      {
+        h: '다음 토큰 확률 분포 예측기',
+        p: 'LLM은 텍스트를 토큰으로 쪼개고 다음 토큰의 확률을 계산해 생성합니다. Temperature는 출력의 다양성/무작위성을 조절합니다.'
+      }
+    ],
+    questions: [
+      {
+        id: 'ai7_q1', kind: 'mc',
+        prompt: '일관되고 결정적인 답(코드 생성, 분류)을 원할 때 적절한 Temperature 설정은?',
+        options: ['낮은 값 (0 ~ 0.2)', '아주 높은 값 (1.5 이상)', '음수 (-10)', '무한대'],
+        answer: 0,
+        explain: '낮은 Temperature는 가장 확률이 높은 토큰을 선택해 일관성을 높입니다.'
+      }
+    ]
+  },
+  {
+    id: 'ai8', track: 'school', sub: 'AI', level: '마스터', badge: 'AI 8',
+    title: '임베딩 · 벡터 검색 · RAG', est: '7분',
+    concepts: [
+      {
+        h: '의미가 비슷한 문서를 찾아 근거로 붙이기',
+        p: '임베딩(Embedding)은 문장을 숫자 벡터로 바꿉니다. 질문 벡터와 코사인 유사도가 높은 문서를 DB에서 찾아 LLM 프롬프트에 삽입하는 전체 파이프라인이 RAG입니다.',
+        compare: [
+          ['RAG vs Fine-tuning', '자주 바뀌는 최신 사실·출처 검증은 RAG, 특정 출력 형식·작업 패턴 내재화는 Fine-tuning이 적합합니다.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'ai8_q1', kind: 'mc',
+        prompt: '두 문장 임베딩 벡터 사이의 의미 유사도를 잴 때 가장 많이 쓰는 지표는?',
+        options: ['코사인 유사도', '프레임 레이트', '해시 충돌률', '컴파일 시간'],
+        answer: 0,
+        explain: '벡터 방향이 얼마나 비슷한지(-1~1) 측정하는 코사인 유사도가 표준입니다.'
+      }
+    ]
+  },
+  {
+    id: 'ai9', track: 'school', sub: 'AI', level: '마스터', badge: 'AI 9',
+    title: '모델 평가(정밀도·재현율)와 경량화', est: '7분',
+    concepts: [
+      {
+        h: '정확도(Accuracy) 하나만 보면 속는다',
+        p: '정상 99% · 불량 1% 데이터에서 무조건 "정상"만 찍어도 정확도는 99%입니다. 그래서 정밀도(Precision), 재현율(Recall), F1-score와 추론 지연(Latency)을 함께 평가합니다. 배포 시엔 양자화(Quantization)로 용량을 줄입니다.',
+        compare: [
+          ['정밀도 vs 재현율', '정밀도 = 참으로 예측한 것 중 진짜 참 비율. 재현율 = 실제 참인 것 중 찾아낸 비율.']
+        ]
+      }
+    ],
+    questions: [
+      {
+        id: 'ai9_q1', kind: 'mc',
+        prompt: '암 진단처럼 실제 환자를 절대 놓치면 안 되는 문제에서 특히 중시해야 할 지표는?',
+        options: ['재현율(Recall)', '파일 크기', '폰트 크기', '배경색'],
+        answer: 0,
+        explain: '실제 양성(환자) 중 놓치지 않고 찾아낸 비율인 재현율(Recall)이 핵심입니다.'
+      }
+    ]
+  }
+];
+
+// 게임 기획 (10레슨) + 게임개발 용어 (72개) + 헷갈림 VS (22쌍)
+window.DESIGN_AND_TERMS = {
+  DESIGN_LESSONS: [
+    {
+      id: 'gd1', track: 'design', sub: '기획', level: '기초', badge: '기획 1',
+      title: '게임의 정의: 목표 · 규칙 · 피드백', est: '5분',
+      concepts: [{ h: '놀이와 게임의 경계', p: '명확한 목표, 자발적 제약(규칙), 행동 결과를 즉시 알리는 피드백이 있어야 게임입니다.', compare: [['장난감 vs 게임', '장난감은 승패·목표가 자유롭고, 게임은 규칙 안에서 목표를 달성합니다.']] }],
+      questions: [{ id: 'gd1_q1', kind: 'mc', prompt: '장난감과 게임을 구분하는 핵심 요소가 아닌 것은?', options: ['명확한 목표', '규칙과 제약', '즉각적 피드백', '판매 가격'], answer: 3, explain: '목표·규칙·피드백이 게임을 정의합니다.' }]
+    },
+    {
+      id: 'gd2', track: 'design', sub: '기획', level: '기초', badge: '기획 2',
+      title: '코어 루프와 메타 루프', est: '5분',
+      concepts: [{ h: '단기 조작 재미 vs 장기 유지 동기', p: '코어 루프는 [도전→행동→보상] 단기 고리, 메타 루프는 여러 판에 걸친 영구 성장·수집 고리입니다.', compare: [['코어 루프 vs 메타 루프', '코어 = "지금 한 판이 재밌는가", 메타 = "내일 다시 켤 이유".']] }],
+      questions: [{ id: 'gd2_q1', kind: 'mc', prompt: '여러 판을 돌며 장비·랭크를 누적 성장시키는 장기 고리는?', options: ['메타 루프', '히트스톱', '그레이박싱', '컬링'], answer: 0, explain: '장기 리텐션은 메타 루프가 담당합니다.' }]
+    },
+    {
+      id: 'gd3', track: 'design', sub: '기획', level: '초중급', badge: '기획 3',
+      title: '타깃 · 핵심 경험 · USP', est: '5분',
+      concepts: [{ h: '한 문장 콘셉트 잡기', p: '누구를 위해(타깃), 어떤 감정을 주며(핵심 경험), 기존작과 무엇이 다른가(USP)를 명확히 해야 개발 방향이 흔들리지 않습니다.' }],
+      questions: [{ id: 'gd3_q1', kind: 'mc', prompt: '경쟁작 대비 고유한 차별점을 뜻하는 용어는?', options: ['USP', 'FPS', 'GC', 'API'], answer: 0, explain: 'USP(Unique Selling Point)는 핵심 차별 포인트입니다.' }]
+    },
+    {
+      id: 'gd4', track: 'design', sub: '기획', level: '초중급', badge: '기획 4',
+      title: '역기획서와 GDD 문서 작성법', est: '6분',
+      concepts: [{ h: '의도("왜?")와 예외 케이스까지', p: '역기획서는 타깃·시스템·설계 의도·개선안을 분석합니다. 팀 공유용 GDD에는 수치, 상태 흐름, 예외/경계 조건을 빠짐없이 적어야 합니다.' }],
+      questions: [{ id: 'gd4_q1', kind: 'mc', prompt: 'GDD 문서에서 구현자의 오해를 줄이기 위해 꼭 들어가야 할 내용은?', options: ['구체적 수치와 예외 조건', '추상적 감상평만', '팀원 사진', '슬로건만'], answer: 0, explain: '경계값·예외 처리를 문서에 적어야 버그와 재작업을 줄입니다.' }]
+    },
+    {
+      id: 'gd5', track: 'design', sub: '기획', level: '중급', badge: '기획 5',
+      title: '전투 수치: DPS · TTK · 방어 공식', est: '6분',
+      concepts: [{ h: '감 대신 공식으로 템포 맞추기', p: 'DPS = 공격력 × 초당 공격횟수, TTK = 적 HP ÷ DPS. 방어력 공식은 단순 뺄셈(음수 위험)보다 비율 감소(데미지 × 100 / (100 + 방어력))가 안정적입니다.', code: `감소율 = 100 / (100 + 방어력)\n최종피해 = 공격력 * 감소율` }],
+      questions: [{ id: 'gd5_q1', kind: 'mc', prompt: '공격력 40, 초당 1.5회 공격 무기로 HP 300 적을 잡는 TTK는?', options: ['3초', '4초', '5초', '6초'], answer: 2, explain: 'DPS = 60, TTK = 300 ÷ 60 = 5초입니다.' }]
+    },
+    {
+      id: 'gd6', track: 'design', sub: '기획', level: '중급', badge: '기획 6',
+      title: '확률 · 기댓값 · 천장(Pity) 시스템', est: '6분',
+      concepts: [{ h: '운이 나쁜 유저의 이탈 막기', p: '독립 시행 확률만 두면 최악의 불운 유저가 생깁니다. 기댓값을 먼저 계산한 뒤 일정 횟수 실패 시 확정 보상을 주는 천장(Pity)으로 최악의 경험을 잘라냅니다.' }],
+      questions: [{ id: 'gd6_q1', kind: 'mc', prompt: '성공 확률 20%에서 성공 보상 100, 실패 보상 0일 때 1회 시도의 기댓값은?', options: ['10', '20', '50', '100'], answer: 1, explain: '0.2 × 100 + 0.8 × 0 = 20입니다.' }]
+    },
+    {
+      id: 'gd7', track: 'design', sub: '기획', level: '중급', badge: '기획 7',
+      title: '레벨 디자인 · 어포던스 · 동선', est: '6분',
+      concepts: [{ h: '그레이박싱과 시선 유도', p: '회색 도형으로 동선·시야각을 먼저 테스트하고, 조명·색 대비·보상 배치(어포던스)로 글 없이도 목표를 찾게 만듭니다.' }],
+      questions: [{ id: 'gd7_q1', kind: 'mc', prompt: '아트 투입 전 기본 도형으로 레벨·동선을 먼저 검증하는 단계는?', options: ['그레이박싱', '로컬라이제이션', '양자화', '배칭'], answer: 0, explain: '그레이박싱은 수정 비용을 극적으로 줄여 줍니다.' }]
+    },
+    {
+      id: 'gd8', track: 'design', sub: '기획', level: '중급', badge: '기획 8',
+      title: '게임 경제(소스/싱크)와 인플레 제어', est: '6분',
+      concepts: [{ h: '유입과 유출의 균형', p: '소스(Faucet/Source)는 골드·재화가 들어오는 곳, 싱크(Sink)는 사라지는 곳입니다. 소스가 계속 크면 인플레이션이 발생합니다.' }],
+      questions: [{ id: 'gd8_q1', kind: 'mc', prompt: '재화 과잉 공급을 막기 위해 강화 비용·거래소 수수료 등을 두는 설계는?', options: ['싱크(Sink)', '소스(Source)', '어포던스', '히트스톱'], answer: 0, explain: '재화를 시장에서 영구 회수하는 소비처가 싱크입니다.' }]
+    },
+    {
+      id: 'gd9', track: 'design', sub: '기획', level: '마스터', badge: '기획 9',
+      title: 'BM(수익화)과 공정성 설계', est: '6분',
+      concepts: [{ h: '패키지 · F2P · 구독 · 시즌패스', p: 'BM은 장르·타깃과 맞아야 합니다. Pay-to-Win 거부감을 줄이기 위해 외형·편의성·시즌 패스 중심 설계가 보편화되어 있습니다.' }],
+      questions: [{ id: 'gd9_q1', kind: 'mc', prompt: '전체 유저 기준 1인당 평균 매출과 결제 유저 기준 평균 매출을 순서대로 짝지은 것은?', options: ['ARPU / ARPPU', 'DAU / MAU', 'DPS / TTK', 'CPI / LTV'], answer: 0, explain: 'ARPU(전체 유저 평균), ARPPU(결제 유저 평균)입니다.' }]
+    },
+    {
+      id: 'gd10', track: 'design', sub: '기획', level: '마스터', badge: '기획 10',
+      title: '게임 필(Juice) · QA · 라이브 KPI', est: '7분',
+      concepts: [{ h: '손맛과 데이터 기반 개선', p: '히트스톱·화면 흔들림·사운드 레이어링으로 조작감을 올리고, 출시 후엔 D1/D7/D30 리텐션·퍼널 이탈률·LTV/CPI로 패치 우선순위를 정합니다.' }],
+      questions: [{ id: 'gd10_q1', kind: 'mc', prompt: '신규 유저가 가입 다음 날 다시 접속하는 비율을 뜻하는 지표는?', options: ['D1 리텐션', 'GC 빈도', 'Draw Call', 'Latency'], answer: 0, explain: 'D1 리텐션은 초반 온보딩과 코어 재미를 보여 주는 핵심 KPI입니다.' }]
+    }
+  ],
+
+  TERMS: [
+    // C#·프로그래밍
+    { id: 't_var', cat: 'C#·프로그래밍', term: 'Variable', kr: '변수', def: '값을 저장하고 이름으로 참조하는 메모리 공간.', ex: 'int hp = 100;' },
+    { id: 't_type', cat: 'C#·프로그래밍', term: 'Data Type', kr: '자료형', def: '값의 종류(int, float, string, bool 등).', ex: 'float speed = 5f;' },
+    { id: 't_cast', cat: 'C#·프로그래밍', term: 'Type Casting', kr: '형변환', def: '한 자료형의 값을 다른 자료형으로 변환.', ex: '(float)hp / maxHp' },
+    { id: 't_enum', cat: 'C#·프로그래밍', term: 'enum', kr: '열거형', def: '이름 붙은 정수 상수 집합.', ex: 'enum State { Idle, Run }' },
+    { id: 't_arr', cat: 'C#·프로그래밍', term: 'Array', kr: '배열', def: '고정 크기의 연속 메모리 자료구조.', ex: 'int[] a = new int[3];' },
+    { id: 't_list', cat: 'C#·프로그래밍', term: 'List<T>', kr: '리스트', def: '크기가 가변적으로 변하는 제네릭 목록.', ex: 'list.Add(x);' },
+    { id: 't_dict', cat: 'C#·프로그래밍', term: 'Dictionary<K,V>', kr: '딕셔너리', def: 'Key로 Value를 O(1)에 찾는 해시 구조.', ex: 'dict.TryGetValue(k, out v);' },
+    { id: 't_ctor', cat: 'C#·프로그래밍', term: 'Constructor', kr: '생성자', def: 'new로 객체 생성 시 자동 호출되는 초기화 메서드.', ex: 'public Enemy(int hp)' },
+    { id: 't_prop', cat: 'C#·프로그래밍', term: 'Property', kr: '프로퍼티', def: 'get/set으로 필드 접근을 제어하는 멤버.', ex: 'public int Hp { get; private set; }' },
+    { id: 't_struct', cat: 'C#·프로그래밍', term: 'struct', kr: '구조체', def: '값 자체를 복사하는 값 타입(스택).', ex: 'Vector2, Vector3.' },
+    { id: 't_iface', cat: 'C#·프로그래밍', term: 'Interface', kr: '인터페이스', def: '구현해야 할 메서드 계약(다중 구현 가능).', ex: 'interface IDamageable' },
+    { id: 't_poly', cat: 'C#·프로그래밍', term: 'Polymorphism', kr: '다형성', def: '같은 타입/메서드 호출로 다른 동작을 수행하는 성질.', ex: 'virtual / override.' },
+    { id: 't_del', cat: 'C#·프로그래밍', term: 'Delegate / Event', kr: '델리게이트 / 이벤트', def: '함수를 참조·전달하고 구독 알림을 보내는 기능.', ex: 'event Action<int> OnHpChanged;' },
+    { id: 't_linq', cat: 'C#·프로그래밍', term: 'LINQ', kr: '링크', def: '컬렉션 필터·정렬·조회를 간결히 쓰는 질의 문법.', ex: 'list.Where(x => x > 0)' },
+    { id: 't_null', cat: 'C#·프로그래밍', term: 'NullReferenceException', kr: '널 참조 오류', def: 'null 상태인 참조 변수를 접근할 때 발생.', ex: 'target?.TakeDamage(10);' },
+
+    // 엔진·Unity
+    { id: 't_mb', cat: '엔진·Unity', term: 'MonoBehaviour', kr: '모노비헤이비어', def: 'Unity 게임 오브젝트에 붙는 스크립트의 기본 부모 클래스.', ex: 'Awake, Start, Update.' },
+    { id: 't_rb', cat: '엔진·Unity', term: 'Rigidbody', kr: '리지드바디', def: '중력·힘·충돌 반응을 부여하는 물리 컴포넌트.', ex: 'AddForce, velocity.' },
+    { id: 't_col', cat: '엔진·Unity', term: 'Collider', kr: '콜라이더', def: '오브젝트의 보이지 않는 충돌 범위.', ex: 'BoxCollider2D.' },
+    { id: 't_trig', cat: '엔진·Unity', term: 'Trigger', kr: '트리거', def: '튕기지 않고 진입/이탈만 감지하는 콜라이더 옵션.', ex: 'OnTriggerEnter2D.' },
+    { id: 't_prefab', cat: '엔진·Unity', term: 'Prefab', kr: '프리팹', def: '오브젝트 설정을 저장한 재사용 템플릿.', ex: 'Instantiate(prefab);' },
+    { id: 't_so', cat: '엔진·Unity', term: 'ScriptableObject', kr: '스크립터블 오브젝트', def: '데이터만 에셋 파일로 분리 저장하는 Unity 클래스.', ex: 'ItemData, SkillData.' },
+    { id: 't_upd', cat: '엔진·Unity', term: 'Update / FixedUpdate', kr: '업데이트 / 고정 업데이트', def: 'Update는 매 프레임(입력), FixedUpdate는 고정 시간(물리).', ex: 'GetKeyDown vs AddForce.' },
+    { id: 't_dt', cat: '엔진·Unity', term: 'Time.deltaTime', kr: '델타타임', def: '이전 프레임과 현재 프레임 사이 경과 시간(초).', ex: 'dir * speed * Time.deltaTime' },
+    { id: 't_coro', cat: '엔진·Unity', term: 'Coroutine', kr: '코루틴', def: 'yield return으로 시간 지연을 제어하는 함수.', ex: 'WaitForSeconds(1f);' },
+    { id: 't_sf', cat: '엔진·Unity', term: 'SerializeField', kr: '직렬화 필드', def: 'private 필드를 인스펙터 창에 노출하는 속성.', ex: '[SerializeField] private float hp;' },
+    { id: 't_sing', cat: '엔진·Unity', term: 'Singleton', kr: '싱글톤', def: '인스턴스를 하나만 유지해 전역 접근하는 패턴.', ex: 'GameManager.Instance' },
+    { id: 't_pool', cat: '엔진·Unity', term: 'Object Pooling', kr: '오브젝트 풀링', def: '미리 만든 오브젝트를 재사용해 생성/삭제 비용 감소.', ex: '총알·이펙트 풀.' },
+    { id: 't_gc', cat: '엔진·Unity', term: 'GC', kr: '가비지 컬렉션', def: '미사용 메모리 자동 회수. 과도하면 순간 렉 유발.', ex: 'Update 내 문자열/LINQ 주의.' },
+    { id: 't_ray', cat: '엔진·Unity', term: 'Raycasting', kr: '레이캐스팅', def: '광선을 쏴 첫 충돌 지점을 판정하는 기법.', ex: 'Physics.Raycast' },
+    { id: 't_fsm', cat: '엔진·Unity', term: 'FSM', kr: '유한 상태 머신', def: '상태를 나누고 조건에 따라 전이하는 구조.', ex: 'Idle → Chase → Attack.' },
+    { id: 't_bt', cat: '엔진·Unity', term: 'Behavior Tree', kr: '비헤이비어 트리', def: '복잡한 행동을 트리 구조로 모듈화하는 패턴.', ex: '보스 AI 패턴.' },
+    { id: 't_astar', cat: '엔진·Unity', term: 'A* Pathfinding', kr: 'A* 길찾기', def: '장애물을 피해 최단 경로를 찾는 알고리즘.', ex: 'NavMeshAgent.' },
+
+    // 그래픽·최적화
+    { id: 't_dc', cat: '그래픽·최적화', term: 'Draw Call', kr: '드로우콜', def: 'CPU가 GPU에 보내는 그리기 명령 횟수.', ex: '재질 공유로 감소.' },
+    { id: 't_batch', cat: '그래픽·최적화', term: 'Batching', kr: '배칭', def: '여러 드로우콜을 합쳐 GPU에 전달하는 최적화.', ex: 'SRP Batcher.' },
+    { id: 't_fps', cat: '그래픽·최적화', term: 'FPS / Frame Time', kr: '프레임 / 프레임 타임', def: '60FPS = 프레임당 16.6ms. ms 단위가 정확.', ex: '프로파일러 측정.' },
+    { id: 't_shader', cat: '그래픽·최적화', term: 'Shader', kr: '셰이더', def: 'GPU에서 정점·픽셀 색과 빛을 계산하는 프로그램.', ex: 'Shader Graph, HLSL.' },
+    { id: 't_lod', cat: '그래픽·최적화', term: 'LOD', kr: '레벨 오브 디테일', def: '먼 물체를 낮은 폴리곤 모델로 대체 렌더링.', ex: 'LOD0/1/2.' },
+    { id: 't_cull', cat: '그래픽·최적화', term: 'Culling', kr: '컬링', def: '안 보이는 물체를 렌더링에서 제외.', ex: 'Frustum, Occlusion.' },
+    { id: 't_atlas', cat: '그래픽·최적화', term: 'Texture Atlas', kr: '텍스처 아틀라스', def: '작은 이미지들을 큰 한 장으로 묶어 드로우콜 절감.', ex: 'Sprite Atlas.' },
+    { id: 't_rig', cat: '그래픽·최적화', term: 'Rigging', kr: '리깅', def: '캐릭터 모델에 뼈대(Bone)를 연결하는 작업.', ex: '애니메이션 준비.' },
+    { id: 't_aa', cat: '그래픽·최적화', term: 'Anti-Aliasing', kr: '안티앨리어싱', def: '외곽선 계단 현상을 부드럽게 완화하는 기법.', ex: 'MSAA, TAA, FXAA.' },
+
+    // 웹·HTML
+    { id: 't_dom', cat: '웹·HTML', term: 'DOM', kr: '문서 객체 모델', def: 'HTML을 JS가 조작 가능한 트리 구조로 표현.', ex: 'document.querySelector()' },
+    { id: 't_sem', cat: '웹·HTML', term: 'Semantic Tag', kr: '시맨틱 태그', def: '역할이 이름에 드러나는 HTML 태그.', ex: '<header>, <main>, <article>' },
+    { id: 't_box', cat: '웹·HTML', term: 'Box Model', kr: '박스 모델', def: 'content → padding → border → margin 구조.', ex: 'box-sizing: border-box;' },
+    { id: 't_flex', cat: '웹·HTML', term: 'Flexbox', kr: '플렉스박스', def: '1차원(가로/세로) 정렬용 CSS 레이아웃.', ex: 'display: flex;' },
+    { id: 't_grid', cat: '웹·HTML', term: 'CSS Grid', kr: '그리드', def: '2차원(행+열) 배치용 CSS 레이아웃.', ex: 'display: grid;' },
+    { id: 't_rwd', cat: '웹·HTML', term: 'Media Query', kr: '미디어 쿼리', def: '화면 너비에 따라 스타일을 분기하는 반응형 문법.', ex: '@media (min-width: 768px)' },
+
+    // 기획·운영
+    { id: 't_core', cat: '기획·운영', term: 'Core Loop', kr: '코어 루프', def: '초~분 단위 반복되는 핵심 재미 고리.', ex: '도전 → 보상 → 강화.' },
+    { id: 't_meta', cat: '기획·운영', term: 'Meta Loop', kr: '메타 루프', def: '여러 판에 걸친 장기 성장·수집 동기.', ex: '시즌 패스, 장비.' },
+    { id: 't_usp', cat: '기획·운영', term: 'USP', kr: '핵심 차별점', def: '경쟁작 대비 플레이어가 우리 게임을 고를 이유.', ex: '한 줄 콘셉트.' },
+    { id: 't_ttk', cat: '기획·운영', term: 'TTK', kr: '타임 투 킬', def: '적을 잡는 데 걸리는 시간(초).', ex: 'HP ÷ DPS.' },
+    { id: 't_dps', cat: '기획·운영', term: 'DPS', kr: '초당 데미지', def: '1초당 평균 피해량.', ex: '공격력 × 공속.' },
+    { id: 't_gdd', cat: '기획·운영', term: 'GDD', kr: '게임 기획 문서', def: '시스템·수치·예외 규칙을 정의한 설계서.', ex: '기능 명세서.' },
+    { id: 't_mvp', cat: '기획·운영', term: 'MVP', kr: '최소 기능 제품', def: '핵심 재미 검증을 위한 최소 동작 빌드.', ex: '그레이박스 프로토타입.' },
+    { id: 't_aff', cat: '기획·운영', term: 'Affordance', kr: '어포던스', def: '설명 없이 단서만으로 행동을 유도하는 설계.', ex: '조명·코인 배치.' },
+    { id: 't_juice', cat: '기획·운영', term: 'Juice (Game Feel)', kr: '게임 필', def: '히트스톱·셰이크·이펙트·사운드 손맛 연출.', ex: '피격 역경직.' },
+    { id: 't_sink', cat: '기획·운영', term: 'Source & Sink', kr: '소스 & 싱크', def: '재화 유입(소스)과 소비(싱크) 균형 모델.', ex: '인플레이션 제어.' },
+    { id: 't_kpi', cat: '기획·운영', term: 'Retention / KPI', kr: '리텐션 / 핵심 지표', def: 'D1/D7 재방문율 등 성과 지표.', ex: '온보딩 검증.' },
+    { id: 't_arpu', cat: '기획·운영', term: 'ARPU / ARPPU', kr: '유저당 매출', def: '전체/결제 유저 1인당 평균 매출.', ex: 'BM 성과 측정.' },
+
+    // AI
+    { id: 't_ml', cat: 'AI', term: 'Machine Learning', kr: '머신러닝', def: '데이터에서 패턴을 학습해 예측·분류하는 기술.', ex: '지도·비지도·강화학습.' },
+    { id: 't_dl', cat: 'AI', term: 'Deep Learning', kr: '딥러닝', def: '다층 인공신경망 기반 머신러닝.', ex: 'CNN, Transformer.' },
+    { id: 't_over', cat: 'AI', term: 'Overfitting', kr: '과적합', def: '훈련 데이터만 외워 실전 성능이 떨어지는 현상.', ex: '드롭아웃·정규화.' },
+    { id: 't_bp', cat: 'AI', term: 'Backpropagation', kr: '역전파', def: '오차 기울기를 거꾸로 전달해 가중치를 수정.', ex: '신경망 학습 핵심.' },
+    { id: 't_relu', cat: 'AI', term: 'ReLU', kr: '렐루 활성화 함수', def: '0 이하를 0으로 자르는 대표 비선형 함수.', ex: 'max(0, x).' },
+    { id: 't_attn', cat: 'AI', term: 'Self-Attention', kr: '셀프 어텐션', def: '모든 토큰 관계를 동시에 계산하는 기법.', ex: 'Transformer 핵심.' },
+    { id: 't_llm', cat: 'AI', term: 'LLM', kr: '대규모 언어 모델', def: '다음 토큰을 확률적으로 예측·생성하는 모델.', ex: '요약·번역·코드.' },
+    { id: 't_rag', cat: 'AI', term: 'RAG', kr: '검색 증강 생성', def: '외부 문서를 검색해 LLM 프롬프트에 근거로 첨부.', ex: '벡터 DB 연동.' },
+    { id: 't_ft', cat: 'AI', term: 'Fine-tuning', kr: '파인튜닝', def: '사전 학습 모델의 가중치를 추가 학습으로 조정.', ex: '특정 형식 내재화.' },
+    { id: 't_hal', cat: 'AI', term: 'Hallucination', kr: '환각', def: '사실이 아닌 내용을 그럴듯하게 생성하는 현상.', ex: '출처 검증 필수.' },
+    { id: 't_tok', cat: 'AI', term: 'Token', kr: '토큰', def: 'LLM이 텍스트를 처리하는 조각 단위.', ex: '비용·길이 기준.' },
+    { id: 't_quant', cat: 'AI', term: 'Quantization', kr: '양자화', def: '모델 가중치 정밀도를 낮춰 메모리·속도를 개선.', ex: 'FP16 -> INT4.' },
+    { id: 't_f1', cat: 'AI', term: 'Precision / Recall', kr: '정밀도 / 재현율', def: '참 예측의 정확도(정밀도) vs 실제 참 포착률(재현율).', ex: '불균형 데이터 평가.' }
+  ],
+
+  COMPARISONS: [
+    { a: 'int', b: 'float', cat: 'C#·프로그래밍', diff: 'int는 정수만, float는 소수 포함(끝에 f 필수).' },
+    { a: '=', b: '==', cat: 'C#·프로그래밍', diff: '= 는 대입(저장), == 는 동등 비교(true/false).' },
+    { a: 'string', b: 'char', cat: 'C#·프로그래밍', diff: 'string은 "AB"(큰따옴표), char는 \'A\'(작은따옴표 1글자).' },
+    { a: 'Array (.Length)', b: 'List (.Count)', cat: 'C#·프로그래밍', diff: '배열은 크기 고정 + .Length, List는 가변 + .Count.' },
+    { a: 'break', b: 'continue', cat: 'C#·프로그래밍', diff: 'break는 반복문 완전 종료, continue는 이번 턴만 건너뜀.' },
+    { a: 'class', b: 'struct', cat: 'C#·프로그래밍', diff: 'class는 참조(주소) 복사, struct는 값 자체 복사(Vector3).' },
+    { a: '오버로딩', b: '오버라이딩', cat: 'C#·프로그래밍', diff: '오버로딩은 매개변수 다르게 중복 정의, 오버라이딩은 부모 virtual 재정의.' },
+    { a: 'Action', b: 'Func', cat: 'C#·프로그래밍', diff: 'Action은 void, Func는 마지막 타입이 반환형.' },
+    { a: '?.', b: '??', cat: 'C#·프로그래밍', diff: '?. 는 null이면 호출 생략, ?? 는 null이면 대체 기본값 반환.' },
+    { a: 'ref', b: 'out', cat: 'C#·프로그래밍', diff: 'ref는 호출 전 초기화 필수, out은 함수 내 할당 필수.' },
+    { a: 'Awake', b: 'Start', cat: '엔진·Unity', diff: 'Awake는 스크립트 비활성화돼도 제일 먼저 실행(캐싱), Start는 첫 프레임 직전.' },
+    { a: 'Update', b: 'FixedUpdate', cat: '엔진·Unity', diff: 'Update는 매 프레임(입력), FixedUpdate는 고정 시간(물리).' },
+    { a: 'Collider', b: 'Trigger', cat: '엔진·Unity', diff: '일반 Collider는 물리 충돌(튕김), Is Trigger는 통과하며 감지.' },
+    { a: 'CompareTag', b: 'tag ==', cat: '엔진·Unity', diff: 'CompareTag는 불필요한 문자열 메모리 할당이 없어 더 빠름.' },
+    { a: 'href', b: 'src', cat: '웹·HTML', diff: 'href는 이동/참조 주소(<a>), src는 문서 내부 삽입 파일(<img>).' },
+    { a: 'padding', b: 'margin', cat: '웹·HTML', diff: 'padding은 테두리 안쪽 여백, margin은 테두리 바깥쪽 간격.' },
+    { a: 'Flexbox', b: 'CSS Grid', cat: '웹·HTML', diff: 'Flexbox는 1차원 정렬, Grid는 2차원(행+열) 배치.' },
+    { a: '코어 루프', b: '메타 루프', cat: '기획·운영', diff: '코어 = 한 판 조작 재미, 메타 = 여러 판에 걸친 장기 성장.' },
+    { a: 'Source', b: 'Sink', cat: '기획·운영', diff: 'Source는 재화 유입, Sink는 재화 소비·회수.' },
+    { a: 'ARPU', b: 'ARPPU', cat: '기획·운영', diff: 'ARPU는 전체 유저 평균 매출, ARPPU는 결제 유저 평균 매출.' },
+    { a: '과적합', b: '과소적합', cat: 'AI', diff: '과적합은 훈련만 높고 실전 약함, 과소적합은 둘 다 낮음.' },
+    { a: 'RAG', b: 'Fine-tuning', cat: 'AI', diff: 'RAG는 외부 문서 검색 참조, Fine-tuning은 모델 가중치 추가 학습.' }
+  ]
+};
+
+</script>
+<script>
+const LESSONS = [
+  ...window.CSHARP_LESSONS,
+  ...window.WEB_AI_LESSONS,
+  ...window.DESIGN_AND_TERMS.DESIGN_LESSONS
+];
+const TERMS = window.DESIGN_AND_TERMS.TERMS;
+const COMPARISONS = window.DESIGN_AND_TERMS.COMPARISONS;
+
+const ALL_QUESTIONS = {};
+LESSONS.forEach(l => l.questions.forEach(q => {
+  ALL_QUESTIONS[q.id] = { ...q, lessonId: l.id, badge: l.badge, track: l.track };
+}));
+
+function getTermQuestion(t) {
+  const same = TERMS.filter(x => x.id !== t.id && x.cat === t.cat);
+  const pool = same.length >= 3 ? same : TERMS.filter(x => x.id !== t.id);
+  const sorted = [...pool].sort((a, b) => a.id.localeCompare(b.id));
+  let seed = 0;
+  for (let i = 0; i < t.id.length; i++) seed = (seed * 31 + t.id.charCodeAt(i)) % 997;
+  const picks = [];
+  for (let i = 0; i < sorted.length && picks.length < 3; i++) picks.push(sorted[(seed + i * 3) % sorted.length]);
+  const opts = [t, ...picks].sort((a, b) => ((a.term.charCodeAt(0) + seed) % 17) - ((b.term.charCodeAt(0) + seed) % 17));
+  return {
+    id: 'tq_' + t.id, kind: 'mc', badge: t.cat,
+    prompt: `"${t.def}"`, subPrompt: '설명에 맞는 용어는?',
+    options: opts.map(o => `${o.term} (${o.kr})`),
+    answer: opts.findIndex(o => o.id === t.id),
+    explain: `${t.term} (${t.kr}) — 예: ${t.ex}`
+  };
+}
+
+function getQuestionById(qid) {
+  if (ALL_QUESTIONS[qid]) return ALL_QUESTIONS[qid];
+  if (qid.startsWith('tq_')) {
+    const t = TERMS.find(x => x.id === qid.slice(3));
+    if (t) return getTermQuestion(t);
+  }
+  return null;
+}
+
+// ===================== STORAGE =====================
+const todayStr = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+};
+const addDaysStr = (n) => {
+  const d = new Date(); d.setDate(d.getDate() + n);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+};
+const getJSON = (k, fb = null) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
+const setJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+const SRS_STEPS = [1, 3, 7, 14, 30];
+function recordSRS(qid, isCorrect, isUnsure = false) {
+  const key = 'gd_srs_' + qid;
+  const cur = getJSON(key, { box: 0, wrongs: 0, correct: 0, due: todayStr(), unsure: false });
+  if (isCorrect && !isUnsure) {
+    const nextBox = Math.min(cur.box + 1, SRS_STEPS.length - 1);
+    setJSON(key, { box: nextBox, wrongs: cur.wrongs, correct: cur.correct + 1, due: addDaysStr(SRS_STEPS[nextBox]), unsure: false, last: todayStr() });
+  } else {
+    setJSON(key, { box: 0, wrongs: cur.wrongs + (isCorrect ? 0 : 1), correct: cur.correct + (isCorrect ? 1 : 0), due: isCorrect ? addDaysStr(1) : todayStr(), unsure: true, last: todayStr() });
+  }
+}
+
+function getDueSRS(track = null) {
+  const today = todayStr();
+  const due = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || !k.startsWith('gd_srs_')) continue;
+    const item = getJSON(k);
+    if (!item || item.due > today) continue;
+    const qid = k.slice(7);
+    const q = getQuestionById(qid);
+    if (!q) continue;
+    if (track && q.track !== track) continue;
+    due.push({ qid, ...item });
+  }
+  return due.sort((a, b) => (a.due || '').localeCompare(b.due || ''));
+}
+
+function addXP(pts) {
+  const cur = getJSON('gd_xp', { total: 0 });
+  cur.total += pts;
+  setJSON('gd_xp', cur);
+}
+const getXP = () => getJSON('gd_xp', { total: 0 }).total || 0;
+function bumpStreak() {
+  const t = todayStr();
+  const st = getJSON('gd_streak', { days: 0, last: '' });
+  if (st.last !== t) {
+    st.days = st.last === addDaysStr(-1) ? st.days + 1 : 1;
+    st.last = t;
+    setJSON('gd_streak', st);
+  }
+}
+const getStreak = () => {
+  const st = getJSON('gd_streak', { days: 0, last: '' });
+  return (st.last === todayStr() || st.last === addDaysStr(-1)) ? st.days : 0;
+};
+const isLessonDone = (id) => !!getJSON('gd_lesson_' + id, null);
+const markLessonDone = (id, correct, total) => setJSON('gd_lesson_' + id, { done: true, correct, total, date: todayStr() });
+const isTermKnown = (id) => !!getJSON('gd_term_' + id, null);
+const toggleTermKnown = (id) => {
+  const k = 'gd_term_' + id;
+  if (getJSON(k, null)) { localStorage.removeItem(k); return false; }
+  setJSON(k, { known: true, date: todayStr() });
+  return true;
+};
+
+// ===================== STATE =====================
+let state = {
+  tab: sessionStorage.getItem('gd3_tab') || 'school',
+  schoolSub: 'C#',
+  termCat: '전체',
+  termSearch: '',
+  termMode: 'list', // 'list' | 'vs' | 'flash'
+  flashIdx: 0,
+  flashFlipped: false,
+  session: null
+};
+
+function setTab(tab) {
+  state.tab = tab; state.session = null;
+  try { sessionStorage.setItem('gd3_tab', tab); } catch {}
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+}
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+// ===================== SESSION =====================
+function startLesson(lessonId) {
+  const lesson = LESSONS.find(l => l.id === lessonId);
+  if (!lesson) return;
+  const ownIds = new Set(lesson.questions.map(q => q.id));
+  const dueReviews = getDueSRS(null).filter(x => !ownIds.has(x.qid)).slice(0, 1)
+    .map(x => ({ ...getQuestionById(x.qid), isInjectedReview: true }));
+
+  const qList = [...lesson.questions.map(q => ({ ...q, badge: lesson.badge }))];
+  if (dueReviews.length) qList.splice(Math.min(1, qList.length), 0, ...dueReviews);
+
+  state.session = {
+    type: 'lesson', lesson, step: 'concept', qList, idx: 0,
+    answered: false, isCorrect: false, selected: null,
+    codeVal: '', showHint: false, checkResults: null, unsure: false,
+    retryIds: new Set(),
+    stats: { correct: 0, wrong: 0, xp: 0, reviewCount: dueReviews.length }
+  };
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function startReview(track = null) {
+  const due = getDueSRS(track);
+  if (!due.length) { showToast('오늘 복습할 문제가 없어요'); return; }
+  const qList = due.slice(0, 8).map(x => ({ ...getQuestionById(x.qid), isInjectedReview: true }));
+  state.session = {
+    type: 'review', lesson: null, step: 'quiz', qList, idx: 0,
+    answered: false, isCorrect: false, selected: null,
+    codeVal: qList[0]?.starter || '', showHint: false, checkResults: null, unsure: false,
+    retryIds: new Set(), stats: { correct: 0, wrong: 0, xp: 0, reviewCount: qList.length }
+  };
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function startTermQuiz(cat = '전체') {
+  const pool = cat === '전체' ? TERMS : TERMS.filter(t => t.cat === cat);
+  const qList = [...pool].sort(() => Math.random() - 0.5).slice(0, 8).map(getTermQuestion);
+  state.session = {
+    type: 'termquiz', lesson: null, step: 'quiz', qList, idx: 0,
+    answered: false, isCorrect: false, selected: null,
+    codeVal: '', showHint: false, checkResults: null, unsure: false,
+    retryIds: new Set(), stats: { correct: 0, wrong: 0, xp: 0, reviewCount: 0 }
+  };
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// ===================== RENDER =====================
+function render() {
+  const app = document.getElementById('app');
+  const nav = document.getElementById('bottom-nav');
+
+  const dueAll = getDueSRS(null).length;
+  const dot = document.getElementById('nav-review-dot');
+  if (dueAll > 0) { dot.textContent = dueAll > 9 ? '9+' : dueAll; dot.hidden = false; } else dot.hidden = true;
+  nav.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
+
+  if (state.session) {
+    nav.style.display = 'none';
+    app.style.paddingBottom = 'calc(36px + env(safe-area-inset-bottom))';
+    app.innerHTML = renderSession();
+    bindSession();
+    return;
+  }
+
+  nav.style.display = 'flex';
+  app.style.paddingBottom = 'calc(92px + env(safe-area-inset-bottom))';
+
+  if (state.tab === 'school') { app.innerHTML = renderSchool(); bindSchool(); }
+  else if (state.tab === 'design') { app.innerHTML = renderDesign(); bindDesign(); }
+  else { app.innerHTML = renderTerms(); bindTerms(); }
+}
+
+const LEVELS = ['기초', '초중급', '중급', '마스터'];
+
+function renderRoadmap(lessons) {
+  const nextId = (lessons.find(l => !isLessonDone(l.id)) || lessons[0])?.id;
+  return LEVELS.map(lv => {
+    const group = lessons.filter(l => l.level === lv);
+    if (!group.length) return '';
+    const doneCnt = group.filter(l => isLessonDone(l.id)).length;
+    const allDone = doneCnt === group.length;
+    return `
+      <div class="stage-banner">
+        <div>
+          <p class="stage-banner-title">${esc(lv)} 단계</p>
+          <p class="stage-banner-sub">${doneCnt} / ${group.length} 레슨 완료</p>
+        </div>
+        <span class="stage-badge ${allDone ? 'done' : ''}">${allDone ? '마스터 완료' : `${Math.round((doneCnt/group.length)*100)}%`}</span>
+      </div>
+      <div class="path">
+        ${group.map((l, idx) => {
+          const done = isLessonDone(l.id);
+          const isNext = l.id === nextId && !done;
+          const pos = idx % 3 === 1 ? 'left' : (idx % 3 === 2 ? 'right' : 'center');
+          const hasCode = l.questions.some(q => q.kind === 'code');
+          return `
+            <div class="path-item ${pos}">
+              <div class="path-node-wrap">
+                <button class="node-btn ${done ? 'done' : (isNext ? 'next' : '')}" data-lesson="${l.id}" aria-label="${esc(l.title)}">
+                  ${isNext ? `<span class="node-tag">다음</span>` : ''}
+                  ${done ? `<svg class="glyph" style="width:28px;height:28px" aria-hidden="true"><use href="#glyph-check"></use></svg>` : `<span>${esc(l.badge)}</span>`}
+                </button>
+                <p class="node-title">${esc(l.title)}</p>
+                <p class="node-meta">
+                  ${hasCode ? '<span class="mini-tag amber">직접 코딩</span>' : ''}
+                  <span>${esc(l.est)} · ${l.questions.length}문제</span>
+                </p>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderTopPills() {
+  return `
+    <div class="stats-pills">
+      <div class="pill-stat"><svg class="glyph amber-txt" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-flame"></use></svg>${getStreak()}</div>
+      <div class="pill-stat"><svg class="glyph blue-txt" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-star"></use></svg>${getXP()} XP</div>
+    </div>
+  `;
+}
+
+function renderSchool() {
+  const all = LESSONS.filter(l => l.track === 'school');
+  const subs = ['C#', 'HTML', 'AI'];
+  const list = all.filter(l => l.sub === state.schoolSub);
+  const done = list.filter(l => isLessonDone(l.id)).length;
+  const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+  const due = getDueSRS(null).length;
+
+  return `
+    <header class="topbar">
+      <div>
+        <h1 class="topbar-title">학교 공부</h1>
+        <p class="topbar-sub">C#+Unity 20 · HTML 8 · AI 9 (기초→마스터)</p>
+      </div>
+      ${renderTopPills()}
+    </header>
+
+    <div class="chip-strip">
+      ${subs.map(s => `<button class="chip ${state.schoolSub === s ? 'active' : ''}" data-sub="${esc(s)}">${esc(s)}</button>`).join('')}
+    </div>
+
+    <section class="stat-banner">
+      <div class="stat-top">
+        <p class="stat-fig">${pct}<span>%</span></p>
+        <span class="stat-caption">${esc(state.schoolSub)} · ${done} / ${list.length} 완료</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+    </section>
+
+    ${due > 0 ? `
+      <button class="review-bar" id="btn-top-review">
+        <span class="review-bar-main"><svg class="glyph" style="width:18px;height:18px" aria-hidden="true"><use href="#glyph-repeat"></use></svg>오늘 복습할 문제 ${due}개</span>
+        <span class="review-bar-sub">바로 풀기 →</span>
+      </button>
+    ` : ''}
+
+    ${renderRoadmap(list)}
+  `;
+}
+
+function renderDesign() {
+  const list = LESSONS.filter(l => l.track === 'design');
+  const done = list.filter(l => isLessonDone(l.id)).length;
+  const pct = Math.round((done / list.length) * 100);
+  const due = getDueSRS('design').length;
+
+  return `
+    <header class="topbar">
+      <div>
+        <h1 class="topbar-title">게임 기획</h1>
+        <p class="topbar-sub">기초부터 밸런스·경제·BM·KPI 10레슨</p>
+      </div>
+      ${renderTopPills()}
+    </header>
+
+    <section class="stat-banner">
+      <div class="stat-top">
+        <p class="stat-fig">${pct}<span>%</span></p>
+        <span class="stat-caption">${done} / ${list.length} 완료</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+    </section>
+
+    ${due > 0 ? `
+      <button class="review-bar" id="btn-design-review">
+        <span class="review-bar-main"><svg class="glyph" style="width:18px;height:18px" aria-hidden="true"><use href="#glyph-repeat"></use></svg>기획 복습 문제 ${due}개</span>
+        <span class="review-bar-sub">복습 →</span>
+      </button>
+    ` : ''}
+
+    ${renderRoadmap(list)}
+  `;
+}
+
+function getFilteredTerms() {
+  const q = state.termSearch.trim().toLowerCase();
+  return TERMS.filter(t => {
+    const okCat = state.termCat === '전체' || t.cat === state.termCat;
+    const okQ = !q || t.term.toLowerCase().includes(q) || t.kr.toLowerCase().includes(q) || t.def.toLowerCase().includes(q);
+    return okCat && okQ;
+  });
+}
+
+function renderTerms() {
+  const cats = ['전체', 'C#·프로그래밍', '엔진·Unity', '그래픽·최적화', '웹·HTML', '기획·운영', 'AI'];
+  const list = getFilteredTerms();
+  const knownCount = TERMS.filter(t => isTermKnown(t.id)).length;
+  const q = state.termSearch.trim().toLowerCase();
+  const vsList = COMPARISONS.filter(c => (state.termCat === '전체' || c.cat === state.termCat) && (!q || c.a.toLowerCase().includes(q) || c.b.toLowerCase().includes(q) || c.diff.toLowerCase().includes(q)));
+
+  let body = '';
+  if (state.termMode === 'vs') {
+    body = `<div class="list">
+      ${vsList.map(c => `
+        <div class="term-card">
+          <div class="vs-title"><span>${esc(c.a)}</span><span class="vs-pill">VS</span><span>${esc(c.b)}</span></div>
+          <p class="term-desc">${esc(c.diff)}</p>
+          <p class="term-ex">${esc(c.cat)}</p>
+        </div>
+      `).join('') || `<div class="empty"><b>비교 항목이 없어요</b>다른 분야나 검색어를 골라 보세요.</div>`}
+    </div>`;
+  } else if (state.termMode === 'flash') {
+    if (!list.length) body = `<div class="empty"><b>조건에 맞는 용어가 없어요</b></div>`;
+    else {
+      const idx = state.flashIdx % list.length;
+      const t = list[idx];
+      const known = isTermKnown(t.id);
+      body = `
+        <div class="stat-caption" style="margin-bottom:8px;text-align:right">${idx + 1} / ${list.length} · 카드 눌러서 뒤집기</div>
+        <button class="flashcard" id="btn-flip">
+          <span class="tag blue" style="margin-bottom:12px">${esc(t.cat)}</span>
+          <p class="flash-term">${esc(t.term)}</p>
+          ${state.flashFlipped ? `
+            <p class="flash-sub">${esc(t.kr)}</p>
+            <p class="flash-def">${esc(t.def)}</p>
+            <p class="flash-ex">예: ${esc(t.ex)}</p>
+          ` : `<p class="flash-sub" style="margin-top:16px">뜻이 생각나면 눌러 확인하세요</p>`}
+        </button>
+        <div class="btn-row" style="margin-top:12px">
+          <button class="btn-sub" id="btn-flash-prev">이전</button>
+          <button class="btn-main" id="btn-flash-known" style="margin-top:0;background:${known ? 'var(--green)' : 'var(--key)'};color:${known ? '#fff' : 'var(--on-key)'}">
+            ${known ? '외움 완료' : '외웠어요'}
+          </button>
+          <button class="btn-sub" id="btn-flash-next">다음</button>
+        </div>
+      `;
+    }
+  } else {
+    body = `<div class="list">
+      ${list.map(t => {
+        const known = isTermKnown(t.id);
+        return `
+          <div class="term-card">
+            <div class="term-top">
+              <div><p class="term-name">${esc(t.term)}</p><p class="term-kr">${esc(t.kr)} · ${esc(t.cat)}</p></div>
+              <button class="chip" style="min-height:34px;padding:0 12px;font-size:12px;background:${known ? 'var(--green-bg)' : 'var(--fill)'};color:${known ? 'var(--green)' : 'var(--quiet)'}" data-toggle-term="${t.id}">
+                ${known ? '외움' : '체크'}
+              </button>
+            </div>
+            <p class="term-desc">${esc(t.def)}</p>
+            <p class="term-ex">예: ${esc(t.ex)}</p>
+          </div>
+        `;
+      }).join('') || `<div class="empty"><b>검색 결과가 없어요</b></div>`}
+    </div>`;
+  }
+
+  return `
+    <header class="topbar">
+      <div>
+        <h1 class="topbar-title">용어 학습</h1>
+        <p class="topbar-sub">${knownCount} / ${TERMS.length} 외움 · VS 비교 ${COMPARISONS.length}쌍</p>
+      </div>
+      <button class="pill-stat btn" id="btn-start-termquiz">퀴즈 8문제</button>
+    </header>
+
+    <div class="search-box">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      <input class="search-input" id="term-search" type="search" placeholder="용어·비교 검색 (예: RAG, 트리거, margin)" value="${esc(state.termSearch)}">
+    </div>
+
+    <div class="chip-strip">
+      ${cats.map(c => `<button class="chip ${state.termCat === c ? 'active' : ''}" data-term-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+    </div>
+
+    <div class="btn-row" style="margin:0 0 12px">
+      <button class="chip ${state.termMode === 'list' ? 'active' : ''}" style="flex:1;min-height:40px;border-radius:12px" data-term-mode="list">목록</button>
+      <button class="chip ${state.termMode === 'vs' ? 'active' : ''}" style="flex:1;min-height:40px;border-radius:12px" data-term-mode="vs">헷갈림 VS</button>
+      <button class="chip ${state.termMode === 'flash' ? 'active' : ''}" style="flex:1;min-height:40px;border-radius:12px" data-term-mode="flash">플래시카드</button>
+    </div>
+
+    ${body}
+  `;
+}
+
+function renderSession() {
+  const s = state.session;
+  if (s.step === 'concept') {
+    const l = s.lesson;
+    return `
+      <div class="study-head">
+        <button class="icon-btn" id="btn-exit" aria-label="뒤로"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg></button>
+        <div class="study-prog">
+          <div class="study-prog-text"><span>${esc(l.level)} · ${esc(l.badge)}</span><span>${s.qList.length}문제</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
+        </div>
+      </div>
+      <article class="card">
+        <span class="tag ${l.track === 'school' ? 'blue' : 'purple'}">${esc(l.badge)} · ${esc(l.level)} · ${esc(l.est)}</span>
+        <h1 class="concept-title">${esc(l.title)}</h1>
+        ${l.concepts.map(c => `
+          <section class="concept-block">
+            <h3>${esc(c.h)}</h3>
+            <p>${esc(c.p)}</p>
+            ${c.code ? `<pre class="code">${esc(c.code)}</pre>` : ''}
+            ${c.compare && c.compare.length ? `
+              <div class="compare-box">
+                <p class="compare-head">헷갈리는 개념 비교</p>
+                ${c.compare.map(([title, desc]) => `<div class="compare-item"><b>${esc(title)}</b><span>${esc(desc)}</span></div>`).join('')}
+              </div>
+            ` : ''}
+          </section>
+        `).join('')}
+        ${s.stats.reviewCount > 0 ? `<div class="hint-box">이전 복습 문제 ${s.stats.reviewCount}개가 세션 중간에 자동 포함됐어요.</div>` : ''}
+        <button class="btn-main" id="btn-begin-quiz">실습 시작하기 (${s.qList.length}문제)</button>
+      </article>
+    `;
+  }
+
+  if (s.step === 'quiz') {
+    const q = s.qList[s.idx];
+    const pct = Math.round(((s.idx + (s.answered ? 1 : 0)) / s.qList.length) * 100);
+    const isLast = s.idx >= s.qList.length - 1;
+    const isCode = q.kind === 'code';
+    const isHTML = q.lang === 'html';
+
+    let body = '';
+    if (q.kind === 'mc') {
+      body = `<div class="options">
+        ${q.options.map((opt, i) => {
+          let cls = '';
+          if (s.answered) { if (i === q.answer) cls = 'correct'; else if (i === s.selected) cls = 'wrong'; }
+          else if (i === s.selected) cls = 'selected';
+          return `<button class="opt-btn ${cls}" data-opt="${i}" ${s.answered ? 'disabled' : ''}>
+            <span class="opt-num">${i + 1}</span><span>${esc(opt)}</span>
+          </button>`;
+        }).join('')}
+      </div>`;
+    } else {
+      const syms = isHTML ? ['<', '>', '/', '=', '"', 'h1', 'p', 'li', 'a', 'input'] : [';', '{', '}', '(', ')', '=', '"', '<=', '==', '+=', '++'];
+      body = `
+        <div class="editor-wrap">
+          <div class="editor-bar"><span>${isHTML ? 'HTML 에디터' : 'C# 에디터'}</span><span>직접 입력</span></div>
+          <textarea class="editor-area" id="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="${esc(q.placeholder || '코드를 입력하세요')}" ${s.answered ? 'readonly' : ''}>${esc(s.codeVal)}</textarea>
+          ${!s.answered ? `<div class="sym-bar">${syms.map(sym => `<button type="button" class="sym-btn" data-sym="${esc(sym)}">${esc(sym)}</button>`).join('')}</div>` : ''}
+        </div>
+        ${isHTML ? `<div class="html-preview-wrap"><div class="preview-label">실시간 미리보기</div><iframe class="html-preview" id="html-preview" sandbox="" title="HTML 미리보기"></iframe></div>` : ''}
+        ${!s.answered ? `
+          <button type="button" class="btn-sub" id="btn-hint">${s.showHint ? '힌트 닫기' : '막히면 힌트 보기'}</button>
+          ${s.showHint ? `<div class="hint-box">${esc(q.hint || '개념 설명의 코드를 참고하세요.')}</div>` : ''}
+        ` : ''}
+      `;
+    }
+
+    return `
+      <div class="study-head">
+        <button class="icon-btn" id="btn-exit" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+        <div class="study-prog">
+          <div class="study-prog-text">
+            <span>${q.isRetry ? '오답 다시 풀기' : (q.isInjectedReview ? '중간 복습' : (s.type === 'lesson' ? esc(s.lesson.badge) : '퀴즈'))}</span>
+            <span>${s.idx + 1} / ${s.qList.length}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      </div>
+
+      <article class="card">
+        <span class="q-kind ${q.isRetry ? 'retry' : (q.isInjectedReview ? 'review' : (isCode ? 'code' : ''))}">
+          ${q.isRetry ? '방금 틀린 문제 다시!' : (q.isInjectedReview ? '중간 복습' : (isCode ? (isHTML ? 'HTML 직접 작성' : 'C# 직접 작성') : '개념 확인'))}
+        </span>
+        <h2 class="q-prompt">${esc(q.prompt)}</h2>
+        ${q.subPrompt ? `<p class="q-sub">${esc(q.subPrompt)}</p>` : ''}
+        ${body}
+        ${!s.answered ? `
+          <button class="btn-main" id="btn-check" ${!isCode && s.selected === null ? 'disabled' : ''}>${isCode ? '코드 채점하기' : '정답 확인'}</button>
+        ` : `
+          <div class="feedback ${s.isCorrect ? 'ok' : 'bad'}">
+            <b>${s.isCorrect ? '정답! (+10 XP)' : '이번엔 놓쳤네요 — 세션 끝에서 한 번 더 풀어요!'}</b>
+            <div>${esc(q.explain)}</div>
+            ${s.checkResults ? `<ul class="checklist">${s.checkResults.map(r => `<li><span class="${r.ok ? 'chk-ok' : 'chk-no'}">${r.ok ? '✓' : '✗'}</span><span>${esc(r.label)}</span></li>`).join('')}</ul>` : ''}
+            ${isCode && !s.isCorrect && q.solution ? `<pre class="code" style="margin-top:10px">${esc(q.solution)}</pre>` : ''}
+          </div>
+          <button class="btn-sub" id="btn-unsure" style="background:${s.unsure ? 'var(--amber-bg)' : 'var(--fill)'};color:${s.unsure ? 'var(--amber)' : 'var(--quiet)'}">
+            ${s.unsure ? '헷갈림 표시됨 (내일 다시 출제)' : '맞혔어도 헷갈려요 (내일 복습)'}
+          </button>
+          <button class="btn-main" id="btn-next">${isLast ? '결과 보기' : '계속하기'}</button>
+        `}
+      </article>
+    `;
+  }
+
+  const total = s.stats.correct + s.stats.wrong;
+  const acc = total ? Math.round((s.stats.correct / total) * 100) : 0;
+  return `
+    <article class="card" style="text-align:center;padding:28px 20px;margin-top:20px">
+      <div style="font-size:52px;line-height:1;margin-bottom:8px" aria-hidden="true">🏆</div>
+      <p class="topbar-sub" style="margin:0">${s.type === 'lesson' ? esc(s.lesson.title) + ' 클리어!' : '세션 완료!'}</p>
+      <p class="summary-fig">+${s.stats.xp} XP</p>
+      <p class="topbar-sub" style="margin:0">정확도 ${acc}% · 연속 ${getStreak()}일째</p>
+      <div class="summary-grid">
+        <div class="summary-cell"><b>${s.stats.correct}</b><span>정답</span></div>
+        <div class="summary-cell"><b>${s.stats.wrong}</b><span>오답</span></div>
+        <div class="summary-cell"><b>${getXP()}</b><span>누적 XP</span></div>
+      </div>
+      <button class="btn-main" id="btn-done-back">로드맵으로 돌아가기</button>
+    </article>
+  `;
+}
+
+// ===================== BIND =====================
+document.getElementById('bottom-nav').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tab]');
+  if (b) setTab(b.dataset.tab);
+});
+
+function bindSchool() {
+  document.getElementById('btn-top-review')?.addEventListener('click', () => startReview(null));
+  document.querySelectorAll('[data-sub]').forEach(el => el.addEventListener('click', () => { state.schoolSub = el.dataset.sub; render(); }));
+  document.querySelectorAll('[data-lesson]').forEach(el => el.addEventListener('click', () => startLesson(el.dataset.lesson)));
+}
+function bindDesign() {
+  document.getElementById('btn-design-review')?.addEventListener('click', () => startReview('design'));
+  document.querySelectorAll('[data-lesson]').forEach(el => el.addEventListener('click', () => startLesson(el.dataset.lesson)));
+}
+function bindTerms() {
+  const s = document.getElementById('term-search');
+  s?.addEventListener('input', (e) => {
+    state.termSearch = e.target.value; state.flashIdx = 0; state.flashFlipped = false;
+    const p = e.target.selectionStart; render();
+    const s2 = document.getElementById('term-search');
+    if (s2) { s2.focus(); try { s2.setSelectionRange(p, p); } catch {} }
+  });
+  document.querySelectorAll('[data-term-cat]').forEach(el => el.addEventListener('click', () => { state.termCat = el.dataset.termCat; state.flashIdx = 0; state.flashFlipped = false; render(); }));
+  document.querySelectorAll('[data-term-mode]').forEach(el => el.addEventListener('click', () => { state.termMode = el.dataset.termMode; state.flashFlipped = false; render(); }));
+  document.getElementById('btn-start-termquiz')?.addEventListener('click', () => startTermQuiz(state.termCat));
+  document.querySelectorAll('[data-toggle-term]').forEach(el => el.addEventListener('click', () => {
+    const now = toggleTermKnown(el.dataset.toggleTerm);
+    showToast(now ? '외움 표시!' : '해제했어요'); render();
+  }));
+  document.getElementById('btn-flip')?.addEventListener('click', () => { state.flashFlipped = !state.flashFlipped; render(); });
+  document.getElementById('btn-flash-prev')?.addEventListener('click', () => { const n = getFilteredTerms().length; if (n) state.flashIdx = (state.flashIdx - 1 + n) % n; state.flashFlipped = false; render(); });
+  document.getElementById('btn-flash-next')?.addEventListener('click', () => { const n = getFilteredTerms().length; if (n) state.flashIdx = (state.flashIdx + 1) % n; state.flashFlipped = false; render(); });
+  document.getElementById('btn-flash-known')?.addEventListener('click', () => {
+    const list = getFilteredTerms(); if (!list.length) return;
+    const now = toggleTermKnown(list[state.flashIdx % list.length].id);
+    showToast(now ? '외움 완료!' : '다시 볼 카드로'); render();
+  });
+}
+
+function updateHtmlPreview() {
+  const frame = document.getElementById('html-preview');
+  if (!frame) return;
+  frame.srcdoc = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>body{font-family:Pretendard,system-ui,sans-serif;padding:10px;margin:0;color:#111;line-height:1.45;font-size:14px}h1{font-size:20px;margin:0 0 6px}p{margin:0 0 8px}button{padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#f4f4f5}</style></head><body>${state.session?.codeVal || ''}</body></html>`;
+}
+
+function bindSession() {
+  const s = state.session;
+  document.getElementById('btn-exit')?.addEventListener('click', () => { state.session = null; render(); });
+  document.getElementById('btn-begin-quiz')?.addEventListener('click', () => {
+    s.step = 'quiz'; s.codeVal = s.qList[0]?.starter || ''; s.showHint = false; s.checkResults = null;
+    render(); window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+  document.querySelectorAll('[data-opt]').forEach(el => el.addEventListener('click', () => { if (s.answered) return; s.selected = Number(el.dataset.opt); render(); }));
+  const area = document.getElementById('code-input');
+  if (area) { area.addEventListener('input', (e) => { s.codeVal = e.target.value; updateHtmlPreview(); }); updateHtmlPreview(); }
+  document.querySelectorAll('[data-sym]').forEach(btn => btn.addEventListener('click', () => {
+    const el = document.getElementById('code-input'); if (!el) return;
+    const sym = btn.dataset.sym, st = el.selectionStart ?? el.value.length, en = el.selectionEnd ?? el.value.length;
+    el.value = el.value.slice(0, st) + sym + el.value.slice(en);
+    el.focus(); el.setSelectionRange(st + sym.length, st + sym.length);
+    s.codeVal = el.value; updateHtmlPreview();
+  }));
+  document.getElementById('btn-hint')?.addEventListener('click', () => { s.showHint = !s.showHint; render(); });
+  document.getElementById('btn-check')?.addEventListener('click', checkAnswer);
+  document.getElementById('btn-unsure')?.addEventListener('click', () => {
+    const q = s.qList[s.idx]; s.unsure = !s.unsure;
+    recordSRS(q.id, s.isCorrect, s.unsure);
+    showToast(s.unsure ? '내일 복습 큐에 넣었어요' : '해제했어요'); render();
+  });
+  document.getElementById('btn-next')?.addEventListener('click', () => {
+    if (s.idx < s.qList.length - 1) {
+      s.idx++; s.answered = false; s.isCorrect = false; s.selected = null;
+      s.codeVal = s.qList[s.idx]?.starter || ''; s.showHint = false; s.checkResults = null; s.unsure = false;
+      render(); window.scrollTo({ top: 0, behavior: 'instant' });
+    } else {
+      if (s.type === 'lesson' && s.lesson) {
+        markLessonDone(s.lesson.id, s.stats.correct, s.stats.correct + s.stats.wrong);
+        addXP(30); s.stats.xp += 30;
+      }
+      s.step = 'summary'; render(); window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  });
+  document.getElementById('btn-done-back')?.addEventListener('click', () => { state.session = null; render(); });
+}
+
+function checkAnswer() {
+  const s = state.session, q = s.qList[s.idx];
+  let correct = false, results = null;
+  if (q.kind === 'mc') {
+    if (s.selected === null) return;
+    correct = s.selected === q.answer;
+  } else {
+    const val = (s.codeVal || '').trim();
+    if (!val) { showToast('코드를 먼저 작성해 주세요'); return; }
+    results = q.checks.map(c => ({ label: c.label, ok: c.fn ? !!c.fn(val) : c.re.test(val) }));
+    correct = results.every(r => r.ok);
+  }
+  s.answered = true; s.isCorrect = correct; s.checkResults = results; s.unsure = false;
+  if (correct) {
+    s.stats.correct++; s.stats.xp += 10; addXP(10);
+  } else {
+    s.stats.wrong++;
+    // 듀오링고식: 방금 틀린 문제는 같은 세션 끝에 1번 더 재출제
+    if (!q.isRetry && !s.retryIds.has(q.id)) {
+      s.retryIds.add(q.id);
+      s.qList.push({ ...q, isRetry: true });
+    }
+  }
+  recordSRS(q.id, correct, false);
+  bumpStreak();
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
