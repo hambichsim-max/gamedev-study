@@ -235,6 +235,85 @@
   .concept-block h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
   .concept-block p { margin: 0; font-size: 15px; line-height: 1.65; }
 
+  /* CS50-style step slides */
+  .slide-dots { display: flex; gap: 6px; align-items: center; margin: 0 0 10px; padding: 0 4px; }
+  .slide-dots span { height: 6px; flex: 1; border-radius: 999px; background: var(--line); transition: background 150ms ease-out; }
+  .slide-dots span.past { background: var(--quiet); opacity: .5; }
+  .slide-dots span.on { background: var(--key); }
+  .slide-card { padding: 20px 18px; }
+  .slide-lesson-name { margin: 10px 0 0; font-size: 13px; font-weight: 700; color: var(--quiet); }
+  .slide-body { margin-top: 14px; }
+  .step-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    background: var(--fill); color: var(--quiet);
+  }
+  .step-pill.blue { background: var(--blue-bg); color: var(--blue); }
+  .step-pill.purple { background: var(--purple-bg); color: var(--purple); }
+  .step-pill.green { background: var(--green-bg); color: var(--green); }
+  .step-pill.amber { background: var(--amber-bg); color: var(--amber); }
+  .step-pill.red { background: var(--red-bg); color: var(--red); }
+  .slide-title { margin: 10px 0 12px; font-size: 21px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
+  .slide-body p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.72; }
+  .slide-body p:last-child { margin-bottom: 0; }
+  .breakdown { margin-top: 12px; border-radius: var(--r-in); background: var(--fill); padding: 4px 14px; }
+  .breakdown-head { font-size: 12px; font-weight: 800; color: var(--amber); margin: 0; padding: 10px 0 2px; }
+  .bd-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .breakdown-head + .bd-row { border-top: 0; }
+  .bd-tok {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px; font-weight: 700; line-height: 1.5;
+    background: var(--code-bg); color: var(--code-text);
+    padding: 3px 8px; border-radius: 7px; max-width: 100%;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .bd-desc { font-size: 14px; line-height: 1.6; }
+  .mistake-box { margin-top: 12px; border-radius: var(--r-in); background: var(--red-bg); padding: 12px 14px; }
+  .mistake-head { margin: 0 0 8px; font-size: 12px; font-weight: 800; color: var(--red); }
+  .mistake-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .mistake-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; font-size: 13.5px; line-height: 1.55; }
+  .mistake-list li::before { content: '✕ 흔한 실수'; font-size: 11px; font-weight: 800; color: var(--red); }
+  .mistake-bad {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px; font-weight: 700; line-height: 1.5;
+    background: var(--code-bg); color: var(--code-text);
+    padding: 3px 8px; border-radius: 7px; max-width: 100%;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .slide-nav {
+    position: sticky; bottom: 0; z-index: 5;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px;
+    margin: 14px -4px 0; padding: 12px 4px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--ground) 78%, transparent);
+  }
+  .slide-nav > button { margin-top: 0; min-height: 52px; }
+  .slide-nav .btn-sub:disabled, .sheet-foot .btn-sub:disabled { opacity: .35; }
+  .concept-peek { margin: 0 0 12px; min-height: 44px; }
+
+  /* Concept review bottom sheet */
+  .sheet-backdrop {
+    position: fixed; inset: 0; z-index: 60; background: rgb(0 0 0 / .45);
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .sheet {
+    width: 100%; max-width: 820px; height: min(90dvh, 100%);
+    background: var(--ground); border-radius: 22px 22px 0 0;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 8px; }
+  .sheet-head-txt { min-width: 0; }
+  .sheet-title { margin: 0; font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sheet-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--quiet); font-weight: 600; }
+  .sheet-close { min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--fill); font-size: 13.5px; font-weight: 700; flex-shrink: 0; }
+  .sheet-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 16px 14px; min-height: 0; }
+  .sheet-body .slide-card { padding: 18px 16px; }
+  .sheet-foot {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px;
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--card); box-shadow: 0 -4px 16px rgb(0 0 0 / .06);
+  }
+  .sheet-foot > button { margin-top: 0; min-height: 50px; }
+
   .tag {
     display: inline-flex; align-items: center; padding: 2px 8px;
     border-radius: 999px; font-size: 11px; font-weight: 700;
@@ -454,12 +533,77 @@ window.CSHARP_LESSONS = [
     title: '변수와 자료형: 메모리 칸 만들기', est: '6분',
     concepts: [
       {
-        h: 'C#은 자료형을 먼저 적고 세미콜론(;)으로 끝낸다',
-        p: 'int(정수), float(소수, 끝에 f), double(정밀 소수), string(문자열, 큰따옴표), char(문자 1개, 작은따옴표), bool(true/false)이 기본 6종입니다. var는 대입되는 값으로 타입을 자동 추론하지만 지역 변수에만 씁니다.',
-        code: `int hp = 100;\nfloat speed = 5.5f;\ndouble pi = 3.141592;\nstring name = "Hero";\nchar rank = 'S';\nbool isAlive = true;`,
+        kind: 'question',
+        h: '게임 속 캐릭터의 체력 100은 어디에 저장될까?',
+        p: [
+          '게임을 만들면 숫자가 끝없이 등장합니다. 체력 100, 이동 속도 5.5, 이름 "Hero", 살아 있는지 여부(true/false). 컴퓨터는 이 값들을 어딘가에 기억해 두었다가 필요할 때 꺼내 써야 합니다.',
+          '이번 레슨에서는 값을 담아 두는 칸, 즉 변수와 자료형을 배웁니다. 다 읽고 나면 int hp = 100; 이 한 줄이 정확히 무슨 뜻인지, 왜 꼭 자료형을 먼저 적어야 하는지 알게 됩니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '이름표를 붙인 사물함',
+        p: [
+          '학교 복도에 나란히 놓인 사물함을 떠올려 보세요. 사물함마다 내용물이 다르고, 문 앞에는 이름표가 붙어 있습니다. "체력"이라고 적힌 사물함에는 100이, "이름"이라고 적힌 사물함에는 "Hero"가 들어 있죠.',
+          '변수는 바로 이 사물함입니다. hp라는 이름표를 붙여 칸을 하나 만들고, 그 안에 100을 넣습니다. 나중에 코드에서 hp라고 부르면 컴퓨터는 그 이름표가 붙은 사물함을 찾아 값을 꺼내옵니다.',
+          '그런데 사물함에는 정해진 용도가 있습니다. 숫자만 들어가는 칸에 글자를 넣을 수는 없겠죠. 그래서 사물함을 만들 때 "어떤 종류를 담을지"를 미리 정해 두는데, 그것이 자료형입니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '컴퓨터는 0과 1만으로 모든 것을 기억한다',
+        p: [
+          '컴퓨터의 메모리는 아주 긴 사물함 줄이고, 각 칸은 0 또는 1만 담을 수 있습니다. 숫자 100은 이진수 1100100으로, 글자 A는 65라는 약속된 숫자로 바뀌어 저장됩니다. 즉 메모리 안에는 그냥 비트(0/1)만 가득합니다.',
+          '그래서 컴퓨터는 "이 칸의 비트를 숫자로 읽을지, 글자로 읽을지"를 알아야 합니다. C#이 자료형을 반드시 적게 만드는 이유가 여기 있습니다. int는 "정수로 읽어라", string은 "글자로 읽어라"라고 메모리에게 붙여 주는 표지판인 셈입니다.',
+          '또 하나 재미있는 점: 소수를 담는 float는 컴퓨터가 2진수로 정확히 표현하지 못하는 값들이 있어서 미세한 오차가 생길 수 있습니다. 그래서 금액처럼 정확해야 하는 계산에는 decimal을 씁니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '기본 6종 자료형을 한 번에 써 보기',
+        p: 'C#에서는 "자료형 이름 = 값;" 순서로 변수를 만듭니다. 세미콜론(;)은 "이 문장은 여기서 끝"이라는 마침표입니다.',
+        code: `int hp = 100;
+float speed = 5.5f;
+double pi = 3.141592;
+string name = "Hero";
+char rank = 'S';
+bool isAlive = true;`,
+        breakdown: [
+          ['int hp = 100;', 'int는 정수만 담는 칸. hp라는 이름의 칸을 만들고 100을 넣습니다.'],
+          [
+            'float speed = 5.5f;',
+            'float는 소수를 담는 칸. 숫자 끝에 f를 붙여 "이건 float 값"이라고 알려 줍니다.'
+          ],
+          [
+            'double pi = 3.141592;',
+            'double은 float보다 더 정밀한 소수용 칸입니다. f 없이 그냥 씁니다.'
+          ],
+          ['string name = "Hero";', 'string은 글자 여러 개. 큰따옴표로 감쌉니다.'],
+          ['char rank = \'S\';', 'char는 딱 한 글자. 작은따옴표로 감쌉니다.'],
+          ['bool isAlive = true;', 'bool은 true(참) 또는 false(거짓) 둘 중 하나만 담습니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '소수에 f를 빼먹으면 바로 빨간 줄',
+        p: 'C#에서 3.5처럼 f를 붙이지 않은 소수는 자동으로 double로 취급됩니다. 더 큰 그릇(double)을 더 작은 그릇(float)에 넣으려 하면 컴퓨터가 "값이 잘릴 수 있다"며 컴파일 오류를 냅니다.',
+        mistakes: [
+          [
+            'float jumpPower = 8.5;',
+            '8.5는 double로 취급돼 컴파일 오류! 8.5f처럼 끝에 f를 붙입니다.'
+          ],
+          ['char key = "E";', 'char는 작은따옴표 \'E\'만 받습니다. 큰따옴표는 string 전용입니다.'],
+          ['int hp = 100', '세미콜론(;)이 없으면 "문장이 끝나지 않았다"는 오류가 납니다.']
+        ],
         compare: [
-          ['int vs float', 'int는 10, -3 같은 정수만, float는 3.5f처럼 소수를 담습니다. float 리터럴 끝의 f는 필수입니다.'],
-          ['string vs char', 'string은 "ABC"(큰따옴표), char는 \'A\'(작은따옴표, 딱 1글자)입니다.']
+          [
+            'int vs float',
+            'int는 10, -3 같은 정수만, float는 3.5f처럼 소수를 담습니다. float 값 뒤의 f는 필수입니다.'
+          ],
+          [
+            'string vs char',
+            'string은 "ABC"(큰따옴표, 여러 글자), char는 \'A\'(작은따옴표, 딱 1글자)입니다.'
+          ]
         ]
       }
     ],
@@ -502,12 +646,68 @@ window.CSHARP_LESSONS = [
     title: '연산자 · 형변환 · 문자열 보간', est: '6분',
     concepts: [
       {
-        h: '정수 나눗셈 함정과 $"..." 보간',
-        p: 'int / int 결과는 소수점이 버려집니다(5 / 2 == 2). 실수 비율(예: 체력바 hp / maxHp)을 구할 때는 반드시 한쪽을 (float)로 형변환해야 합니다. 출력할 때는 $"HP: {hp}" 문자열 보간이 가장 깔끔합니다.',
-        code: `float ratio = (float)hp / maxHp;\nint rem = 10 % 3;            // 1\nscore += 50;\nstring ui = $"HP: {hp}/{maxHp}";`,
+        kind: 'question',
+        h: '체력 50/100을 체력바에 0.5로 채우려면?',
+        p: [
+          '플레이어 체력이 50, 최대 체력이 100일 때 체력바를 절반만큼 채우고 싶습니다. 그래서 이렇게 썼습니다. float ratio = hp / maxHp;',
+          '그런데 결과는 0.5가 아니라 0! 게임 체력바는 텅 비어 버립니다. 도대체 왜 이런 일이 벌어질까요? 이 레슨에서는 이 함정의 정체와, 그것을 피하는 형변환·문자열 보간을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '사탕 5개를 2명이 나누는 초등학생',
+        p: [
+          '사탕 5개를 친구 2명이 똑같이 나누면 한 명에 2개, 1개가 남습니다. "몫은 2, 나머지는 1". 초등학교 정수 나눗셈은 딱 이 계산입니다.',
+          '컴퓨터의 int ÷ int도 똑같습니다. 5 / 2의 답은 2이고, 0.5 같은 소수점 뒤는 아예 버립니다. 정수끼리 나누면 "몫"만 남죠.',
+          '소수점까지 알고 싶다면 둘 중 하나를 미리 소수(float)로 바꿔 놔야 합니다. "이 계산은 소수 나눗셈이야"라고 미리 알려 주는 일이 바로 형변환입니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '형을 맞춰야 계산 규칙이 바뀐다',
+        p: [
+          '컴퓨터의 계산기에는 "정수용 계산기"와 "실수용 계산기"가 따로 있습니다. int와 int가 만나면 정수용 계산기가 돌고, 결과도 int입니다.',
+          '그래서 float ratio = hp / maxHp;은 (1) 오른쪽 hp / maxHp를 먼저 계산(정수 나눗셈 → 0), (2) 그 0을 float 변수에 저장(0f) 순서로 진행됩니다. 왼쪽의 float는 계산이 다 끝난 뒤에야 등장해요.',
+          '반대로 (float)hp / maxHp라고 쓰면 hp가 먼저 실수 50.0으로 바뀌고, 실수 ÷ 정수는 실수 나눗셈이 되어 0.5f가 나옵니다. 형변환은 원래 hp를 바꾸지 않고 "이번 계산에만" 실수로 참여시킵니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '나머지 · 복합 대입 · 문자열 보간 한 묶음',
+        p: '자주 쓰는 연산자 세 가지를 한 번에 봅시다. 나머지(%), 복합 대입(+=), 그리고 문자열 보간($)입니다.',
+        code: `float ratio = (float)hp / maxHp;
+int rem = 10 % 3;
+score += 50;
+string ui = $"HP: {hp}/{maxHp}";`,
+        breakdown: [
+          ['(float)hp', 'hp를 실수로 잠깐 바꿔서 계산에 참여시킵니다. 원래 hp는 그대로 50입니다.'],
+          ['/ maxHp', '실수 ÷ 정수가 되어 소수점까지 계산됩니다. 50.0 / 100 → 0.5f'],
+          ['10 % 3', '%는 나머지 연산자. 10을 3으로 나눈 나머지 1이 rem에 들어갑니다.'],
+          ['score += 50;', 'score = score + 50;을 줄여 쓴 것. 복합 대입 연산자입니다.'],
+          ['$"..."', '문자열 앞에 $를 붙이면 중괄호 안의 변수 값이 글자로 바뀌어 끼워집니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '= 와 == 를 바꿔 쓰는 실수',
+        p: '가장 자주 나는 문법 사고입니다. 대입과 비교는 기호 하나 차이지만 뜻은 완전히 다릅니다. 그리고 int끼리 나누는 함정도 다시 짚어 봅시다.',
+        mistakes: [
+          ['if (hp = 0) { ... }', '= 는 대입입니다. 비교하려면 if (hp == 0) 처럼 == 를 씁니다.'],
+          [
+            'float ratio = hp / maxHp;',
+            'int끼리 먼저 나눠서 0이 됩니다. (float)hp / maxHp 처럼 한쪽을 실수로 바꾸세요.'
+          ],
+          [
+            'string msg = "Score: " + score;',
+            '오류는 아니지만 $"Score: {score}"가 읽기 쉽고 실수도 적습니다.'
+          ]
+        ],
         compare: [
-          ['= vs ==', '= 는 값 대입(저장), == 는 동등 비교(true/false)입니다.'],
-          ['"HP:" + hp vs $"HP:{hp}"', '문자열 보간($"...")은 + 덧셈보다 읽기 쉽고 실수가 적습니다.']
+          ['= vs ==', '= 는 값 저장(대입), == 는 같은지 비교해 true/false를 냅니다.'],
+          [
+            '"HP:" + hp vs $"HP:{hp}"',
+            '결과는 같지만 보간($)은 변수가 어디에 들어가는지 눈에 보여 읽기 쉽습니다.'
+          ]
         ]
       }
     ],
@@ -552,12 +752,80 @@ window.CSHARP_LESSONS = [
     title: '조건문 if / else / switch · 삼항', est: '6분',
     concepts: [
       {
-        h: '게임 규칙을 코드로 번역하기',
-        p: 'if / else if / else는 범위 판정에, switch는 고정 상태(State/Enum) 분기에, 삼항 연산자(조건 ? 참값 : 거짓값)는 짧은 값 선택에 씁니다.',
-        code: `if (hp <= 0) Die();\nelse if (hp < 30) WarnLowHp();\n\nstring label = isClear ? "WIN" : "RETRY";`,
+        kind: 'question',
+        h: '체력이 0이면 죽고, 30 아래면 경고, 아니면 회복 — 코드로 어떻게 쓸까?',
+        p: [
+          '게임의 규칙은 대부분 "~라면 ~한다" 형태입니다. 체력이 0 이하면 사망, 30 아래면 경고, 그 밖에는 회복. 그리고 "클리어했으면 WIN, 아니면 RETRY" 같은 두 갈래 선택도 있죠.',
+          '이 레슨에서는 규칙을 조건문 if / else if / else, 고정 상태용 switch, 짧은 값 선택용 삼항 연산자로 옮기는 법을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '갈림길의 표지판 — 위에서부터 차례로 확인한다',
+        p: [
+          '큰 갈림길에 표지판이 세워져 있다고 상상해 보세요. 맨 위 표지판 "체력 0 이하 → 사망". 첫 번째 표지판이 맞으면 그 길로 가고, 아래 표지판들은 쳐다보지도 않습니다.',
+          '첫 표지판이 틀리면 그다음 "체력 30 미만 → 경고"를 확인하고, 그것도 아니면 마지막 else 길로 갑니다. 이게 if / else if / else의 정확한 동작 순서입니다.',
+          '그래서 표지판의 순서가 아주 중요합니다. 좁고 강한 조건(체력 0)을 위에, 넓은 조건(체력 30 미만)을 아래에 둬야 해요.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '조건은 결국 true/false 하나 — && · || · ! 로 조합한다',
+        p: [
+          'if 뒤 괄호에는 true 또는 false가 나오는 식이 들어갑니다. hp <= 0은 true/false를 내는 비교식이고, bool 변수 isStunned도 그 자체로 조건이 됩니다.',
+          '여러 조건을 합칠 때는 &&(그리고), ||(또는), !(아니다)를 씁니다. "스태미나 10 이상이고 기절하지 않았을 때"는 stamina >= 10 && !isStunned 입니다.',
+          'switch는 값이 딱 정해진 상태(0, 1, 2 또는 enum)를 여러 갈래로 나눌 때 씁니다. 삼항 연산자 조건 ? 참값 : 거짓값은 if를 네 줄 쓰는 대신 한 줄로 두 값 중 하나를 고를 때 씁니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: 'if / else if / else · 삼항 · switch 한 묶음',
+        p: '세 가지 모습을 나란히 놓고 봅시다. 위에서부터 순서대로 확인한다는 점이 핵심입니다.',
+        code: `if (hp <= 0) Die();
+else if (hp < 30) WarnLowHp();
+else Heal();
+
+string label = isClear ? "WIN" : "RETRY";
+
+switch (state) {
+  case 0: Idle(); break;
+  case 1: Attack(); break;
+  default: break;
+}`,
+        breakdown: [
+          ['if (hp <= 0) Die();', '첫 조건이 참이면 Die() 실행 후 아래 else는 건너뜁니다.'],
+          ['else if (hp < 30)', '앞 조건이 거짓일 때만 확인합니다. hp가 0이면 여기까지 오지 않죠.'],
+          ['else Heal();', '위 조건이 모두 거짓일 때 실행. 기본값 역할입니다.'],
+          ['isClear ? "WIN" : "RETRY"', '조건이 참이면 앞의 값, 거짓이면 뒤의 값을 고릅니다.'],
+          [
+            'case 0: ... break;',
+            'switch에서 해당 값이면 실행. break로 빠져나오지 않으면 컴파일 오류입니다.'
+          ],
+          ['default:', '어느 case에도 맞지 않을 때 실행되는 자리입니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '조건 순서를 바꾸면 결과가 달라진다',
+        p: '조건문은 위에서부터 첫 번째로 참이 된 곳에서 멈춥니다. 순서와 괄호, 그리고 = 와 ==를 조심하세요.',
+        mistakes: [
+          [
+            `if (hp < 30) ...
+else if (hp <= 0) ...`,
+            'hp가 0이면 첫 조건(hp < 30)에 먼저 걸려 경고만 나옵니다. 좁은 조건(<= 0)을 위에 둡니다.'
+          ],
+          [
+            'if (isGrounded = true)',
+            '비교가 아니라 대입입니다. if (isGrounded) 또는 == true 로 씁니다.'
+          ],
+          [
+            'if (a || b && c)',
+            '&&가 ||보다 먼저 계산됩니다. 의도가 다르면 (a || b) && c처럼 괄호로 묶으세요.'
+          ]
+        ],
         compare: [
-          ['&& vs ||', '&&는 둘 다 참, ||는 하나만 참이어도 참입니다.'],
-          ['if vs 삼항(?:)', '긴 로직은 if, 단순 값 두 개 중 선택은 삼항 연산자가 간결합니다.']
+          ['&& vs ||', '&&는 둘 다 참이어야 참, ||는 하나만 참이어도 참입니다.'],
+          ['if vs 삼항(?:)', '여러 줄 로직은 if, 두 값 중 하나 고르기는 조건 ? 참 : 거짓 이 간결합니다.']
         ]
       }
     ],
@@ -600,12 +868,77 @@ window.CSHARP_LESSONS = [
     title: '반복문 for / while / foreach', est: '6분',
     concepts: [
       {
-        h: '반복·탐색·누적 계산',
-        p: 'for는 인덱스 제어(스폰, 2중 격자 맵), while은 조건 대기(재시도, 코루틴 루프), foreach는 컬렉션 순회에 씁니다. break는 완전 탈출, continue는 이번 회차만 건너뜁니다.',
-        code: `int sum = 0;\nfor (int i = 1; i <= 5; i++) {\n    sum += i; // 15\n}\nforeach (Enemy e in enemies) {\n    if (e == null) continue;\n    e.ResetState();\n}`,
+        kind: 'question',
+        h: '몬스터 100마리를 소환하려면 코드를 100줄 복사해야 할까?',
+        p: [
+          '웨이브마다 몬스터를 100마리 소환한다고 합시다. SpawnEnemy();를 100번 붙여 넣는다면? 코드는 금방 지저분해지고, 100을 200으로 바꾸는 순간 다시 복사 지옥이 열립니다.',
+          '반복문은 같은 코드를 "몇 번 반복"으로 바꿔 주는 장치입니다. 이 레슨에서는 for, while, foreach 세 가지 반복문과 탈출(break)·건너뛰기(continue)를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '체육관 왕복 달리기 — 몇 바퀴, 언제까지',
+        p: [
+          '체육 선생님이 "1번부터 5번까지, 1씩 세면서 5번 왕복 뛰어"라고 말하면, 시작 번호(1), 계속할 조건(5 이하), 한 바퀴 후 증가(+1)가 정해져 있는 거죠. 이게 for문입니다.',
+          '반대로 "지칠 때까지 계속 뛰어"라면 언제 끝날지 모르는 while문입니다. 조건이 여전히 참인지는 매 바퀴 확인합니다.',
+          '그리고 "저 상자들 각각에 이름표를 붙여"처럼 컬렉션 안의 항목을 하나씩 꺼내 쓰는 일은 foreach가 맡습니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '반복문은 세 부품으로 돌아간다',
+        p: [
+          'for문은 초기식(시작 번호 i = 0), 조건식(i < count), 증감식(i++) 세 부품으로 이루어집니다. 순서는 초기식 → 조건 확인 → 본문 → 증감식 → 조건 확인 → … 입니다.',
+          '컬렉션은 순서대로 담겨 있어서, List<T>나 배열을 foreach로 돌면 안에 든 항목을 하나씩 꺼내 쓸 수 있습니다.',
+          'break는 반복문을 완전히 탈출하고, continue는 이번 바퀴만 건너뛰고 다음 바퀴로 넘어갑니다. 이 둘을 구분하면 "조건에 맞는 것만 처리"하는 코드가 깔끔해집니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '합계 누적(for)과 전체 처리(foreach)',
+        p: '1부터 5까지 더해 보는 for와, 적들을 모두 초기화하는 foreach를 나란히 봅시다.',
+        code: `int sum = 0;
+for (int i = 1; i <= 5; i++) {
+    sum += i;
+}
+foreach (Enemy e in enemies) {
+    if (e == null) continue;
+    e.ResetState();
+}`,
+        breakdown: [
+          ['int i = 1', '시작 번호. 반복은 i가 1일 때부터 시작합니다.'],
+          ['i <= 5', '계속할 조건. 거짓이 되면 반복문을 빠져나갑니다.'],
+          ['i++', '한 바퀴 끝나면 i를 1 늘립니다. 이게 없으면 무한 루프!'],
+          ['sum += i', '매 바퀴 sum에 현재 i를 더해 갑니다. 결과는 15.'],
+          ['foreach (Enemy e in enemies)', 'enemies에 담긴 Enemy를 하나씩 꺼내 e에 담습니다.'],
+          ['if (e == null) continue;', 'null인 항목은 이번 바퀴만 건너뛰고 다음 항목으로 넘어갑니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'foreach 안에서 리스트를 지우면 예외가 난다',
+        p: '반복 중인 컬렉션을 그 반복문 안에서 바꾸면 컴퓨터가 "보던 목록이 변했다"며 예외를 던집니다. 인덱스의 경계와 무한 루프도 조심하세요.',
+        mistakes: [
+          [
+            `foreach (Enemy e in enemies)
+  if (e.hp <= 0) enemies.Remove(e);`,
+            'foreach 도중 컬렉션을 바꾸면 InvalidOperationException이 납니다. Count-1부터 0으로 내려가는 for문으로 지우세요.'
+          ],
+          [
+            'for (int i = 0; i <= list.Count; i++)',
+            '인덱스는 0부터 Count-1까지입니다. <= 를 쓰면 마지막에 범위 밖 오류가 납니다.'
+          ],
+          ['while (true) { ... }', 'break 조건이 없으면 게임이 영원히 그 자리에 멈춥니다.']
+        ],
         compare: [
-          ['break vs continue', 'break는 반복문 끝으로 즉시 나가고, continue는 다음 i로 넘어갑니다.'],
-          ['for vs foreach', 'foreach 안에서는 컬렉션에 Add/Remove를 하면 예외가 납니다. 수정/삭제할 땐 뒤에서 앞으로 도는 for문을 씁니다.']
+          [
+            'break vs continue',
+            'break는 반복문을 완전히 빠져나가고, continue는 이번 바퀴만 건너뛰고 다음으로 넘어갑니다.'
+          ],
+          [
+            'for vs foreach',
+            'for는 번호(인덱스)로 직접 제어, foreach는 항목을 하나씩 순서대로 꺼내기. 수정·삭제에는 역순 for가 안전합니다.'
+          ]
         ]
       }
     ],
@@ -650,12 +983,84 @@ window.CSHARP_LESSONS = [
     title: '배열 · List<T> · Dictionary', est: '7분',
     concepts: [
       {
-        h: '게임 데이터를 담는 3대 컬렉션',
-        p: 'Array는 크기 고정, List<T>는 순서 있는 가변 목록, Dictionary<K, V>는 키(이름/ID)로 값을 O(1)에 찾는 사전입니다. 없는 키를 바로 꺼내면 에러가 나므로 TryGetValue()를 쓰는 것이 안전합니다.',
-        code: `List<string> bag = new List<string>();\nbag.Add("Potion");\n\nDictionary<string, int> items = new Dictionary<string, int>();\nitems["Potion"] = 3;\nif (items.TryGetValue("Potion", out int qty)) { /* 사용 */ }`,
+        kind: 'question',
+        h: '인벤토리와 아이템 사전 — 수백 개 데이터를 어떻게 담을까?',
+        p: [
+          '포션 3개, 검 1개, 골드 500을 저장해야 합니다. 변수를 포션, 검, 골드 따로따로 만들면 아이템이 200종일 때 변수 200개가 생깁니다.',
+          '이 레슨에서는 여러 값을 하나로 묶어 담는 3대 컬렉션 — 배열(Array), 목록(List<T>), 사전(Dictionary) — 을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '사물함 줄(배열) · 늘어나는 서랍함(List) · 색인 달린 백과사전(Dictionary)',
+        p: [
+          '배열은 벽에 딱 붙어 있는 사물함 한 줄입니다. 칸 개수가 처음부터 정해져 있고, "3번 칸"처럼 번호(인덱스)로 꺼냅니다.',
+          'List는 서랍이 늘어나는 캐비닛입니다. 필요하면 칸이 저절로 추가되어(Add) 마음대로 커집니다. 하지만 여전히 번호로 꺼내죠.',
+          'Dictionary는 색인이 달린 백과사전입니다. "포션"이라는 단어로 바로 그 항목을 찾습니다. 처음부터 끝까지 한 장씩 넘길 필요가 없어서, 아이템 이름이나 ID로 찾기엔 훨씬 빠릅니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '번호로 찾기 O(n) vs 이름으로 찾기 O(1)',
+        p: [
+          'List에서 10000번째 항목을 찾으려면 앞에서부터 세면서 가야 합니다. 정렬·순서 대한 일에는 딱 좋지만, "포션이 몇 개지?"라고 물을 때는 매번 처음부터 뒤져야 합니다.',
+          'Dictionary는 키를 특별한 규칙(해시)으로 계산해 저장 위치를 바로 알아냅니다. 그래서 항목이 100개든 100만 개든 "포션"은 거의 한 번에 찾습니다. 이 횟수를 O(1)이라고 합니다.',
+          '그런데 사전에 없는 단어를 []로 찾으면 예외(KeyNotFoundException)가 납니다. 그래서 TryGetValue로 "있으면 꺼내고, 없으면 false"를 받는 방식이 안전합니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: 'List로 담고, Dictionary로 이름으로 찾기',
+        p: '가방(List)에 아이템을 넣고, 아이템 개수 표(Dictionary)에서 포션이 몇 개인지 안전하게 꺼내 봅시다.',
+        code: `List<string> bag = new List<string>();
+bag.Add("Potion");
+
+Dictionary<string, int> items = new Dictionary<string, int>();
+items["Potion"] = 3;
+if (items.TryGetValue("Potion", out int qty)) {
+    Debug.Log(qty);
+}`,
+        breakdown: [
+          [
+            'new List<string>()',
+            'string을 담는 빈 List를 새로 만듭니다. <> 안에는 담을 타입을 적습니다.'
+          ],
+          ['bag.Add("Potion");', '빈 가방에 항목을 하나 추가합니다. 칸이 저절로 늘어납니다.'],
+          ['Dictionary<string, int>', '키는 string(이름), 값은 int(개수)인 사전을 만듭니다.'],
+          ['items["Potion"] = 3;', '키 "Potion"에 값 3을 저장합니다. 없던 키면 새로 만들어집니다.'],
+          [
+            'TryGetValue("Potion", out int qty)',
+            '키가 있으면 true와 함께 값을 qty에 채워 줍니다. 없으면 false만 돌려줍니다.'
+          ]
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '없는 키를 그냥 꺼내면 게임이 멈춘다',
+        p: '컬렉션의 경계(없는 인덱스, 없는 키)를 넘으면 예외가 나고 게임이 바로 멈춥니다. 그리고 배열과 List는 크기를 묻는 방법이 다릅니다.',
+        mistakes: [
+          [
+            'int n = items["Sword"];',
+            '없는 키를 []로 꺼내면 KeyNotFoundException! TryGetValue로 확인하고 꺼내세요.'
+          ],
+          [
+            'bag[3] (bag에 1개뿐)',
+            '없는 인덱스에 접근하면 ArgumentOutOfRangeException이 납니다.'
+          ],
+          [
+            'array.Count / list.Length',
+            '배열은 .Length, List와 Dictionary는 .Count입니다. 서로 바꿔 쓰면 컴파일 오류.'
+          ]
+        ],
         compare: [
-          ['.Length vs .Count', '배열은 .Length, List와 Dictionary는 .Count 입니다.'],
-          ['List vs Dictionary', '인덱스(0,1,2)로 순서대로 돌 땐 List, ID나 이름으로 즉시 조회할 땐 Dictionary가 훨씬 빠릅니다.']
+          [
+            '.Length vs .Count',
+            '배열은 .Length, List와 Dictionary는 .Count로 개수를 셉니다.'
+          ],
+          [
+            'List vs Dictionary',
+            '번호(0,1,2) 순서대로 돌 때는 List, 이름·ID로 즉시 찾을 때는 Dictionary가 훨씬 빠릅니다.'
+          ]
         ]
       }
     ],
@@ -697,9 +1102,88 @@ window.CSHARP_LESSONS = [
     title: 'enum(열거형)과 상태 관리', est: '5분',
     concepts: [
       {
-        h: '매직 넘버(0, 1, 2) 대신 이름 붙은 상수',
-        p: 'state == 2라고 적으면 2가 공격인지 사망인지 헷갈립니다. enum을 쓰면 GameState.Playing, EnemyState.Attack처럼 읽기 쉽고 switch와 궁합이 완벽합니다.',
-        code: `public enum EnemyState { Idle, Chase, Attack, Dead }\nEnemyState state = EnemyState.Idle;`
+        kind: 'question',
+        h: 'state == 2는 공격일까, 사망일까?',
+        p: [
+          '적의 상태를 0, 1, 2 같은 숫자로만 관리한다고 해 봅시다. 코드 어딘가에 if (state == 2)가 보이면 2가 무엇인지 알 수가 없습니다. 주석으로 적어 두어도 금방 잊히죠.',
+          'enum(열거형)은 이 숫자들에게 사람이 읽는 이름을 붙여 줍니다. EnemyState.Attack이라고 쓰면 누가 봐도 공격입니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '신호등 색에 이름을 붙이기',
+        p: [
+          '신호등을 "1번 불, 2번 불, 3번 불"이라고 부르면 헷갈립니다. 빨강, 노랑, 초록이라고 이름을 붙이면 누가 봐도 통합니다.',
+          'enum은 바로 이 이름표입니다. 컴퓨터 안에서는 결국 0, 1, 2 같은 정수로 저장되지만, 코드에서는 반드시 이름으로만 쓰게 해 줍니다.',
+          '그래서 오타를 치면 "Attack" 대신 "Atack"이라고 쓰면 프로그램을 실행하기도 전에 컴파일러가 "그런 상태는 없어요"라고 잡아 줍니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'enum은 숫자에 이름을 붙인 것이고, switch와 찰떡이다',
+        p: [
+          'enum을 쓰면 값을 사람이 읽을 수 있는 이름으로만 다룰 수 있고, 정해진 항목 밖의 값은 아예 대입할 수 없습니다. 이걸 타입 안전성이라고 합니다.',
+          '내부적으로는 0부터 차례로 번호가 붙습니다(Idle = 0, Chase = 1, …). 하지만 코드에서 그 번호를 직접 쓸 일은 없어야 합니다.',
+          '상태처럼 "정해진 항목 중 하나"를 여러 갈래로 나눌 때는 enum과 switch가 최고의 궁합입니다. switch에 enum을 넣으면 가능한 상태를 한눈에 볼 수 있는 분기가 됩니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: 'enum 선언하고, 상태를 이름으로 비교하기',
+        p: '적의 네 가지 상태를 enum으로 선언하고, 상태에 따라 다르게 행동하는 모습을 봅시다.',
+        code: `public enum EnemyState { Idle, Chase, Attack, Dead }
+
+EnemyState state = EnemyState.Idle;
+
+switch (state) {
+  case EnemyState.Attack: Attack(); break;
+  case EnemyState.Dead: return;
+}`,
+        breakdown: [
+          [
+            'public enum EnemyState { ... }',
+            'EnemyState라는 이름으로 상태 목록을 만듭니다. 항목은 쉼표로 나열합니다.'
+          ],
+          [
+            'Idle, Chase, Attack, Dead',
+            '순서대로 0, 1, 2, 3의 번호가 붙지만, 코드에서는 이름으로만 씁니다.'
+          ],
+          [
+            'EnemyState state = EnemyState.Idle;',
+            'enum 타입의 변수를 만들고 Idle 상태로 시작합니다.'
+          ],
+          ['switch (state)', 'state의 현재 값에 따라 case를 골라 실행합니다.'],
+          ['case EnemyState.Attack:', '숫자 2가 아니라 이름 Attack과 비교하므로 뜻이 분명합니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'enum 값을 숫자로 바꿔 쓰는 실수',
+        p: 'enum의 장점은 "이름으로만 쓴다"는 것입니다. 숫자나 문자열로 우회하면 장점이 사라지고, 오타는 실행 중에야 터집니다.',
+        mistakes: [
+          [
+            'if (state == 2)',
+            '2가 무엇인지 코드만 보고는 알 수 없습니다. EnemyState.Attack처럼 이름으로 비교하세요.'
+          ],
+          [
+            'state = 1;',
+            'enum 변수에 정수를 바로 대입할 수 없습니다(컴파일 오류). state = EnemyState.Chase;로 씁니다.'
+          ],
+          [
+            'enum EnemyState { Idle, Idle }',
+            '같은 이름을 두 번 쓰면 컴파일 오류! 이름은 겹칠 수 없습니다.'
+          ]
+        ],
+        compare: [
+          [
+            'enum vs int 상수',
+            'int는 아무 숫자나 들어가 실수가 드러나지 않지만, enum은 정해진 이름만 허용해 컴파일 단계에서 오류를 잡습니다.'
+          ],
+          [
+            'enum vs string 상태',
+            '문자열은 오타("Atack")가 실행 중에야 드러나고, enum은 컴파일 단계에서 바로 잡아 줍니다.'
+          ]
+        ]
       }
     ],
     questions: [
@@ -729,9 +1213,71 @@ window.CSHARP_LESSONS = [
     title: '함수 · 매개변수 · 오버로딩 · out/ref', est: '7분',
     concepts: [
       {
-        h: '작고 재사용 가능한 단위로 쪼개기',
-        p: '반환값이 없으면 void, 있으면 return을 사용합니다. 오버로딩은 같은 이름 함수를 매개변수 구성만 다르게 여러 개 만드는 것입니다. ref는 기존 변수를 수정해 넘길 때, out은 함수 안에서 반드시 새 값을 채워 돌려줄 때 씁니다.',
-        code: `int CalcDamage(int atk, int def) {\n    int dmg = atk - def;\n    return dmg < 1 ? 1 : dmg; // 최소 데미지 1\n}`
+        kind: 'question',
+        h: '같은 데미지 계산을 10곳에 복사해 붙이면?',
+        p: [
+          '공격력에서 방어력을 빼는 계산을 공격 코드 10곳에 복사해 붙였다고 합시다. 나중에 "최소 데미지 1"을 넣으려면 10곳을 전부 찾아 고쳐야 하고, 한 곳만 빠뜨리면 버그가 됩니다.',
+          '함수는 이 계산을 한 곳에 모아 이름을 붙이는 장치입니다. 이 레슨에서는 함수의 기본 모양, 매개변수, 오버로딩, 그리고 ref/out을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '자판기 — 재료를 넣으면 결과가 나온다',
+        p: [
+          '자판기에 동전(재료)을 넣고 버튼을 누르면 음료(결과)가 나옵니다. 자판기 안에서 무슨 일이 일어나는지는 몰라도 누구나 같은 결과를 얻죠.',
+          '함수도 똑같습니다. 매개변수(동전)를 넣으면 함수 안의 계산을 거쳐 반환값(음료)이 나옵니다. CalcDamage(40, 10)처럼 부르면 안에서 atk - def를 계산해 돌려줍니다.',
+          '자판기 중에는 결과 없이 "안내 방송만 하는" 것도 있는데, 그게 void 함수입니다. 그리고 같은 자판기에 큰 동전용 버튼과 작은 동전용 버튼이 따로 있는 것처럼, 같은 이름의 함수를 여러 모양으로 만들 수도 있습니다(오버로딩).'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'void인가 return인가 · 값 복사와 ref/out',
+        p: [
+          '함수가 끝날 때 값을 돌려주지 않으면 반환형을 void로 씁니다. return 문을 만나면 즉시 함수가 끝나고, 뒤의 코드는 실행되지 않습니다.',
+          'C#의 기본 전달 방식은 "값 복사"입니다. int hp를 넘기면 그 숫자가 복사돼 가서, 함수 안에서 바꿔도 원본은 그대로입니다. 원본을 바꾸려면 ref를 붙입니다.',
+          'out은 "함수가 값을 채워서 돌려줄 테니 빈 그릇을 가져가라"는 뜻입니다. 호출 전에 초기화할 필요가 없고, 대신 함수 안에서 반드시 값을 할당해야 합니다. TryGetValue의 out int qty가 바로 그 예입니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '최소 데미지 1을 보장하는 CalcDamage 함수',
+        p: '공격력에서 방어력을 뺀 데미지를 돌려주되, 아무리 작아도 1 이상이 되게 만든 함수입니다.',
+        code: `int CalcDamage(int atk, int def) {
+    int dmg = atk - def;
+    return dmg < 1 ? 1 : dmg;
+}`,
+        breakdown: [
+          ['int CalcDamage', '함수 이름 앞의 int는 "이 함수가 int 하나를 돌려주겠다"는 반환형입니다.'],
+          ['(int atk, int def)', '매개변수. 호출할 때 넣어 주는 값 두 개를 각각 atk, def로 받습니다.'],
+          ['int dmg = atk - def;', '함수 안에서만 쓰는 지역 변수 dmg에 계산 결과를 담습니다.'],
+          [
+            'return dmg < 1 ? 1 : dmg;',
+            'dmg가 1보다 작으면 1을, 아니면 dmg를 돌려주며 함수를 끝냅니다.'
+          ]
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '함수는 값을 복사해 받는다 — 원본이 안 바뀌는 이유',
+        p: '함수 안에서 매개변수를 바꿔도 호출한 쪽 변수는 그대로입니다. 그리고 return 뒤의 코드는 실행되지 않습니다.',
+        mistakes: [
+          [
+            'void SetHp(int hp) { hp = 100; }',
+            '호출한 쪽의 hp는 그대로입니다. 원본을 바꾸려면 ref int hp로 받아야 합니다.'
+          ],
+          ['return; 아래에 코드 쓰기', 'return을 만나면 함수가 끝나므로 그 아래 코드는 실행되지 않습니다.'],
+          [
+            'int CalcDamage(int atk, int def);',
+            '본문 { }이 없으면 컴파일 오류. 일반 함수는 본문이 필요합니다.'
+          ]
+        ],
+        compare: [
+          ['ref vs out', 'ref는 호출 전에 초기화가 필수, out은 함수 안에서 반드시 값을 채워 돌려줍니다.'],
+          [
+            '오버로딩 vs 오버라이딩',
+            '오버로딩은 같은 이름 함수를 매개변수 구성을 다르게 여러 개 만들기, 오버라이딩은 부모의 virtual 메서드를 자식이 다시 정의하기.'
+          ]
+        ]
       }
     ],
     questions: [
@@ -762,9 +1308,90 @@ window.CSHARP_LESSONS = [
     title: '클래스 · 객체 · 생성자 · static', est: '7분',
     concepts: [
       {
-        h: '인스턴스 멤버 vs static 멤버',
-        p: '일반 필드는 객체마다 따로 가집니다(슬라임 A의 hp, 슬라임 B의 hp). 반면 static 필드는 클래스 전체가 딱 하나만 공유합니다(전체 처치 수, GameManager.Instance).',
-        code: `public class Enemy {\n    public static int TotalCount;\n    public int hp;\n    public Enemy(int hp) {\n        this.hp = hp;\n        TotalCount++;\n    }\n}`
+        kind: 'question',
+        h: '슬라임이 10마리 생기면 체력 칸도 10개 필요할까?',
+        p: [
+          '슬라임 A의 체력은 50, 슬라임 B의 체력은 80입니다. 그런데 모든 슬라임이 전체 개수(TotalCount)라는 같은 값을 함께 봐야 할 때도 있죠.',
+          '이 레슨에서는 객체를 찍어내는 틀(클래스), 그 틀로 만든 실체(객체), 초기화 담당(생성자), 그리고 모두가 함께 쓰는 값(static)을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '붕어빵 틀과 붕어빵',
+        p: [
+          '붕어빵 틀은 하나뿐이지만, 틀에서 찍어낸 붕어빵은 여러 개입니다. 붕어빵마다 팥 앙금의 양이 다르듯, 각자 다른 체력을 가질 수 있죠.',
+          '붕어빵 틀이 클래스, 찍어낸 붕어빵 하나하나가 객체(인스턴스)입니다. new Enemy(50)은 틀에 앙금 50을 넣어 붕어빵 하나를 찍어내는 일입니다.',
+          '그런데 "오늘 구운 붕어빵 총 개수"처럼 붕어빵 하나가 아니라 전체에 해당하는 값도 있습니다. 이게 static입니다. 틀 옆에 붙은 카운터 하나를 모두가 함께 보는 셈이죠.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '인스턴스 멤버는 개체마다 따로, static은 전체가 하나',
+        p: [
+          '일반 필드(인스턴스 멤버)는 객체를 만들 때마다 새 칸이 생깁니다. 슬라임 A의 hp와 슬라임 B의 hp는 완전히 다른 칸이라 A를 때려도 B는 멀쩡합니다.',
+          'static 필드는 클래스에 딱 하나만 있어서 모든 객체가 같이 씁니다. 생성자에서 TotalCount++를 하면 슬라임이 하나 생길 때마다 그 하나가 1씩 늘어납니다.',
+          '생성자는 클래스 이름과 같은 이름에 반환형이 없는 특별한 함수이고, new로 객체를 만들 때 자동으로 한 번 호출됩니다. 초기값을 세팅하기에 딱 좋은 자리입니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: 'Enemy 클래스 — 생성자와 static 카운터',
+        p: '체력을 받아 초기화하고, 만들어질 때마다 전체 개수를 세는 Enemy 클래스입니다.',
+        code: `public class Enemy {
+    public static int TotalCount;
+    public int hp;
+
+    public Enemy(int hp) {
+        this.hp = hp;
+        TotalCount++;
+    }
+}`,
+        breakdown: [
+          [
+            'public class Enemy { ... }',
+            'Enemy라는 설계도(클래스)를 만듭니다. 객체를 찍어내는 틀입니다.'
+          ],
+          [
+            'public static int TotalCount;',
+            'static 필드. 모든 Enemy 객체가 똑같이 하나를 공유합니다.'
+          ],
+          ['public int hp;', '일반 필드. Enemy를 만들 때마다 객체마다 따로 생깁니다.'],
+          [
+            'public Enemy(int hp)',
+            '생성자. 클래스 이름과 같고 반환형이 없습니다. new Enemy(50) 때 자동 호출됩니다.'
+          ],
+          [
+            'this.hp = hp;',
+            'this.hp는 "이 객체의 필드", 오른쪽 hp는 매개변수. 이름이 같아 this로 구분합니다.'
+          ],
+          ['TotalCount++;', '새 객체가 만들어질 때마다 공유 카운터를 1 늘립니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'this를 빼먹으면 내 값이 아니라 매개변수에 대입된다',
+        p: '매개변수와 필드 이름을 같게 쓰는 건 흔한 관습인데, 이름이 같을 때 this를 빼먹으면 코드가 자기 자신에게 대입하는 꼴이 됩니다.',
+        mistakes: [
+          [
+            'public Enemy(int hp) { hp = hp; }',
+            '왼쪽도 오른쪽도 매개변수 hp! 필드에는 this.hp = hp;로 내 필드를 지정합니다.'
+          ],
+          [
+            'static void Print() { hp = 100; }',
+            'static 함수 안에서는 인스턴스 필드(hp)에 바로 접근할 수 없습니다.'
+          ],
+          [
+            'new Enemy(); (인자가 없음)',
+            'int hp를 받는 생성자만 있으면 인자 없이 new 할 수 없습니다(컴파일 오류).'
+          ]
+        ],
+        compare: [
+          [
+            'static vs 인스턴스',
+            'static 필드는 클래스 전체가 딱 하나만 공유, 일반 필드는 객체마다 따로 가집니다.'
+          ],
+          ['클래스 vs 객체', '클래스는 설계도(틀), 객체는 그 틀로 찍어낸 실제 실체입니다.']
+        ]
       }
     ],
     questions: [
@@ -794,9 +1421,79 @@ window.CSHARP_LESSONS = [
     title: '접근 제한자 · 캡슐화 · 프로퍼티', est: '6분',
     concepts: [
       {
-        h: 'public 남발하지 않기',
-        p: '필드는 private(또는 Unity 인스펙터 노출이 필요하면 [SerializeField] private)으로 숨기고, 외부에는 프로퍼티 { get; private set; }로 공개하면 누가 어디서 값을 망가뜨리는지 바로 추적됩니다.',
-        code: `[SerializeField] private int maxHp = 100;\npublic int Hp { get; private set; }`
+        kind: 'question',
+        h: '누군가 밖에서 hp = -9999로 바꿔 버린다면?',
+        p: [
+          'Unity 프로젝트가 커지면 여러 스크립트가 서로의 값을 건드립니다. HP를 담은 필드를 모두에게 열어 두면, 실수로 어딘가에서 hp = -9999라고 넣는 순간 게임이 묘해집니다.',
+          '이 레슨에서는 값을 숨기고 허락된 통로로만 다루게 하는 캡슐화, 접근 제한자, 그리고 프로퍼티를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '은행 창구 — 금고 문은 잠겨 있고, 거래는 창구로만',
+        p: [
+          '은행 금고는 아무나 열 수 없습니다. 대신 창구에 가서 "10만 원 입금해 주세요"라고 요청하죠. 창구 직원은 규칙에 맞는지 확인한 뒤 처리합니다.',
+          'private 필드는 금고, public 메서드·프로퍼티는 창구입니다. 밖에서는 창구를 통해서만 값을 바꿀 수 있고, 그 안에서 "체력은 0~100 사이" 같은 규칙을 검사할 수 있습니다.',
+          'Unity에는 은행 창구와 비슷한 기능이 하나 더 있습니다. [SerializeField]를 붙인 private 필드는 외부 코드에서는 못 건드리지만, 인스펙터(Unity 편집 창)에서는 값을 조절할 수 있습니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'get / private set — 읽기는 열고 쓰기는 닫는다',
+        p: [
+          '프로퍼티는 필드처럼 보이지만 사실 get과 set이라는 두 함수의 짝입니다. get은 값을 읽을 때, set은 값을 넣을 때 불립니다.',
+          'public int Hp { get; private set; }라고 쓰면 밖에서는 읽을 수만 있고(Hp), 값을 바꾸는 건 이 클래스 안에서만 가능합니다. 외부에서 Hp = 0으로 몰래 바꾸려 하면 컴파일 오류로 막아 줍니다.',
+          '값이 바뀔 때만 다른 일(연출, UI 갱신, 소리)을 하도록 set 안에 코드를 넣을 수도 있어서, 사정이 생기면 안전하게 확장할 수 있습니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '체력을 지키는 프로퍼티와 회복 함수',
+        p: '최대 체력은 인스펙터에서 조절할 수 있게 열어 두되, 현재 체력은 읽기만 허용하는 모습입니다.',
+        code: `[SerializeField] private int maxHp = 100;
+public int Hp { get; private set; }
+
+public void Heal(int amount) {
+    Hp = Math.Min(maxHp, Hp + amount);
+}`,
+        breakdown: [
+          [
+            '[SerializeField] private int maxHp',
+            'private이라 코드에서는 숨겨져 있지만, 인스펙터 창에는 보이게 해 줍니다.'
+          ],
+          [
+            'public int Hp { get; private set; }',
+            '밖에서는 읽기만 가능한 프로퍼티. 값을 넣는 set은 이 클래스 안에서만 쓸 수 있습니다.'
+          ],
+          ['public void Heal(int amount)', '외부가 체력을 바꿀 수 있는 공식 창구(메서드)입니다.'],
+          [
+            'Math.Min(maxHp, Hp + amount)',
+            'maxHp를 넘지 않도록 두 값 중 작은 쪽을 고릅니다. 최대치를 넘는 회복을 막아 줍니다.'
+          ]
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'public 필드는 어디서든 망가질 수 있다',
+        p: '일단 public으로 열어 두면 누가 어디서 바꿨는지 찾기도 어렵고, 컴파일러도 막아 주지 않습니다. 읽기 전용으로 열어 두는 것도 빠뜨리기 쉽습니다.',
+        mistakes: [
+          [
+            'public int hp;',
+            '아무 스크립트나 hp = -50으로 바꿀 수 있습니다. private + 프로퍼티로 보호하세요.'
+          ],
+          [
+            'private int maxHp = 100;',
+            'private만 쓰면 인스펙터에 보이지 않습니다. [SerializeField]를 붙이면 보이면서도 외부 접근은 막힙니다.'
+          ],
+          [
+            'public int Hp { get; set; }',
+            '외부에서도 수정 가능해집니다. private set을 붙여야 읽기 전용이 됩니다.'
+          ]
+        ],
+        compare: [
+          ['private vs public', 'private은 그 클래스 안에서만, public은 어디서든 접근할 수 있습니다.'],
+          ['필드 vs 프로퍼티', '필드는 값만 저장, 프로퍼티는 get/set으로 접근 규칙을 정할 수 있습니다.']
+        ]
       }
     ],
     questions: [
@@ -820,11 +1517,94 @@ window.CSHARP_LESSONS = [
     title: '상속 · 다형성 · 인터페이스', est: '7분',
     concepts: [
       {
-        h: '공통 기반은 상속, 능력 규약은 인터페이스',
-        p: '몬스터·상자·문처럼 종류는 다르지만 "데미지를 받을 수 있다"는 공통 능력이 필요하면 IDamageable 인터페이스로 묶습니다. 그러면 플레이어 공격 코드는 대상을 구분할 필요가 없습니다.',
-        code: `public interface IDamageable {\n    void TakeDamage(int dmg);\n}\npublic class Crate : IDamageable {\n    public void TakeDamage(int dmg) { /* 파괴 */ }\n}`,
+        kind: 'question',
+        h: '몬스터 · 상자 · 문 모두 "맞으면 데미지를 받는다" — 공격 코드를 세 번 써야 할까?',
+        p: [
+          '플레이어의 공격은 몬스터도 때리고, 상자도 부수고, 문도 부숩니다. 종류마다 공격 코드를 따로 쓰면 새 오브젝트가 생길 때마다 코드가 또 늘어납니다.',
+          '이 레슨에서는 공통 능력을 묶는 인터페이스, 부모의 기능을 물려받는 상속, 그리고 같은 이름이 다른 동작을 하게 하는 다형성을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '자격증 — "손상을 입는다"는 자격증만 있으면 누구든 때릴 수 있다',
+        p: [
+          '상자, 몬스터, 문은 서로 완전히 다른 물건입니다. 하지만 "맞으면 반응한다"는 자격증(IDamageable)을 모두 갖고 있다면, 공격자는 상대가 무엇인지 몰라도 "자격증 가진 것아, 손상받아!"라고 한 줄로 말할 수 있습니다.',
+          '이 자격증이 인터페이스입니다. 인터페이스는 "이 메서드를 반드시 구현하라"는 약속이고, 그 약속을 지키는 클래스는 무엇이든 같은 방식으로 다룰 수 있습니다.',
+          '반면 "상속"은 자격증보다 가족 관계에 가깝습니다. Enemy는 Character를 물려받아 "내가 부모의 기능을 물려받은 자식"이 됩니다. C#에서 클래스 가족은 하나만 가질 수 있지만, 자격증은 여러 개 딸 수 있습니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'virtual ↔ override, 그리고 다형성이 주는 한 줄 공격 코드',
+        p: [
+          '부모의 메서드에 virtual을 붙이면 "자식이 필요하면 다시 정의해도 좋다"는 뜻이 됩니다. 자식은 override를 붙여 그 메서드를 자기만의 방식으로 덮어씁니다.',
+          '이렇게 해 두면 변수 타입이 부모여도 실제 객체가 자식이면 자식의 override가 실행됩니다. 이것이 다형성입니다.',
+          '인터페이스 IDamageable을 쓴 공격 코드는 target.TakeDamage(dmg); 한 줄이면 됩니다. target이 몬스터든 상자든 문이든, 각자 자기가 정의한 TakeDamage가 실행됩니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '인터페이스 IDamageable과 그것을 구현한 Crate',
+        p: '"데미지를 받는 방법"만 약속하고, 내용은 각자 채우게 합니다.',
+        code: `public interface IDamageable {
+    void TakeDamage(int dmg);
+}
+
+public class Crate : IDamageable {
+    public void TakeDamage(int dmg) {
+        Destroy(gameObject);
+    }
+}`,
+        breakdown: [
+          [
+            'public interface IDamageable',
+            'IDamageable이라는 "약속(자격증)"을 정의합니다. 구현 본문은 없습니다.'
+          ],
+          [
+            'void TakeDamage(int dmg);',
+            '약속의 조항: 이 메서드를 반드시 구현해야 합니다. 세미콜론으로만 끝냅니다.'
+          ],
+          [
+            'class Crate : IDamageable',
+            'Crate가 IDamageable 약속을 지키겠다고 선언합니다. 콜론 뒤에 인터페이스를 씁니다.'
+          ],
+          [
+            'public void TakeDamage(int dmg)',
+            '같은 이름·매개변수로 실제 동작을 채웁니다. 이걸 구현(implementation)이라고 합니다.'
+          ],
+          [
+            'Destroy(gameObject);',
+            '상자는 맞으면 통째로 부서집니다. 오브젝트에 담긴 동작은 자유롭게 정할 수 있습니다.'
+          ]
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'override 빼먹기 · 인터페이스 구현 누락',
+        p: '인터페이스 약속을 어기거나, override를 빼먹으면 다형성이 작동하지 않습니다. 컴파일 오류로 알려 주니 그때 바로 고치면 됩니다.',
+        mistakes: [
+          [
+            'public void TakeDmg(int dmg) { ... }',
+            '인터페이스의 메서드 이름(TakeDamage)과 매개변수가 똑같지 않으면 "구현 안 됨" 컴파일 오류가 납니다.'
+          ],
+          [
+            '자식에서 virtual/override 없이 같은 이름 메서드',
+            '부모 타입 변수로 부르면 부모의 메서드가 실행돼 다형성이 깨집니다. virtual(부모) ↔ override(자식)를 짝으로 씁니다.'
+          ],
+          [
+            'class A : B, C (두 클래스 상속)',
+            'C#은 클래스 다중 상속을 막습니다. 인터페이스만 여러 개 동시에 구현할 수 있습니다.'
+          ]
+        ],
         compare: [
-          ['상속 vs 인터페이스', 'C# 클래스 상속은 1개만 가능(is-a), 인터페이스는 여러 개 동시 구현 가능(can-do).']
+          [
+            '상속 vs 인터페이스',
+            '상속은 is-a(하나의 계열)이고 클래스 1개만 가능, 인터페이스는 can-do(능력)이고 여러 개 동시에 가능합니다.'
+          ],
+          [
+            'virtual vs override',
+            'virtual은 부모가 "덮어써도 좋다"고 허락하는 표시, override는 자식이 실제로 덮어쓰는 표시입니다.'
+          ]
         ]
       }
     ],
@@ -855,11 +1635,75 @@ window.CSHARP_LESSONS = [
     title: 'struct(값) vs class(참조) · Null 안전', est: '7분',
     concepts: [
       {
-        h: '복사할 때 값이 복사되나, 주소가 복사되나',
-        p: 'struct(Vector3, int, float)는 대입 시 값 자체가 복사됩니다. class(Player, Enemy)는 주소(참조)만 복사되므로 한쪽을 바꾸면 다른 쪽도 바뀝니다. null 안전 연산자 ?. 와 ?? 로 크래시를 막습니다.',
-        code: `target?.TakeDamage(10);          // null이면 호출 생략\nstring n = userName ?? "Guest";  // null이면 기본값`,
+        kind: 'question',
+        h: 'Vector3 a = b; 후에 b를 바꿨는데 a도 바뀐다?',
+        p: [
+          '위치를 담는 Vector3 변수를 복사한 뒤 원본을 바꿨는데, 복사본까지 같이 바뀌거나 반대로 전혀 안 바뀌는 경험을 하게 됩니다. 값 타입(struct)과 참조 타입(class)이 서로 다르게 동작하기 때문입니다.',
+          '그리고 게임에서 가장 자주 나는 크래시인 NullReferenceException. 이 레슨에서는 이 둘을 함께 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '종이 사본과 구글 공유문서 링크',
+        p: [
+          '친구에게 종이 편지를 복사해 줬다고 해 봅시다. 친구가 자기 사본을 고쳐도 내 원본은 그대로입니다. 서로 다른 종이니까요. 이게 값 타입(struct)입니다.',
+          '반면 구글 공유문서 링크를 보내면, 친구가 고친 내용이 내 화면에도 바로 보입니다. 같은 문서를 함께 보고 있으니까요. 이게 참조 타입(class)입니다.',
+          'null은 "링크가 아예 없다"는 상태입니다. 링크 없이 문서를 열려고 하면 에러가 나죠. 그 에러가 게임 크래시의 단골 NullReferenceException입니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '값은 스택에 통째로, 클래스 변수에는 주소만',
+        p: [
+          'int, float, Vector3 같은 struct는 변수 칸 안에 값 자체가 들어 있습니다. 그래서 대입하면 값 전체가 복사됩니다. Vector3 b = a; 후에 b.x = 5를 해도 a.x는 1 그대로입니다.',
+          'Player, Enemy, List 같은 class는 변수 칸에 "객체가 있는 주소"만 들어 있습니다. Enemy b = a;는 주소를 복사하는 것이라 a와 b는 같은 객체를 가리킵니다. 한쪽을 고치면 둘 다 바뀝니다.',
+          'null은 주소 칸이 비어 있는 상태입니다. 그 상태에서 멤버에 접근하면 NullReferenceException이 납니다. 그래서 ?.(null이면 호출 생략)와 ??(null이면 기본값)로 미리 막아 두면 좋습니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '값 복사 확인 · null 안전 연산자',
+        p: 'struct의 복사와, null일 때를 대비한 두 연산자를 나란히 봅시다.',
+        code: `Vector3 a = new Vector3(1, 0, 0);
+Vector3 b = a;
+b.x = 5;              // a.x는 여전히 1
+
+target?.TakeDamage(10);
+string n = userName ?? "Guest";`,
+        breakdown: [
+          ['Vector3 b = a;', 'Vector3는 struct(값 타입)라서 값 전체가 통째로 복사됩니다.'],
+          ['b.x = 5;', 'b만 바뀝니다. a.x는 1 그대로 — 서로 다른 종이입니다.'],
+          [
+            'target?.TakeDamage(10);',
+            'target이 null이 아니면 호출하고, null이면 그냥 건너뜁니다. 크래시 방지.'
+          ],
+          ['?? "Guest"', '앞의 값이 null이면 오른쪽 기본값을 대신 돌려줍니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'null 참조 예외 — 게임에서 가장 흔한 크래시',
+        p: '?.는 null일 때 호출을 건너뛸 뿐이고, ??는 null만 대체합니다. 빈 문자열이나 이미 파괴된 오브젝트는 다른 문제입니다.',
+        mistakes: [
+          [
+            'if (target != null) target.TakeDamage(10);',
+            '오류는 아니지만 target?.TakeDamage(10);이 더 짧고 안전합니다.'
+          ],
+          [
+            'userName ?? "Guest" 인데 userName이 ""',
+            '??는 null만 대체합니다. 빈 문자열은 그대로 나옵니다. 빈 문자열까지 처리하려면 string.IsNullOrEmpty를 씁니다.'
+          ],
+          ['Vector2 p = null;', 'struct는 값 타입이라 null을 담을 수 없습니다(컴파일 오류).']
+        ],
         compare: [
-          ['?. vs ??', '?. 는 앞이 null이면 뒤 접근/호출을 건너뛰고, ?? 는 앞이 null일 때 대신 쓸 기본값을 돌려줍니다.']
+          [
+            '?. vs ??',
+            '?.는 앞이 null이면 뒤의 접근·호출을 건너뛰고, ??는 앞이 null일 때 대신 쓸 기본값을 돌려줍니다.'
+          ],
+          [
+            'struct vs class',
+            'struct(Vector3, int 등)는 값 자체가 복사되고, class는 주소가 복사되어 같은 객체를 함께 봅니다.'
+          ]
         ]
       }
     ],
@@ -882,9 +1726,84 @@ window.CSHARP_LESSONS = [
     title: '델리게이트 · 이벤트 · 람다식', est: '8분',
     concepts: [
       {
-        h: 'UI가 플레이어를 계속 감시하지 않게 하는 Observer 패턴',
-        p: '체력이 바뀔 때 Player가 UI를 직접 알 필요 없이 event Action<int> OnHpChanged; 를 발행하면, 체력바 UI가 += 로 구독만 해 두면 됩니다. 씬 전환·파괴 시 -= 해지를 잊지 마세요!',
-        code: `public event Action<int> OnHpChanged;\nOnHpChanged?.Invoke(hp);`
+        kind: 'question',
+        h: '체력이 줄면 체력바 UI가 알아서 갱신되게 하려면?',
+        p: [
+          '플레이어가 데미지를 받으면 체력바 UI가 바로 바뀌어야 합니다. Player가 UI를 직접 찾아가 "바꿔!"라고 명령할 수도 있지만, UI가 여러 개(체력바, 숫자, 흔들림)라면 Player가 이들을 전부 알아야 합니다.',
+          '이 레슨에서는 "바뀌면 알려 줄게"라고 선언하는 이벤트, 그걸 듣는 구독, 그리고 간단한 함수 표현(람다식)을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '방송국과 구독자 — 켜면 알아서 본다',
+        p: [
+          '라디오 방송국이 매번 "지금 Radio Q가 켜졌습니다"라고 집집마다 전화를 돌리지 않습니다. 그냥 방송을 켜 두면, 라디오를 켠 구독자만 그 소리를 듣게 되죠.',
+          'Player가 방송국, UI가 구독자입니다. UI는 "체력 방송 들을게요"라고 한 번 등록(+=)해 두고, Player는 체력이 바뀔 때 방송을 켭니다(Invoke).',
+          '소리가 끝난 뒤 라디오도 꺼야 하듯, UI가 사라지면 구독도 풀어야(–=) 합니다. 안 풀면 사라진 UI에 계속 방송을 보내게 되죠.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'Observer 패턴 · Action · ?.Invoke',
+        p: [
+          '이벤트는 "함수를 값처럼 다뤄 모아 두는 상자"입니다. Action<int>는 "int 하나를 받고 반환값은 없는 함수"를 담는 형태이고, Func는 반환값이 있는 함수를 담습니다.',
+          '+= 로 함수를 상자에 넣어 두면, Invoke() 때 상자에 든 함수들이 모두 실행됩니다. Player는 누가 듣는지 몰라도 되고, UI는 Player를 찾아다닐 필요가 없습니다. 둘 사이의 결합이 느슨해지는 거죠.',
+          '구독자가 하나도 없으면 상자가 비어 있어서 Invoke()가 null 예외를 냅니다. 그래서 ?.Invoke(hp)라고 쓰는 것이 표준입니다. event를 붙이면 밖에서 =로 덮어쓰거나 직접 Invoke하는 것도 막아 줍니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '체력 방송 선언하고 켜기',
+        p: 'Player 쪽의 코드입니다. UI 쪽에서는 player.OnHpChanged += UpdateBar; 한 줄로 구독합니다.',
+        code: `public event Action<int> OnHpChanged;
+
+void TakeDamage(int dmg) {
+    hp -= dmg;
+    OnHpChanged?.Invoke(hp);
+}
+
+// 구독 (UI 쪽): player.OnHpChanged += UpdateBar;`,
+        breakdown: [
+          [
+            'public event Action<int> OnHpChanged;',
+            '"int 하나를 보내는 방송"을 선언합니다. 앞의 event는 외부에서 함부로 못 건드리게 막아 줍니다.'
+          ],
+          ['hp -= dmg;', '실제 체력 데이터를 먼저 바꿉니다. 이벤트는 알림일 뿐, 데이터는 여기서 관리합니다.'],
+          [
+            'OnHpChanged?.Invoke(hp);',
+            '구독자가 있으면 현재 체력 hp를 담아 모두에게 알립니다. 구독자가 없으면 조용히 넘어갑니다.'
+          ],
+          [
+            'player.OnHpChanged += UpdateBar;',
+            '구독자(UI)는 += 로 함수를 등록합니다. 체력이 바뀔 때마다 UpdateBar가 자동 실행됩니다.'
+          ]
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '구독을 해지하지 않으면 사라진 UI가 계속 불린다',
+        p: '이벤트는 강력하지만, 듣던 쪽이 사라졌는데 등록이 남아 있으면 이상한 일이 생깁니다. ?.Invoke와 -= 해지를 습관으로 만드세요.',
+        mistakes: [
+          [
+            'OnHpChanged.Invoke(hp);',
+            '구독자가 없으면 상자가 비어 있어 NullReferenceException! ?.Invoke를 씁니다.'
+          ],
+          [
+            'UI가 Destroy됐는데 -= 해지를 안 함',
+            'OnDisable이나 OnDestroy에서 -=로 구독을 풀어 두지 않으면 없어진 UI를 불러 오류가 나거나 메모리에 남습니다.'
+          ],
+          ['OnHpChanged = UpdateBar;', '= 는 기존 구독을 전부 덮어씁니다. 구독은 +=를 씁니다.']
+        ],
+        compare: [
+          [
+            'Action vs Func',
+            'Action은 반환값이 없는(void) 함수, Func는 마지막 타입이 반환형인 함수를 담습니다.'
+          ],
+          [
+            'event vs 일반 delegate',
+            'event를 붙이면 외부에서 =로 덮어쓰거나 직접 Invoke할 수 없어, 방송을 켜는 권한이 발행자에게만 남습니다.'
+          ]
+        ]
       }
     ],
     questions: [
@@ -906,9 +1825,81 @@ window.CSHARP_LESSONS = [
     title: 'LINQ 기초와 람다(매 프레임 주의)', est: '6분',
     concepts: [
       {
-        h: '필터·정렬·검색을 한 줄로',
-        p: 'LINQ의 Where, OrderBy, FirstOrDefault는 랭킹 정렬이나 인벤토리 필터에 매우 편리합니다. 단, GC 메모리를 할당하므로 Update() 안에서는 피하고 이벤트/버튼 클릭 시에만 씁니다.',
-        code: `var alive = enemies.Where(e => e.hp > 0).ToList();\nvar top = scores.OrderByDescending(s => s).FirstOrDefault();`
+        kind: 'question',
+        h: '살아 있는 적만 골라서 정렬하고 싶다 — for문을 꼭 써야 할까?',
+        p: [
+          '적 목록에서 hp가 0보다 큰 것만 골라 리스트로 만들고, 점수는 높은 순으로 정렬해 보고 싶습니다. for문과 if문을 겹겹이 쓰면 열 줄쯤 필요합니다.',
+          'LINQ는 이걸 "거르고(Where), 정렬하고(OrderBy), 첫 번째를 꺼내라(FirstOrDefault)"처럼 말하듯 한 줄로 쓰게 해 줍니다. 그리고 그 안에서 쓰이는 화살표 표기법이 람다식입니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '검색창 필터와 람다 = 주문 규칙서',
+        p: [
+          '쇼핑몰 검색창에서 "가격 1만 원 이하, 판매 많은 순"이라고 고르면, 시스템이 알아서 목록을 거르고 정렬해 줍니다. 내가 하나하나 비교하지 않죠.',
+          'LINQ는 이 검색창입니다. Where(e => e.hp > 0)는 "각 항목 e에 대해 hp가 0보다 크다"는 주문 규칙이고, 이 규칙을 함수처럼 적은 화살표 표기(e => ...)가 람다식입니다.',
+          'ToList()는 "이 규칙으로 실제 목록을 만들어 줘"라는 확정 명령입니다. 이것이 없으면 Where는 아직 주문서만 쓴 상태로 남아, 나중에 다시 돌릴 때마다 새로 계산됩니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '내부에서 반복문을 대신 돌려 주지만 — 매 프레임 쓰면 GC가 운다',
+        p: [
+          'LINQ는 내부적으로 컬렉션을 순회하며 조건을 검사합니다. 우리가 for를 쓰지 않을 뿐, 반복은 여전히 일어납니다.',
+          'Where와 OrderBy는 결과를 바로 만들지 않고 "지연 실행"됩니다. 그래서 Where 뒤에 ToList나 FirstOrDefault 같은 확정 연산을 붙여야 실제로 계산이 됩니다.',
+          '주의할 점: LINQ는 호출할 때마다 새 객체(리스트, 람다 델리게이트)를 만듭니다. Update()처럼 매 프레임 60번 불리는 곳에서 돌리면 쓰레기 객체가 초당 수천 개 쌓여 GC(가비지 컬렉션)가 자주 돌고, 그 순간 렉(스터터링)이 납니다. 버튼 클릭·이벤트처럼 가끔 불리는 곳에만 쓰세요.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '거르기 · 정렬 · 첫 항목 · 하나라도 있나',
+        p: '가장 많이 쓰는 LINQ 네 가지를 나란히 봅시다.',
+        code: `var alive = enemies.Where(e => e.hp > 0).ToList();
+var top = scores.OrderByDescending(s => s).FirstOrDefault();
+bool any = enemies.Any(e => e.IsBoss);`,
+        breakdown: [
+          [
+            'enemies.Where(e => e.hp > 0)',
+            '각 e에 대해 hp > 0이 참인 항목만 거릅니다. 람다식이 조건 규칙입니다.'
+          ],
+          ['.ToList()', '거른 결과를 실제 List로 확정합니다. 이때 한 번 계산됩니다.'],
+          ['OrderByDescending(s => s)', 's 기준으로 큰 것부터(내림차순) 정렬합니다.'],
+          ['.FirstOrDefault()', '첫 항목을 꺼냅니다. 없으면 예외 대신 기본값(null·0)을 돌려줍니다.'],
+          [
+            'enemies.Any(e => e.IsBoss)',
+            '조건에 맞는 항목이 하나라도 있으면 true. 보스가 있는지 즉시 확인할 때 좋습니다.'
+          ]
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'Update() 안의 LINQ는 렉의 원인',
+        p: 'LINQ는 편하지만 공짜가 아닙니다. 특히 "조건에 맞는 게 없을 때"와 "매 프레임 호출"에서 사고가 잦습니다.',
+        mistakes: [
+          [
+            'void Update() { var alive = enemies.Where(e => e.hp > 0).ToList(); }',
+            '매 프레임 새 리스트와 델리게이트를 만들어 GC가 자주 돌고 렉이 납니다. 이벤트·클릭 시점에만 쓰거나 직접 for문으로 바꾸세요.'
+          ],
+          [
+            'enemies.First(e => e.IsBoss)',
+            '조건에 맞는 항목이 없으면 예외가 납니다. 없을 수도 있으면 FirstOrDefault().'
+          ],
+          [
+            `var q = enemies.Where(e => e.hp > 0);
+foreach (var e in q) { ... }`,
+            'Where만으로는 아직 실행 전(지연 실행)이라 foreach 때 계산됩니다. 여러 번 쓸 거면 ToList()로 한 번만 확정하세요.'
+          ]
+        ],
+        compare: [
+          [
+            'Where vs FirstOrDefault',
+            'Where는 조건에 맞는 모든 항목(목록), FirstOrDefault는 그중 첫 1개를 꺼냅니다.'
+          ],
+          [
+            'First vs FirstOrDefault',
+            'First는 없으면 예외를 던지고, FirstOrDefault는 기본값(null·0)을 돌려줍니다.'
+          ]
+        ]
       }
     ],
     questions: [
@@ -926,9 +1917,90 @@ window.CSHARP_LESSONS = [
     title: 'JSON 세이브/로드 · 예외 처리', est: '6분',
     concepts: [
       {
-        h: '게임 데이터를 파일로 저장·복구하기',
-        p: 'Unity에서는 [System.Serializable] 클래스를 JsonUtility.ToJson() / FromJson()으로 문자열로 바꿔 PlayerPrefs 또는 File.WriteAllText(Application.persistentDataPath + "/save.json", json)에 저장합니다.',
-        code: `[System.Serializable]\npublic class SaveData { public int stage; public int gold; }\nstring json = JsonUtility.ToJson(data);\nSaveData loaded = JsonUtility.FromJson<SaveData>(json);`
+        kind: 'question',
+        h: '게임을 껐다 켜도 골드와 스테이지가 남아 있게 하려면?',
+        p: [
+          '게임을 끄면 메모리 위의 변수는 모두 사라집니다. 다시 켰을 때 골드 500과 스테이지 3을 그대로 보고 싶다면, 어딘가에 "파일로" 적어 두어야 합니다.',
+          '이 레슨에서는 저장할 데이터를 JSON 문자열로 바꿔 파일에 쓰고, 다시 읽어 오는 세이브/로드 방법과, 파일이 없거나 망가졌을 때를 대비한 예외 처리를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '여행 가방에 짐 목록(JSON)을 적어 두기',
+        p: [
+          '여행을 갈 때 방에 있는 물건을 통째로 들고 가는 대신, "칫솔 1개, 수건 2장, 지도 1장"처럼 목록을 적어 가방에 넣어 두면 다음에 그 목록만 보고 그대로 다시 꺼낼 수 있습니다.',
+          '게임 저장도 같습니다. 메모리에 있는 SaveData 객체를 글자 목록(JSON)으로 적어 파일에 넣고(ToJson), 게임을 다시 켜면 그 목록을 읽어 객체로 되살립니다(FromJson).',
+          'JSON은 "이름: 값"을 중괄호로 묶은 글자라서 사람도 읽을 수 있고, 다른 프로그램끼리 데이터를 주고받을 때도 널리 쓰입니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '직렬화 → 문자열 → 파일 / 다시 파일 → 문자열 → 객체',
+        p: [
+          '메모리의 객체는 컴퓨터만 아는 모양이라 그대로 파일에 쓸 수 없습니다. 그래서 "직렬화(Serialize)"로 글자 줄로 바꿔 씁니다. JsonUtility.ToJson이 그 일을 합니다.',
+          '읽을 때는 반대로 "역직렬화(Deserialize)"로 글자 줄을 다시 객체로 바꿉니다. JsonUtility.FromJson이 돌려주는 것은 새로 만든 SaveData 객체입니다.',
+          '저장 위치는 Application.persistentDataPath를 씁니다. PC든 모바일이든 쓰기 권한이 보장된 폴더이고, 빌드한 게임에서도 안전합니다. 그리고 파일 읽기는 실패할 수 있으니(파일이 없거나 깨짐) try / catch로 감싸 기본값으로 대신하게 만듭니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: 'SaveData를 JSON으로 저장하고 다시 불러오기',
+        p: '저장할 클래스는 [System.Serializable]을 붙여야 JSON으로 바꿀 수 있습니다.',
+        code: `[System.Serializable]
+public class SaveData { public int stage; public int gold; }
+
+string json = JsonUtility.ToJson(data);
+File.WriteAllText(path, json);
+
+SaveData loaded = JsonUtility.FromJson<SaveData>(json);`,
+        breakdown: [
+          [
+            '[System.Serializable]',
+            '"이 클래스의 필드를 직렬화해도 좋다"는 표시입니다. 없으면 저장이 안 됩니다.'
+          ],
+          [
+            'public int stage; public int gold;',
+            '저장할 필드들. JSON에서 {"stage": 3, "gold": 500} 같은 글자가 됩니다.'
+          ],
+          ['JsonUtility.ToJson(data)', 'data 객체를 JSON 문자열 하나로 바꿉니다.'],
+          [
+            'File.WriteAllText(path, json)',
+            '그 문자열을 path 경로의 파일에 씁니다. 이미 있으면 덮어씁니다.'
+          ],
+          [
+            'JsonUtility.FromJson<SaveData>(json)',
+            'JSON 문자열을 읽어 SaveData 객체로 되살립니다.'
+          ]
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '저장 안 되는 필드 · 저장 경로 실수',
+        p: 'JSON은 모든 필드를 다 저장하지 않습니다. 프로퍼티, private 필드, readonly는 빠집니다. 그리고 파일이 아직 없을 때 읽으면 예외가 납니다.',
+        mistakes: [
+          [
+            'public int gold { get; set; }',
+            'JsonUtility는 프로퍼티가 아니라 필드만 저장합니다. 프로퍼티는 JSON에 안 들어갑니다.'
+          ],
+          [
+            'File.WriteAllText(Application.dataPath + "/save.json", json)',
+            '빌드한 게임에서 dataPath는 읽기 전용인 경우가 많습니다. Application.persistentDataPath를 씁니다.'
+          ],
+          [
+            'string json = File.ReadAllText(path); (파일이 없음)',
+            '처음 실행하면 파일이 없어 예외가 납니다. File.Exists 확인 또는 try/catch로 기본값을 씁니다.'
+          ]
+        ],
+        compare: [
+          [
+            'PlayerPrefs vs JSON 파일',
+            'PlayerPrefs는 간단한 키·값 몇 개용, JSON 파일은 스테이지·골드·인벤토리처럼 구조가 있는 데이터용입니다.'
+          ],
+          [
+            '[SerializeField] vs [System.Serializable]',
+            '[SerializeField]는 private 필드를 인스펙터에 보여 주는 표시, [System.Serializable]은 클래스 자체를 직렬화하겠다는 표시입니다.'
+          ]
+        ]
       }
     ],
     questions: [
@@ -948,11 +2020,83 @@ window.CSHARP_LESSONS = [
     title: 'MonoBehaviour 생명주기 (Awake~Update)', est: '7분',
     concepts: [
       {
-        h: '게임 오브젝트가 태어나고 도는 순서',
-        p: 'Awake(자기 자신 컴포넌트 캐싱) → OnEnable(이벤트 구독) → Start(다른 오브젝트 참조) → Update(입력·연출, 매 프레임) / FixedUpdate(물리 연산, 고정 0.02초) → OnDisable(이벤트 해지) → OnDestroy.',
+        kind: 'question',
+        h: 'Start · Update · Awake — 게임 오브젝트는 어떤 순서로 깨어날까?',
+        p: [
+          'Unity 스크립트를 만들면 Awake, Start, Update 같은 함수가 나옵니다. 어디에 무엇을 넣어야 할까요? 순서를 모르면 "찾던 오브젝트가 아직 없어요" 같은 오류를 만납니다.',
+          '이 레슨에서는 게임 오브젝트가 태어나서 사라질 때까지 Unity가 이 함수들을 부르는 순서를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '무대 준비 — 조명 켜기 → 소품 준비 → 공연 → 커튼',
+        p: [
+          '연극이 시작되기 전에 무대 뒷정리가 있습니다. 먼저 조명과 장비를 켜고(Awake), 이어서 필요한 소품을 무대 위에 올려놓고(Start), 커튼이 열리면 매 장면마다 공연을 하고(Update), 끝나면 무대를 치웁니다(OnDestroy).',
+          '중요한 건 순서입니다. Awake는 모든 오브젝트에서 다른 오브젝트의 Start보다 먼저 불립니다. 그래서 "내 준비"는 Awake에, "남의 준비를 기다려야 하는 일"은 Start에 둡니다.',
+          '그리고 Update는 매 프레임(1초에 수십 번) 불리지만, FixedUpdate는 물리 계산용으로 정해진 간격(기본 0.02초)마다 불립니다. 무용역과 물리 담당이 다른 리듬으로 움직인다고 생각하면 됩니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '매 프레임(Update) vs 고정 간격(FixedUpdate)',
+        p: [
+          'Update는 화면이 한 장 그려질 때마다 불립니다. 60FPS면 초당 60번, 144FPS면 144번입니다. 입력(키보드·마우스)은 사람이 누른 "그 순간"의 이벤트라서 Update에서 읽어야 놓치지 않습니다.',
+          'FixedUpdate는 프레임 속도와 무관하게 고정된 간격으로 불립니다. Rigidbody에 힘을 주는 물리 계산(AddForce)을 여기서 해야 결과가 프레임 환경에 따라 달라지지 않습니다.',
+          'GetComponent로 다른 컴포넌트를 찾는 일은 비쌉니다. 그래서 Awake에서 한 번 찾아 필드에 저장(캐싱)해 두고, Update에서는 그 필드를 씁니다. 이건 Unity에서 아주 기본적인 습관입니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: 'Awake에서 캐싱, Update에서 입력, FixedUpdate에서 물리',
+        p: '각 함수에 "제자리"인 일을 배치한 전형적인 모습입니다.',
+        code: `void Awake() {
+    rb = GetComponent<Rigidbody2D>();
+}
+void Update() {
+    if (Input.GetKeyDown(KeyCode.Space)) Jump();
+}
+void FixedUpdate() {
+    rb.AddForce(Vector2.up * jumpPower);
+}`,
+        breakdown: [
+          ['void Awake()', '오브젝트가 켜지자마자 한 번. 내 컴포넌트를 찾아 두기(캐싱)에 좋습니다.'],
+          [
+            'GetComponent<Rigidbody2D>()',
+            '이 오브젝트에서 Rigidbody2D 컴포넌트를 찾습니다. 무거워서 Awake에서 한 번만.'
+          ],
+          ['void Update()', '매 프레임 호출. 키 입력·타이머·연출 갱신 같은 일을 넣습니다.'],
+          ['Input.GetKeyDown(KeyCode.Space)', '스페이스를 누른 그 한 프레임에만 true가 됩니다.'],
+          ['void FixedUpdate()', '정해진 물리 간격마다 호출. Rigidbody의 힘·속도를 다룹니다.'],
+          ['rb.AddForce(...)', '물리 힘을 가합니다. FixedUpdate에서 줘야 힘이 일정합니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '입력은 FixedUpdate에, 물리는 Update에 쓰면 안 된다',
+        p: '두 함수의 호출 리듬이 다르다는 점을 잊으면 "가끔 점프가 안 먹는" 버그가 생깁니다. 그리고 "준비 순서"를 착각하는 실수도 많습니다.',
+        mistakes: [
+          [
+            'void FixedUpdate() { if (Input.GetKeyDown(KeyCode.Space)) Jump(); }',
+            'GetKeyDown은 한 프레임만 true라, FixedUpdate가 그 프레임을 건너뛰면 입력이 씹힙니다. 입력은 Update에서.'
+          ],
+          [
+            'void Update() { rb.AddForce(Vector2.up * 50); }',
+            '프레임이 많을수록 힘이 더 자주 들어가 반영이 제각각이 됩니다. 물리 힘은 FixedUpdate에서.'
+          ],
+          [
+            'Start에서 다른 오브젝트의 Awake 결과를 기대함',
+            'Awake는 모든 오브젝트에서 Start보다 먼저 불립니다. 남의 참조는 Start에서, 내 준비는 Awake에서.'
+          ]
+        ],
         compare: [
-          ['Awake vs Start', 'Awake는 스크립트가 비활성화돼도 오브젝트만 켜져 있으면 제일 먼저 실행됩니다. Start는 첫 프레임 직전에 한 번 실행됩니다.'],
-          ['Update vs FixedUpdate', '키 입력(GetKeyDown)은 Update, Rigidbody 힘(AddForce)은 FixedUpdate에서 처리해야 씹힘·떨림이 없습니다.']
+          [
+            'Awake vs Start',
+            'Awake는 스크립트가 비활성화돼도 오브젝트가 켜져 있으면 가장 먼저 실행, Start는 첫 프레임 직전에 한 번 실행됩니다.'
+          ],
+          [
+            'Update vs FixedUpdate',
+            'Update는 매 프레임(입력), FixedUpdate는 고정 간격(물리)입니다.'
+          ]
         ]
       }
     ],
@@ -983,9 +2127,82 @@ window.CSHARP_LESSONS = [
     title: '이동 · 점프 · Time.deltaTime', est: '7분',
     concepts: [
       {
-        h: '프레임 사양과 무관하게 일정한 속도',
-        p: '60FPS PC와 144FPS PC에서 이동 속도가 같으려면 방향 벡터 × 속도 × Time.deltaTime을 곱합니다. 대각선 이동이 1.4배 빨라지지 않으려면 .normalized를 붙입니다.',
-        code: `float x = Input.GetAxisRaw("Horizontal");\nfloat y = Input.GetAxisRaw("Vertical");\nVector3 dir = new Vector3(x, y, 0).normalized;\ntransform.position += dir * speed * Time.deltaTime;`
+        kind: 'question',
+        h: '60FPS 컴퓨터와 144FPS 컴퓨터에서 캐릭터가 같은 속도로 움직이게 하려면?',
+        p: [
+          '이동 코드에 Time.deltaTime을 안 곱했다면, 프레임이 두 배 많은 컴퓨터에서 캐릭터가 두 배 빠르게 달립니다. 같은 코드인데 PC 성능에 따라 속도가 달라지는 거죠.',
+          '이 레슨에서는 Time.deltaTime이 왜 필요한지, 그리고 대각선 이동이 1.4배 빨라지는 함정을 .normalized로 막는 법을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '걸음 수가 아니라 "초당 걸은 거리"로 맞추기',
+        p: [
+          '두 사람이 100m 경주를 합니다. 한 사람은 1초에 10걸음, 다른 사람은 1초에 20걸음을 걷습니다. "한 걸음에 1m"로만 정하면 걸음이 많은 사람이 두 배 멀리 가겠죠.',
+          '그래서 "1초에 5m"처럼 시간 기준으로 속도를 정하고, "이번에 흐른 시간(0.016초)만큼만 이동"하게 만듭니다. 0.016초 × 5m = 0.08m. 이게 dir * speed * Time.deltaTime입니다.',
+          '대각선도 생각해 봅시다. 오른쪽 1칸, 위로 1칸을 동시에 가면 직선 거리는 1.41칸입니다. 그냥 더하면 대각선이 1.4배 빨라지니, 방향 벡터를 길이 1로 줄여(.normalized) 놓아야 합니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'Time.deltaTime = 지난 프레임과 지금 프레임 사이의 시간',
+        p: [
+          'Update는 매 프레임 불리는데, 프레임마다 걸린 시간은 다릅니다. 60FPS면 약 0.0167초, 144FPS면 약 0.0069초. Time.deltaTime은 그 직전 프레임과의 시간 간격을 초 단위로 알려 줍니다.',
+          '그러니 "프레임마다 speed만큼"이 아니라 "프레임마다 speed × 지난 시간만큼" 이동하면, 1초 동안 이동한 총량이 항상 speed로 맞습니다. 느린 컴퓨터든 빠른 컴퓨터든.',
+          'GetAxisRaw는 키를 누르면 -1, 안 누르면 0, 반대 키를 누르면 1을 즉시 돌려줍니다. GetAxis는 그 값을 부드럽게 이어 주는데, 플랫포머처럼 즉각적인 반응이 필요한 게임에는 Raw가 더 정확합니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '입력 방향을 만들고, 프레임 독립적으로 이동하기',
+        p: '방향을 구하고, 대각선도 같은 속도가 되게 다듬어, deltaTime을 곱해 이동합니다.',
+        code: `float x = Input.GetAxisRaw("Horizontal");
+float y = Input.GetAxisRaw("Vertical");
+Vector3 dir = new Vector3(x, y, 0).normalized;
+transform.position += dir * speed * Time.deltaTime;`,
+        breakdown: [
+          [
+            'Input.GetAxisRaw("Horizontal")',
+            '가로 방향 입력. 왼쪽 -1, 없음 0, 오른쪽 1을 즉시 돌려줍니다.'
+          ],
+          ['new Vector3(x, y, 0)', '입력 두 개를 3D 방향 벡터로 묶습니다. 2D 게임이면 z는 0입니다.'],
+          [
+            '.normalized',
+            '벡터 길이를 1로 맞춥니다. 대각선 (1, 1)이 길이 1.41이던 것을 1로 줄여 속도를 균일하게.'
+          ],
+          ['dir * speed', '방향 × 속도 = 1초에 가야 할 거리입니다.'],
+          ['* Time.deltaTime', '이번 프레임에 흐른 시간만큼만 가게 곱해 줍니다. 이게 프레임 독립의 핵심!'],
+          ['transform.position += ...', '현재 위치에 이동량을 더합니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'deltaTime 빼먹기 · 대각선 1.4배 속도',
+        p: '프레임 속도에 따라 이동이 달라지거나 대각선만 빨라지는 건 초보가 가장 자주 겪는 이동 버그입니다.',
+        mistakes: [
+          [
+            'transform.position += dir * speed;',
+            'deltaTime이 없으면 프레임이 두 배인 PC에서 두 배 빠르게 움직입니다.'
+          ],
+          [
+            'Vector3 dir = new Vector3(x, y, 0);',
+            '대각선은 길이 1.41이라 1.4배 빠릅니다. .normalized를 붙이세요.'
+          ],
+          [
+            'Vector3 dir = (x, y, 0);',
+            'C#은 괄호만으로 벡터를 만들 수 없습니다. new Vector3(...) 또는 new Vector2(...)를 씁니다.'
+          ]
+        ],
+        compare: [
+          [
+            'GetAxis vs GetAxisRaw',
+            'GetAxis는 부드럽게 가속·감속하며 이어 주고, GetAxisRaw는 -1·0·1을 즉시 돌려줍니다.'
+          ],
+          [
+            'transform 이동 vs rb.AddForce',
+            'transform.position 직접 이동은 Update에서, Rigidbody의 힘·속도는 FixedUpdate에서 다룹니다.'
+          ]
+        ]
       }
     ],
     questions: [
@@ -1009,11 +2226,78 @@ window.CSHARP_LESSONS = [
     title: '충돌(Collision) · 트리거 · Raycast', est: '7분',
     concepts: [
       {
-        h: '부딪힐 땐 Collision, 통과 감지는 Trigger',
-        p: 'OnCollisionEnter2D는 물리적 충돌(벽·바닥), OnTriggerEnter2D는 Is Trigger가 켜진 통과 감지(코인·피격 판정)입니다. Raycast는 보이지 않는 광선으로 총알·바닥 체크를 합니다.',
-        code: `void OnTriggerEnter2D(Collider2D other) {\n    if (other.CompareTag("Coin")) {\n        Destroy(other.gameObject);\n    }\n}`,
+        kind: 'question',
+        h: '코인은 뚫고 지나가며 먹어야 하고, 벽은 막아야 한다 — 어떻게 구분할까?',
+        p: [
+          '2D 게임에서 플레이어가 코인을 먹으면 코인은 사라져야 하고, 벽은 부딪혀 막아야 합니다. 그리고 총알이 무엇에 맞았는지도 알아야 하죠.',
+          '이 레슨에서는 Collider와 Rigidbody, Trigger, Raycast로 "부딪힘"과 "통과하며 감지"를 구분하는 법을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '단단한 벽 · 투명한 센서문 · 레이저 포인터',
+        p: [
+          '벽은 몸이 부딪히면 튕기거나 막힙니다. 이게 Collision(충돌)입니다. 반면 마트 자동문 앞의 센서처럼, 막지는 않고 "뭔가 지나갔네"만 알려 주는 문도 있습니다. 이게 Trigger(트리거)입니다.',
+          '총알은 보이지 않는 레이저를 앞으로 쏴서 "처음 닿은 게 무엇인지" 세는 방식으로 맞았는지 판정하기도 합니다. 이게 Raycast입니다.',
+          'Unity에서는 Collider(보이지 않는 충돌 범위)가 있어야 이런 감지가 생깁니다. 그리고 둘 중 하나 이상에 Rigidbody(물리 몸체)가 붙어 있어야 충돌·트리거가 성립합니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'Is Trigger의 차이 하나가 "막힘"과 "통과 감지"를 가른다',
+        p: [
+          '상대가 콜라이더와 Rigidbody를 갖고 서로 겹치는 순간, Unity는 OnCollisionEnter2D 또는 OnTriggerEnter2D를 부릅니다. 어느 쪽이 불리느냐는 Is Trigger에 달렸습니다.',
+          'Is Trigger가 꺼져 있는데 콜라이더가 겹치면 물리 반응이 일어나고 OnCollisionEnter2D가 불립니다(벽·바닥). Is Trigger가 켜져 있으면 물리적으로 밀어내지 않고 통과하며 OnTriggerEnter2D가 불립니다(코인·피격 판정).',
+          '두 콜라이더 중 하나라도 Is Trigger가 켜져 있으면 트리거 콜백이 우선이고, 둘 다 꺼져 있으면 충돌 콜백이 됩니다. 그리고 CompareTag는 태그 문자열을 비교할 때 새 문자열을 만들지 않아, tag == "Coin"보다 성능상 권장됩니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '코인에 닿으면 통과하며 먹어 치우기',
+        p: '플레이어가 코인에 닿는 순간 한 번 불리는 함수입니다.',
+        code: `void OnTriggerEnter2D(Collider2D other) {
+    if (other.CompareTag("Coin")) {
+        Destroy(other.gameObject);
+    }
+}`,
+        breakdown: [
+          [
+            'void OnTriggerEnter2D(Collider2D other)',
+            'Is Trigger가 켜진 콜라이더끼리 처음 겹치는 순간 한 번 호출됩니다.'
+          ],
+          ['Collider2D other', '"나와 겹친 쪽"의 콜라이더를 other로 받습니다.'],
+          ['other.CompareTag("Coin")', '그 오브젝트의 태그가 Coin인지 문자열 할당 없이 확인합니다.'],
+          ['other.gameObject', '콜라이더 부품이 아니라, 그것이 붙어 있는 오브젝트 전체를 가리킵니다.'],
+          ['Destroy(...)', '오브젝트를 파괴합니다. 여기서는 코인이 사라집니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'Destroy(other)만 쓰면 콜라이더만 사라진다',
+        p: 'Trigger 콜백이 안 불리는 이유도 확인이 필요합니다. 대상에 Is Trigger가 안 켜져 있거나 Rigidbody가 없으면 아무 일도 일어나지 않습니다.',
+        mistakes: [
+          [
+            'Destroy(other);',
+            '콜라이더 컴포넌트만 지워집니다. 오브젝트 전체를 지우려면 other.gameObject를 넘깁니다.'
+          ],
+          [
+            'Is Trigger 꺼 둔 채 OnTriggerEnter2D만 작성',
+            '트리거 콜백은 한쪽에라도 Is Trigger가 켜져 있고, Rigidbody가 있어야 불립니다.'
+          ],
+          [
+            'other.tag == "Coin"',
+            '동작은 하지만 매번 문자열을 만들어 비교합니다. CompareTag가 더 빠르고 권장됩니다.'
+          ]
+        ],
         compare: [
-          ['other.tag == "Coin" vs CompareTag("Coin")', 'CompareTag는 불필요한 문자열 메모리를 할당하지 않아 성능상 더 권장됩니다.']
+          [
+            'OnCollisionEnter2D vs OnTriggerEnter2D',
+            'Collision은 물리적으로 튕기며 부딪힐 때(벽·바닥), Trigger는 Is Trigger를 켜 통과하며 감지할 때(코인·피격 판정)입니다.'
+          ],
+          [
+            'Raycast vs OnCollisionEnter2D',
+            'Raycast는 광선을 쏴 첫 충돌을 미리 판정(총알·바닥 체크), Collision은 몸이 부딪혔을 때 알림을 받습니다.'
+          ]
         ]
       }
     ],
@@ -1037,9 +2321,78 @@ window.CSHARP_LESSONS = [
     title: 'Prefab 생성(Instantiate) · 풀링', est: '7분',
     concepts: [
       {
-        h: '총알을 매번 만들고 지우지 않기',
-        p: 'Instantiate(prefab, pos, Quaternion.identity)로 동적 생성합니다. 탄막·이펙트처럼 1초에 수십 번 나오는 물체는 미리 만들어 SetActive(true/false)로 재사용하는 오브젝트 풀링을 씁니다.',
-        code: `Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);`
+        kind: 'question',
+        h: '총알을 1초에 20발 쏘면 매번 new로 만들고 Destroy해도 될까?',
+        p: [
+          '프리팹(미리 만들어 둔 오브젝트 원본)을 복사해 총알을 발사한다고 합시다. Instantiate로 만들고 꺼지면 Destroy. 처음엔 잘 되는데, 탄막이 쏟아지면 게임이 뚝뚝 끊깁니다.',
+          '이 레슨에서는 Instantiate로 복사하는 법, 그리고 미리 만들어 두고 껐다 켜며 재사용하는 오브젝트 풀링을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '복사기와 택시 회사의 차고',
+        p: [
+          '복사기는 필요할 때마다 새 종이를 찍어냅니다. 간단하지만 종이와 토너가 자꾸 듭니다. Instantiate가 이 복사기입니다.',
+          '택시 회사는 차고에 차를 미리 세워 두고, 손님이 오면 한 대 꺼내 태우고, 내리면 다시 차고로 돌려놓습니다. 새 차를 살 필요가 없죠. 이게 오브젝트 풀링입니다.',
+          '차를 빌릴 때 "이 차를 타세요"(SetActive(true))라고 하고, 돌려줄 때는 불을 끄는(SetActive(false)) 식입니다. 오브젝트는 그대로 있고 보이고 움직이는 상태만 바뀝니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '생성과 삭제는 비싸다 — 그래서 껐다 켜기',
+        p: [
+          'Instantiate는 오브젝트와 그 컴포넌트를 메모리에 새로 만들고 초기화합니다. Destroy는 반대로 정리하고, 나중에 가비지 컬렉션(GC)이 치웁니다. 1초에 수십 번 이 일이 반복되면 그 비용이 쌓여 프레임이 튀게 됩니다.',
+          '풀링은 시작할 때 총알을 30개 미리 만들어 두고 꺼 둡니다(SetActive(false)). 발사할 때마다 꺼진 총알 하나를 찾아 위치를 옮기고 켜기(SetActive(true))만 합니다. 궤도를 벗어나면 다시 끄고 풀에 돌려놓습니다.',
+          'Instantiate(원본, 위치, 회전)에서 원본은 씬에 있는 오브젝트가 아니라 프리팹 에셋입니다. 복사본이 씬에 생기고, 우리는 복사본을 다룹니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '발사구 위치에 총알 프리팹 복사하기',
+        p: '프리팹을 정해진 위치에, 회전 없이 찍어내는 한 줄입니다.',
+        code: `Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
+
+// 풀링: 꺼 둔 총알을 꺼내 재사용
+bullet = pool[0];
+bullet.transform.position = firePoint.position;
+bullet.SetActive(true);`,
+        breakdown: [
+          [
+            'Instantiate(원본, 위치, 회전)',
+            '원본을 복제해 새 오브젝트를 씬에 만듭니다. 이 함수가 결과를 돌려줍니다.'
+          ],
+          ['bulletPrefab', '복제할 원본(프리팹 에셋). 씬에 배치된 오브젝트가 아니라 설계도입니다.'],
+          ['firePoint.position', '복사본이 생길 위치. 발사구의 현재 위치를 씁니다.'],
+          ['Quaternion.identity', '"회전 없음"(0도)을 뜻하는 값입니다.'],
+          ['pool[0]', '미리 만들어 꺼 둔 총알 하나를 꺼냅니다. 새로 만들지 않습니다.'],
+          ['SetActive(true)', '꺼 뒀던 총알을 다시 켜서 보이고 작동하게 합니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '매 발사마다 Instantiate + Destroy',
+        p: '총알·이펙트처럼 짧은 시간에 반복되는 물체는 생성·삭제 자체가 병목이 됩니다. 그리고 프리팹 원본을 다루는 실수도 있습니다.',
+        mistakes: [
+          [
+            '발사할 때마다 Instantiate, 그다음 Destroy',
+            '짧은 시간에 생성·삭제가 쌓이면 GC가 자주 돌아 프레임이 튑니다. 총알·이펙트는 풀링으로 바꾸세요.'
+          ],
+          [
+            'Instantiate(prefab); 위치 없이',
+            '원본의 위치(0, 0, 0)에 생깁니다. 위치와 회전을 함께 넘기는 습관을 들이세요.'
+          ],
+          ['Destroy(bulletPrefab);', '프리팹 에셋을 다루는 게 아니라, 씬에 생긴 복사본을 꺼야 합니다.']
+        ],
+        compare: [
+          [
+            'Instantiate vs 풀링',
+            'Instantiate는 새로 만들기(단순, 비용 큼), 풀링은 미리 만들어 두고 껐다 켜기(복잡, 빠름)입니다.'
+          ],
+          [
+            'SetActive(false) vs Destroy',
+            'SetActive(false)는 오브젝트를 남긴 채 끄기, Destroy는 없애기입니다.'
+          ]
+        ]
       }
     ],
     questions: [
@@ -1063,9 +2416,86 @@ window.CSHARP_LESSONS = [
     title: 'Coroutine(쿨타임·연출 타이머)', est: '7분',
     concepts: [
       {
-        h: 'yield return으로 시간 지연 제어',
-        p: 'IEnumerator 함수 안에서 yield return new WaitForSeconds(시간)을 쓰면 Update에서 타이머 변수를 매번 세지 않고도 쿨타임, 무적 시간, 대사 출력을 깔끔하게 짤 수 있습니다.',
-        code: `IEnumerator AttackRoutine() {\n    canAttack = false;\n    yield return new WaitForSeconds(1f);\n    canAttack = true;\n}`
+        kind: 'question',
+        h: '공격 쿨타임 1초를 Update에서 타이머 변수로 셀까, 더 간단한 방법은?',
+        p: [
+          '공격 후 1초 동안 다시 공격하지 못하게 하려면, Update에서 timer -= Time.deltaTime을 매 프레임 빼고 if (timer <= 0) 같은 조건을 붙여야 합니다. 나쁘지 않지만, 그런 타이머가 여러 개면 변수와 if문이 금방 늘어납니다.',
+          '이 레슨에서는 "1초 기다렸다가 다음 줄"을 코드에 그대로 쓸 수 있는 코루틴(Coroutine)을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '레시피의 "1시간 끓인 뒤 다음 줄"',
+        p: [
+          '요리 레시피를 읽어 봅시다. "끓인다 → 1시간 끓인다 → 그 다음 재료를 넣는다." 요리사는 1시간 동안 냄비 앞에 서서 1초마다 "아직인가?"하고 시계를 보지 않습니다. 타이머를 맞춰 두고 그동안 다른 일을 하다가, 시간이 되면 다음 줄을 읽죠.',
+          '코루틴도 똑같습니다. "yield return new WaitForSeconds(1f);"라고 적으면, 그 함수는 그 자리에서 잠시 멈췄다가 1초 뒤에 다음 줄부터 이어서 실행됩니다. 그동안 게임의 다른 것들은 멈추지 않고 계속 돌아갑니다.',
+          '그래서 쿨타임, 무적 시간, 대사 출력 같은 "시간 흐름"이 코드에 글로 적히듯 깔끔해집니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'yield return은 "여기서 한 번 멈춰, 이 조건이 되면 계속"이라는 뜻',
+        p: [
+          'Unity는 프레임마다 Update를 부르면서, 동시에 실행 중인 코루틴들도 한 번씩 진행시킵니다. yield return을 만나면 그 코루틴은 그 지점을 기억한 채 쉬고, Unity가 "이제 다시"라고 할 때 다음 줄으로 넘어갑니다.',
+          'yield return null은 "다음 프레임에 계속", yield return new WaitForSeconds(1f)는 "1초 뒤에 계속"입니다. 이게 Update에서 직접 타이머를 세는 것과 같은 일을, 훨씬 읽기 쉬운 형태로 하는 것입니다.',
+          '코루틴 함수는 반환형이 IEnumerator여야 하고, 그냥 함수처럼 부르면 시작되지 않습니다. StartCoroutine(AttackRoutine());처럼 부르면 Unity가 진행을 시작해 줍니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '1초 쿨타임 코루틴',
+        p: '공격을 막아 두고 1초 뒤에 다시 허용하는 코루틴입니다.',
+        code: `IEnumerator AttackRoutine() {
+    canAttack = false;
+    yield return new WaitForSeconds(1f);
+    canAttack = true;
+}
+// 시작: StartCoroutine(AttackRoutine());`,
+        breakdown: [
+          [
+            'IEnumerator AttackRoutine()',
+            '코루틴 함수의 반환형은 IEnumerator입니다. void가 아닙니다.'
+          ],
+          ['canAttack = false;', '지금 공격을 막습니다. 쿨타임 시작.'],
+          [
+            'yield return new WaitForSeconds(1f);',
+            '여기서 1초 멈췄다가 다음 줄로 이어 갑니다. 1f처럼 float을 넘깁니다.'
+          ],
+          ['canAttack = true;', '1초 뒤 다시 공격 가능하게 되돌립니다.'],
+          [
+            'StartCoroutine(AttackRoutine());',
+            '코루틴을 실행하는 방법. 이렇게 불러야 실제로 시작됩니다.'
+          ]
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'void에 yield를 쓰거나, 그냥 함수처럼 부르기',
+        p: '코루틴은 일반 함수와 문법이 살짝 달라서 초보가 가장 많이 걸리는 오류가 몇 가지 있습니다.',
+        mistakes: [
+          [
+            'void AttackRoutine() { yield return ...; }',
+            'yield return을 쓰려면 반환형이 IEnumerator여야 합니다.'
+          ],
+          [
+            'AttackRoutine(); 그냥 호출',
+            '그냥 부르면 코루틴이 시작되지 않습니다. StartCoroutine(AttackRoutine());로 시작하세요.'
+          ],
+          [
+            'new WaitForSeconds(1)',
+            '1은 int라 컴파일 오류! new WaitForSeconds(1f)처럼 float을 넘깁니다.'
+          ]
+        ],
+        compare: [
+          [
+            '코루틴 vs Update 타이머',
+            'Update 방식은 매 프레임 if문으로 남은 시간을 검사해야 하지만, 코루틴은 "1초 뒤 이 줄"을 그대로 읽을 수 있습니다.'
+          ],
+          [
+            'WaitForSeconds vs WaitForSecondsRealtime',
+            '전자는 Time.timeScale = 0(일시정지)이면 멈추고, 후자는 게임이 멈춰도 실제 시간대로 흐릅니다.'
+          ]
+        ]
       }
     ],
     questions: [
@@ -1087,9 +2517,114 @@ window.CSHARP_LESSONS = [
     title: 'FSM 상태머신 · ScriptableObject · 씬', est: '8분',
     concepts: [
       {
-        h: '작은 게임 하나를 끝까지 완성하는 아키텍처',
-        p: '몬스터/플레이어는 enum + switch 기반 FSM으로 상태를 분리하고, 아이템·스킬 스탯 데이터는 ScriptableObject 에셋으로 코드와 분리합니다. 씬 전환은 using UnityEngine.SceneManagement; 후 SceneManager.LoadScene("Stage1"); 을 씁니다.',
-        code: `SceneManager.LoadScene("GameScene");\n\n[CreateAssetMenu(menuName = "Game/Item")]\npublic class ItemData : ScriptableObject {\n    public string itemName; public int price;\n}`
+        kind: 'question',
+        h: '몬스터가 Idle → Chase → Attack → Dead로 움직인다. if문 20개를 어떻게 정리할까?',
+        p: [
+          '몬스터가 가만히 있다가 플레이어가 가까우면 추격하고, 사거리에 들면 공격하고, 체력이 0이면 죽습니다. 각 상태를 if문으로 나열하면 상태 조합마다 if문이 불어나, 버그가 생기면 어디서 꼬였는지 찾기도 어렵습니다.',
+          '이 레슨에서는 상태를 enum으로 나누고 switch로 정리하는 FSM(유한 상태 머신), 데이터를 에셋으로 분리하는 ScriptableObject, 그리고 씬 전환을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '신호등 — 지금 켜진 불은 언제나 하나뿐',
+        p: [
+          '신호등은 빨강, 노랑, 초록 중 한 순간에 하나만 켜져 있습니다. 그리고 상태마다 "다음에 무엇을 할지"가 정해져 있죠. 빨강이면 멈추고, 초록이 되면 간다.',
+          'FSM도 똑같습니다. 몬스터는 한 순간에 상태를 하나만 가집니다(state). 그 상태에서만 하는 행동이 있고, 조건이 맞으면 다른 상태로 넘어갑니다(전이). 그래서 if문이 상태별로 깔끔하게 나뉩니다.',
+          'ScriptableObject는 다른 비유가 필요합니다. 아이템의 공격력·가격 같은 "설정값"은 코드가 아니라 데이터입니다. 그것을 엑셀 시트처럼 에셋 파일 하나로 떼어 놓으면, 코드를 고치지 않고도 인스펙터에서 값을 조절할 수 있습니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '상태 하나 + 전이 규칙 · 데이터는 코드에서 분리 · 씬은 이름으로 부른다',
+        p: [
+          'FSM(유한 상태 머신)은 "지금 상태" 하나를 중심으로 동작합니다. switch(state)로 상태별 행동을 나누고, 그 안에서 다음 상태를 정하면 상태가 늘어도 코드가 폭발하지 않습니다.',
+          'ScriptableObject는 MonoBehaviour가 아니라 데이터를 담는 에셋 클래스입니다. [CreateAssetMenu]를 붙이면 유니티 메뉴에서 에셋 파일로 만들 수 있어, 아이템 100종이 있어도 코드는 하나입니다.',
+          '씬 전환은 UnityEngine.SceneManagement 네임스페이스의 SceneManager.LoadScene("씬이름");으로 합니다. 단, Build Settings의 Scenes In Build 목록에 그 씬이 등록되어 있어야 실제로 불러와집니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: 'enum + switch로 만드는 몬스터의 상태 전이',
+        p: '상태가 하나뿐이라는 점이 핵심입니다. case 안에서 다음 상태를 정해 줍니다.',
+        code: `switch (state) {
+  case EnemyState.Idle:
+    if (dist < 5f) state = EnemyState.Chase;
+    break;
+  case EnemyState.Chase:
+    MoveTo(player);
+    break;
+  case EnemyState.Dead:
+    return;
+}`,
+        breakdown: [
+          ['switch (state)', '지금 상태 하나를 기준으로 분기합니다.'],
+          ['case EnemyState.Idle:', '가만히 있을 때의 행동만 여기 적습니다.'],
+          [
+            'if (dist < 5f) state = Chase;',
+            '전이 조건. 플레이어가 5m 안에 들어오면 상태를 Chase로 바꿉니다.'
+          ],
+          ['break;', 'case의 끝. C#은 break를 빼먹으면 컴파일 오류가 납니다.'],
+          ['case EnemyState.Dead: return;', '죽은 상태에서는 아무 행동도 하지 않고 빠져나갑니다.']
+        ]
+      },
+      {
+        kind: 'code',
+        h: 'ScriptableObject 아이템 데이터와 씬 전환',
+        p: '두 번째 코드 — 데이터는 에셋으로 분리하고, 씬은 이름으로 불러옵니다.',
+        code: `SceneManager.LoadScene("GameScene");
+
+[CreateAssetMenu(menuName = "Game/Item")]
+public class ItemData : ScriptableObject {
+    public string itemName;
+    public int price;
+}`,
+        breakdown: [
+          [
+            'SceneManager.LoadScene("GameScene");',
+            '"GameScene"이라는 이름의 씬을 불러옵니다. Build Settings에 등록돼 있어야 합니다.'
+          ],
+          [
+            '[CreateAssetMenu(menuName = "Game/Item")]',
+            '유니티 Create 메뉴에 "Game/Item" 항목을 만들어 프로젝트 창에서 에셋으로 만들 수 있게 합니다.'
+          ],
+          [
+            'public class ItemData : ScriptableObject',
+            'MonoBehaviour 대신 ScriptableObject를 상속받습니다. 씬에 붙지 않는 데이터용입니다.'
+          ],
+          [
+            'public string itemName; public int price;',
+            '인스펙터에서 편집할 데이터 필드들. 아이템마다 다른 값이 들어간 에셋 파일이 됩니다.'
+          ]
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'break 빼먹기 · 상태를 바꾸지 않기 · new로 SO 만들기',
+        p: 'FSM과 ScriptableObject는 문법보다 "규칙"에서 실수가 납니다. 상태를 바꾸는 한 줄이 빠지면 몬스터가 그 자리에 얼어붙습니다.',
+        mistakes: [
+          [
+            'case Idle: ... (break 없음)',
+            'C# switch는 break가 없으면 컴파일 오류입니다. 각 case 끝에 break를 꼭 씁니다.'
+          ],
+          [
+            'if (dist < 5f) { /* 상태 변경 없음 */ }',
+            'state = EnemyState.Chase;처럼 상태를 바꿔 주지 않으면 같은 상태에 머물러 버립니다.'
+          ],
+          [
+            'ItemData item = new ItemData();',
+            '에셋으로 만든 ScriptableObject를 써야 인스펙터 값이 데이터로 저장됩니다. CreateAssetMenu로 만든 에셋을 참조하세요.'
+          ]
+        ],
+        compare: [
+          [
+            'FSM vs if문 나열',
+            'FSM은 한 순간에 상태 하나만 관리해 조건이 겹치지 않습니다. if문 나열은 상태가 늘수록 조합이 폭발합니다.'
+          ],
+          [
+            'ScriptableObject vs MonoBehaviour',
+            'SO는 씬 오브젝트에 붙지 않는 데이터 저장용 에셋, MonoBehaviour는 씬에서 매 프레임 동작하는 스크립트입니다.'
+          ]
+        ]
       }
     ],
     questions: [
@@ -1108,6 +2643,8 @@ window.CSHARP_LESSONS = [
   }
 ];
 
+</script>
+<script>
 // HTML/CSS (8레슨) + AI 자체 공부 (9레슨) — 기초 → 마스터
 window.WEB_AI_LESSONS = [
   // ---- HTML/CSS (8 lessons) ----
@@ -1116,12 +2653,83 @@ window.WEB_AI_LESSONS = [
     title: 'HTML 문서 뼈대와 제목·문단', est: '5분',
     concepts: [
       {
-        h: '구조를 만드는 마크업',
-        p: '<head>는 브라우저 탭 제목(<title>)과 설정, <body>는 실제 화면(<h1>~<h6>, <p>, <button>)입니다.',
-        code: `<!doctype html>\n<html lang="ko">\n<head><title>탭 제목</title></head>\n<body>\n  <h1>본문 큰 제목</h1>\n  <p>문단 내용</p>\n</body>\n</html>`,
+        kind: 'question',
+        h: '브라우저는 어떻게 "이건 제목이고 이건 문단"인 걸 알까?',
+        p: [
+          '메모장에 글자를 그냥 적으면 브라우저는 전부 평범한 글자로 보여 줍니다. 그런데 어떤 글자는 크고 굵은 제목으로, 어떤 글자는 문단으로, 어떤 것은 버튼으로 보이게 하려면 어떻게 해야 할까요?',
+          '이 레슨에서는 HTML 문서의 뼈대와, 제목·문단을 만드는 기본 태그를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '책의 겉표지(설정)와 페이지(내용)',
+        p: [
+          '책을 떠올려 보세요. 앞쪽에는 제목, 지은이, 판권처럼 "책 자체에 대한 정보"가 있고, 그 뒤 페이지들에는 독자가 실제로 읽는 내용이 있습니다.',
+          'HTML 문서도 두 부분입니다. <head>는 브라우저 탭에 보이는 제목 같은, 사람이 화면에서 직접 보지 않는 정보를 담습니다. <body>는 눈에 보이는 실제 내용을 담죠.',
+          '그리고 본문 안에서 "이건 가장 큰 제목"이라고 표시해 주는 이름표가 <h1>, "이건 한 문단"이라고 알려 주는 이름표가 <p>입니다. 규칙에 맞게 감싸 주면 브라우저가 그 모양대로 보여 줍니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'HTML은 "역할"을 감싸는 마크업 언어다',
+        p: [
+          'HTML은 프로그래밍 언어가 아니라 마크업(markup) 언어입니다. 계산이나 반복은 하지 않고, "이 부분은 제목, 이 부분은 문단"처럼 내용에 역할을 표시(태그로 감싸기)합니다.',
+          '브라우저는 파일을 위에서 아래로 읽으며 태그를 해석해 화면을 만듭니다. 여는 태그 <p>를 만나면 "문단이 시작되네", 닫는 태그 </p>를 만나면 "문단이 끝났네"라고 이해하는 식입니다.',
+          '제목은 <h1>부터 <h6>까지 6단계가 있고 숫자가 작을수록 큽니다. 한 페이지에 <h1>은 보통 하나만 씁니다. 그 아래 소제목으로 <h2>, <h3>를 씁니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: 'HTML 문서의 기본 뼈대를 통째로 보기',
+        p: '모든 HTML 문서는 이 뼈대에서 시작합니다. 각 줄이 무슨 일을 하는지 하나씩 봅시다.',
+        code: `<!doctype html>
+<html lang="ko">
+<head>
+  <title>탭 제목</title>
+</head>
+<body>
+  <h1>본문 큰 제목</h1>
+  <p>문단 내용</p>
+</body>
+</html>`,
+        breakdown: [
+          [
+            '<!doctype html>',
+            '"이 문서는 최신 HTML5 문서입니다"라고 알리는 첫 줄. 습관처럼 가장 위에 씁니다.'
+          ],
+          [
+            '<html lang="ko">',
+            '문서 전체를 감싸는 뿌리 태그. lang="ko"는 이 문서가 한국어라고 알려 줍니다.'
+          ],
+          ['<head>', '탭 제목·설정 같은, 화면에 보이지 않는 정보 영역입니다.'],
+          ['<title>탭 제목</title>', '브라우저 탭에 보이는 이름입니다. 화면 본문에는 안 나옵니다.'],
+          ['<body>', '사람이 실제로 보는 내용 전부가 여기 들어갑니다.'],
+          ['<h1>본문 큰 제목</h1>', '화면 안의 가장 큰 제목. 여는 태그와 닫는 태그가 짝을 이룹니다.'],
+          ['<p>문단 내용</p>', '한 문단을 감쌉니다. 문단마다 <p>를 새로 씁니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '닫는 태그를 빼먹으면 뒤 내용이 전부 빨려 들어간다',
+        p: '태그는 여는 것과 닫는 것이 짝입니다. 짝이 안 맞으면 브라우저가 "여기서부터 어디까지가 제목인지"를 잘못 추측해 화면이 무너집니다.',
+        mistakes: [
+          ['<h1>제목', '닫는 태그 </h1>가 없으면 뒤의 모든 내용이 제목으로 빨려 들어갑니다.'],
+          [
+            `<p>첫 문단
+둘째 문단</p>`,
+            'HTML에서 줄바꿈은 무시됩니다. 문단을 나누려면 </p>로 닫고 <p>를 새로 여세요.'
+          ],
+          [
+            '<head> 안에 <h1> 넣기',
+            '<head> 안에 넣은 내용은 화면에 그려지지 않습니다. 보이는 내용은 <body>에 둡니다.'
+          ]
+        ],
         compare: [
           ['<title> vs <h1>', '<title>은 브라우저 탭 이름, <h1>은 화면 안의 가장 큰 제목입니다.'],
-          ['<head> vs <header>', '<head>는 비표시 메타영역, <header>는 화면 상단 머리말입니다.']
+          [
+            '<head> vs <header>',
+            '<head>는 화면에 안 보이는 설정 영역, <header>는 화면 상단에 보이는 머리말 구역입니다.'
+          ]
         ]
       }
     ],
@@ -1145,11 +2753,71 @@ window.WEB_AI_LESSONS = [
     title: '링크 · 이미지 · 목록', est: '5분',
     concepts: [
       {
-        h: '속성으로 자원 연결하기',
-        p: '링크는 <a href="주소">, 이미지는 <img src="경로" alt="설명">, 순서 없는 목록은 <ul><li>, 순서 있는 목록은 <ol><li>입니다.',
+        kind: 'question',
+        h: '다른 페이지로 이동하고, 사진을 띄우고, 항목을 나열하려면?',
+        p: [
+          '웹 페이지에는 다른 페이지로 넘어가는 링크, 사진, 그리고 항목 목록이 거의 항상 들어갑니다. 버튼만으로는 이걸 만들 수 없습니다.',
+          '이 레슨에서는 링크(<a>), 이미지(<img>), 목록(<ul>, <li>)을 만들고, 그 안에 "주소"나 "파일 경로"를 적어 넣는 속성(attribute)이라는 문법을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '여행 안내판 · 액자 속 사진 · 번호 매긴 목차',
+        p: [
+          '여행 안내판에는 "이 길로 가면 시장"이라고 목적지가 적혀 있습니다. <a href="주소">가 이 안내판입니다. 누르면 그 주소로 이동합니다.',
+          '액자에 사진을 걸려면 사진 파일이 어디 있는지 알려 줘야 합니다. <img src="경로">가 그 일을 하죠. 그리고 액자 옆에 작은 설명판을 다는 것처럼 alt에 설명을 적습니다.',
+          '목록은 두 종류입니다. 순서가 상관없는 글머리 목록(<ul>)과, 순서가 중요한 번호 목록(<ol>)입니다. 둘 다 항목 하나하나를 <li>로 적습니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '속성(attribute)이 태그에 정보를 더한다',
+        p: [
+          '태그는 "무엇인지"를 말하고, 속성은 "어떤 주소인지, 어떤 설명인지"를 덧붙입니다. <a> 라는 태그에 href="https://..."라는 속성을 붙이면 "이 주소로 이동하는 링크"가 됩니다.',
+          'href는 "참조하다"는 뜻이고 <a>에서 쓰는 주소입니다. src는 "원본 파일"이라는 뜻으로 이미지·스크립트처럼 문서 안에 끼워 넣는 파일을 가리킵니다. 이 둘을 바꿔 쓰는 게 초보의 단골 실수입니다.',
+          'alt는 이미지를 못 볼 때(파일이 깨졌거나, 스크린 리더로 듣거나) 대신 보여 줄 설명입니다. 화면 낭독기 사용자에게는 사진이 유일한 정보일 수 있어서, alt는 꼭 적습니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '목록 · 링크 · 이미지 한 묶음',
+        p: '가장 자주 쓰는 세 가지를 만들고 각 속성을 확인해 봅시다.',
+        code: `<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+</ul>
+<a href="https://example.com">이동</a>
+<img src="hero.png" alt="주인공 캐릭터">`,
+        breakdown: [
+          ['<ul>', '순서 없는 목록(글머리 기호)의 시작. 목록 전체를 감쌉니다.'],
+          ['<li>HTML</li>', '목록 항목 하나. <ul>이나 <ol> 안에만 들어갑니다.'],
+          ['<a href="https://example.com">', 'a는 링크, href는 눌렀을 때 이동할 주소입니다.'],
+          ['이동</a>', '링크에 보이게 표시되는 글자와 닫는 태그입니다.'],
+          [
+            '<img src="hero.png">',
+            'src의 경로에서 이미지 파일을 찾아 그 자리에 표시합니다. 닫는 태그가 없는 태그입니다.'
+          ],
+          ['alt="주인공 캐릭터"', '이미지를 못 볼 때 대신 읽히는 설명입니다. 시각 장애 사용자에게도 필수입니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'alt 없는 이미지 · href 없는 링크',
+        p: '속성을 빼먹으면 "보이긴 하는데 아무 쓸모 없는" 요소가 됩니다. 그리고 목록 안에는 반드시 li만 넣습니다.',
+        mistakes: [
+          [
+            '<img src="hero.png"> alt 없음',
+            '이미지를 못 불러온 사람·스크린 리더가 아무것도 모릅니다. alt를 꼭 적습니다.'
+          ],
+          ['<a>이동</a> href 없음', 'href가 없으면 눌러도 아무 일도 하지 않는 링크입니다.'],
+          ['<ul><p>항목</p></ul>', '목록에는 <li>만 넣습니다. <p>를 넣으면 목록으로 인식되지 않습니다.']
+        ],
         compare: [
-          ['href vs src', 'href는 이동/참조 주소(<a>), src는 문서 안에 끼워 넣는 자원(<img>, <script>).'],
-          ['<ul> vs <ol>', '<ul>은 글머리 기호, <ol>은 번호 목록입니다.']
+          [
+            'href vs src',
+            'href는 이동·참조 주소(<a>), src는 문서 안에 끼워 넣는 자원(<img>, <script>)의 경로입니다.'
+          ],
+          ['<ul> vs <ol>', '<ul>은 글머리 기호(순서 상관없음), <ol>은 번호 목록(순서가 중요)입니다.']
         ]
       }
     ],
@@ -1173,10 +2841,72 @@ window.WEB_AI_LESSONS = [
     title: '시맨틱 태그와 블록/인라인', est: '5분',
     concepts: [
       {
-        h: '의미가 드러나는 레이아웃',
-        p: '<header>, <nav>, <main>, <article>, <section>, <footer>는 화면의 역할을 명시해 접근성과 SEO를 높입니다.',
+        kind: 'question',
+        h: '<div>만으로 페이지를 짜면 왜 답답할까?',
+        p: [
+          '페이지 구조를 전부 <div>로만 짜도 화면은 똑같이 나옵니다. 그런데 검색엔진과 화면 낭독기(스크린 리더)는 그 안에서 "어디가 머리말이고 어디가 본문인지" 알 수 없습니다.',
+          '이 레슨에서는 역할이 이름에 드러나는 시맨틱 태그와, 요소가 한 줄을 차지하는지(블록) 내용만큼만 차지하는지(인라인)를 구분합니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '이름 없는 박스와 라벨이 붙은 서랍',
+        p: [
+          '이사를 할 때 "박스"라고만 적힌 상자 20개와, "주방 그릇", "겨울 옷", "책"이라고 라벨이 붙은 상자 20개가 있다고 해 봅시다. 찾을 때 어느 쪽이 빠를까요? 당연히 라벨이 붙은 쪽입니다.',
+          '<div>는 이름 없는 박스입니다. <header>, <nav>, <main>, <article>, <section>, <footer>는 라벨이 붙은 서랍이죠. 브라우저와 검색엔진, 스크린 리더가 바로 이 라벨을 읽고 구조를 이해합니다.',
+          '그리고 요소마다 줄을 차지하는 방식이 다릅니다. 블록은 "한 줄 전체를 차지하는 큰 서랍", 인라인은 "글 문장 속에 들어가는 작은 스티커"입니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '시맨틱 태그 → 접근성·검색 최적화 · 블록은 위아래로, 인라인은 옆으로',
+        p: [
+          '시맨틱 태그는 화면 생김새에는 별 영향이 없지만, "이 구역이 무엇인지"를 기계가 알게 해 줍니다. 스크린 리더 사용자는 "내비게이션으로 건너뛰기" 같은 기능을 쓸 수 있고, 검색엔진은 본문과 머리말을 구별해 색인합니다.',
+          '블록 요소(<div>, <p>, <h1>, <section>)는 가로 한 줄을 혼자 다 차지해서 위아래로 쌓입니다. 인라인 요소(<span>, <a>, <strong>)는 글 흐름 안에서 내용 크기만큼만 자리를 잡아 옆으로 이어집니다.',
+          '그래서 블록 안에 인라인은 넣을 수 있지만, 인라인 안에 블록을 넣으면 구조가 깨집니다. 글 흐름 속에 조각을 감쌀 때는 <span>을 씁니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '페이지의 큰 구역을 시맨틱 태그로 나누기',
+        p: '머리말, 메뉴, 본문, 글, 구역, 꼬리말을 역할대로 나눠 봅시다.',
+        code: `<header>사이트 머리말</header>
+<nav><a href="/">홈</a></nav>
+<main>
+  <article>글 하나</article>
+  <section>주제 구역</section>
+</main>
+<footer>하단 정보</footer>`,
+        breakdown: [
+          ['<header>', '구역의 머리말. 로고·제목·소개 글이 들어갑니다.'],
+          ['<nav>', '메뉴처럼 주요 링크를 모아 놓은 구역입니다.'],
+          ['<main>', '이 페이지의 핵심 본문. 페이지에 딱 하나만 씁니다.'],
+          ['<article>', '그 자체로 완결된 글(블로그 글, 상품 카드)입니다.'],
+          ['<section>', '주제별로 나눈 구역입니다. 제목을 붙일 수 있는 묶음에 씁니다.'],
+          ['<footer>', '꼬리말. 저작권·연락처 같은 부가 정보가 들어갑니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '인라인 안에 블록 넣기 · 모양만 보고 태그 고르기',
+        p: '태그를 고를 때는 "어떻게 보이길 원하는지"가 아니라 "이게 무엇인지"를 먼저 생각해야 합니다. 모양은 CSS가 맡습니다.',
+        mistakes: [
+          [
+            '<span> 안에 <div> 넣기',
+            '인라인 안에 블록을 넣으면 HTML 구조가 깨집니다. 반대(블록 안에 인라인)는 가능합니다.'
+          ],
+          ['<main>을 여러 개 쓰기', '<main>은 페이지에 하나만 씁니다. 여러 구역은 <section>으로 나눕니다.'],
+          [
+            '"굵게 보여야 하니까 <h1>"',
+            '모양 때문이 아니라 역할 때문에 고릅니다. 굵게는 CSS font-weight로 합니다.'
+          ]
+        ],
         compare: [
-          ['block vs inline', 'block(div, p, h1)은 한 줄 전체 차지, inline(span, a, strong)은 내용 크기만큼만 차지합니다.']
+          [
+            'block vs inline',
+            'block(div·p·h1)은 한 줄 전체를 차지해 위아래로 쌓이고, inline(span·a·strong)은 글 흐름 속에서 내용 크기만큼만 자리를 차지합니다.'
+          ],
+          ['시맨틱 태그 vs div', '화면은 같아도 시맨틱 태그는 검색엔진과 스크린 리더가 구조를 이해하게 합니다.']
         ]
       }
     ],
@@ -1195,10 +2925,74 @@ window.WEB_AI_LESSONS = [
     title: '폼(form)과 입력 요소', est: '6분',
     concepts: [
       {
-        h: '로그인·설문·검색 입력 받기',
-        p: '<form> 안에 <label>, <input type="text|password|email|checkbox|radio">, <select>, <textarea>를 배치합니다.',
+        kind: 'question',
+        h: '로그인 창에서 사용자가 친 아이디와 비밀번호를 서버로 보내려면?',
+        p: [
+          '검색창, 로그인, 회원가입, 설문 조사… 모두 사용자의 입력을 받아 어딘가로 보내는 일입니다. 공통으로 쓰이는 HTML 도구가 있으면 좋겠죠.',
+          '이 레슨에서는 <form>으로 입력 칸들을 묶고, <input>의 여러 종류(type)와 <label>, 제출 버튼을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '신청서 양식 — 칸에 적고, 제출 버튼을 누른다',
+        p: [
+          '은행에 가면 신청서 양식을 줍니다. "이름"이라고 적힌 칸에 이름을 쓰고, 주민번호 칸에 번호를 쓰고, 다 쓴 뒤 맨 아래 "제출" 버튼을 누르죠.',
+          '<form>은 이 신청서 전체입니다. <input> 하나하나가 칸이고, 칸 옆의 이름표가 <label>입니다. submit 버튼을 누르면 폼 안의 입력값들이 한꺼번에 보내집니다.',
+          '칸마다 종류가 있습니다. 한 줄 글자는 text, 비밀번호는 점으로 가려 주는 password, 참/거짓은 checkbox, 여러 개 중 하나 고르기는 radio입니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'type이 입력을 결정하고, name이 보낼 때의 이름표가 된다',
+        p: [
+          'type 속성이 칸의 모양과 입력 규칙을 정합니다. type="password"면 입력한 글자가 점으로 가려지고, type="email"이면 이메일 형식인지 검사합니다. 모바일에서는 type에 따라 알맞은 키보드(숫자, 이메일)가 열립니다.',
+          'name 속성은 서버로 보낼 때 "이 값의 이름"이 됩니다. name="username"이라고 적힌 칸의 값은 username=내가친내용처럼 짝지어 전달됩니다. name이 없으면 그 칸의 값은 전달되지 않습니다.',
+          '<label for="id">는 for의 값과 같은 id를 가진 입력 칸에 붙습니다. 라벨을 눌러도 해당 칸에 커서가 가고, 스크린 리더가 "이름 입력칸"이라고 읽어 줍니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '이름과 비밀번호를 받는 작은 폼',
+        p: 'label로 입력 칸을 설명하고, submit 버튼으로 묶음을 보내는 모습입니다.',
+        code: `<form>
+  <label for="name">이름</label>
+  <input id="name" type="text" placeholder="홍길동">
+  <input type="password" placeholder="비밀번호">
+  <button type="submit">제출</button>
+</form>`,
+        breakdown: [
+          ['<form>', '입력 칸들의 묶음. 안의 submit 버튼이 제출을 일으킵니다.'],
+          ['<label for="name">', 'id가 name인 칸의 이름표. 눌러도 그 칸에 커서가 갑니다.'],
+          ['id="name"', 'label의 for와 짝을 맞추는 이름표. 문서 안에서 유일해야 합니다.'],
+          ['type="text"', '한 줄 글자 입력 칸. placeholder는 비어 있을 때 보이는 안내문입니다.'],
+          ['type="password"', '입력한 내용이 점으로 가려지는 칸입니다.'],
+          ['type="submit"', '폼을 보내는 버튼. 폼 안 버튼의 기본값이지만 직접 적는 게 안전합니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'name 빠뜨리기 · radio의 name을 모두 다르게',
+        p: '폼은 "값이 보내지는가"와 "접근이 가능한가"에서 실수가 잦습니다. label과 name을 습관처럼 붙이세요.',
+        mistakes: [
+          ['<input type="text"> (name 없음)', 'name이 없는 칸의 값은 서버로 전달되지 않습니다.'],
+          [
+            '<input type="radio" name="a"> / <input type="radio" name="b">',
+            'radio는 name이 같아야 한 그룹(하나만 선택)이 됩니다. 다르면 여러 개가 동시에 선택됩니다.'
+          ],
+          [
+            'placeholder만 있고 label 없음',
+            'placeholder는 입력하면 사라지고 스크린 리더가 이름으로 쓰지 못합니다. label이 꼭 필요합니다.'
+          ]
+        ],
         compare: [
-          ['checkbox vs radio', 'checkbox는 다중 선택, radio(동일 name)는 단일 선택입니다.']
+          [
+            'checkbox vs radio',
+            'checkbox는 여러 개를 동시에 선택, radio는 같은 name끼리 딱 하나만 선택합니다.'
+          ],
+          [
+            'placeholder vs label',
+            'placeholder는 지워지는 안내문, label은 항상 남는 이름표(접근성에 필수)입니다.'
+          ]
         ]
       }
     ],
@@ -1222,8 +3016,71 @@ window.WEB_AI_LESSONS = [
     title: '표(table)와 미디어 태그', est: '5분',
     concepts: [
       {
-        h: '데이터 표는 <table>, 영상/오디오는 <video>/<audio>',
-        p: '<table> 안에서 <thead>/<tbody>로 머리글과 본문을 나누고, <tr>은 행, <th>는 제목 셀, <td>는 데이터 셀입니다.'
+        kind: 'question',
+        h: '랭킹표나 아이템 가격표 같은 "행과 열" 데이터는 어떤 태그로?',
+        p: [
+          '스테이지별 기록, 아이템 이름과 가격, 주간 순위표처럼 가로줄과 세로칸이 있는 데이터가 있습니다. <div>를 겹겹이 쌓아도 보이게는 할 수 있지만, "이 칸은 제목이고 이 칸은 값"이라는 관계가 사라집니다.',
+          '이 레슨에서는 표를 만드는 <table> 계열 태그와, 영상·소리를 넣는 <video>·<audio> 태그를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '엑셀 시트 — 행과 칸, 머리글과 본문',
+        p: [
+          '엑셀을 떠올려 보세요. 가로 한 줄이 "행", 각 칸이 "셀"입니다. 맨 위에는 회색 머리글이 있고 그 아래로 데이터가 줄줄이 있죠.',
+          '<table>이 시트 전체이고, <tr>이 한 행, <td>가 데이터 칸, <th>가 굵은 제목 칸입니다. <thead>와 <tbody>로 머리글과 본문을 나누면 구조도 한눈에 들어옵니다.',
+          '그리고 표에는 표 전용 태그가 있듯, 영상과 소리에도 전용 태그 <video>, <audio>가 있습니다. 재생 버튼(controls)을 붙이면 사용자가 직접 재생·정지를 할 수 있습니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'table은 계층 구조 — table > thead/tbody > tr > th/td',
+        p: [
+          '표는 위에서 아래로가 아니라 겹겹이 감싸는 구조입니다. <table> 안에 <thead>(머리글)과 <tbody>(본문)가 있고, 그 안에 <tr>(행)이 있고, 그 안에 <th>·<td>(칸)가 들어갑니다.',
+          '<th>는 제목 셀이라 기본적으로 굵고 가운데 정렬되고, 스크린 리더가 "이름, 열 머리글"처럼 제목으로 읽어 줍니다. <td>는 데이터 셀입니다.',
+          '한 행에 칸 수가 맞지 않으면 표가 어긋납니다. 그리고 <table>은 데이터용이지, 페이지 전체 레이아웃을 짜는 데 쓰는 도구가 아닙니다. 레이아웃은 다음 레슨의 Flexbox와 Grid가 맡습니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '머리글과 본문이 있는 작은 표',
+        p: '두 열짜리 점수표를 만들어 봅시다.',
+        code: `<table>
+  <thead>
+    <tr><th>이름</th><th>점수</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>슬라임</td><td>10</td></tr>
+  </tbody>
+</table>`,
+        breakdown: [
+          ['<table>', '표 전체를 감쌉니다.'],
+          ['<thead>', '머리글 행들을 묶는 구역입니다.'],
+          ['<tr>', '가로 한 행(row)입니다.'],
+          ['<th>이름</th><th>점수</th>', '제목 셀 두 개. 굵게·가운데 정렬되고 스크린 리더가 제목으로 읽습니다.'],
+          ['<tbody>', '데이터 행들을 묶는 본문 구역입니다.'],
+          ['<td>슬라임</td><td>10</td>', '데이터 셀 두 개. 실제 값이 들어갑니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '표로 레이아웃 짜기 · 칸 수가 어긋나기',
+        p: '표는 "행과 열의 데이터"에만 씁니다. 그리고 영상·오디오는 태그만 넣으면 재생 버튼이 없어 아무것도 못 합니다.',
+        mistakes: [
+          [
+            '페이지 전체를 <table>로 배치',
+            '표는 데이터용입니다. 레이아웃은 Flexbox·Grid로 짜야 반응형과 접근성이 지켜집니다.'
+          ],
+          ['<tr>마다 <td> 개수가 다름', '한 행의 칸 수가 어긋나면 표가 밀려 무너집니다. 칸 수를 맞추세요.'],
+          [
+            '<video src="intro.mp4"></video>',
+            'controls가 없으면 재생 버튼이 없습니다. <video ... controls>처럼 붙입니다.'
+          ]
+        ],
+        compare: [
+          ['<th> vs <td>', 'th는 제목 셀(굵게·가운데·제목으로 읽힘), td는 데이터 셀입니다.'],
+          ['<ul> vs <table>', '목록은 한 줄로 나열하는 1차원 데이터, 표는 행과 열이 있는 2차원 데이터입니다.']
+        ]
       }
     ],
     questions: [
@@ -1246,11 +3103,81 @@ window.WEB_AI_LESSONS = [
     title: 'CSS 선택자와 박스 모델', est: '6분',
     concepts: [
       {
-        h: '모든 요소는 네모 상자',
-        p: 'content → padding(안쪽 여백) → border(테두리) → margin(바깥 여백). box-sizing: border-box;를 켜면 너비 계산이 훨씬 쉬워집니다.',
+        kind: 'question',
+        h: '버튼을 예쁘게 꾸미려는데, 어느 요소에 어떻게 스타일을 줄까?',
+        p: [
+          'HTML로 뼈대를 세웠으니 이제 색·크기·간격을 입힐 차례입니다. 그런데 "어떤 요소에" 스타일을 줄지 고르는 문법(선택자)과, 요소가 차지하는 공간을 계산하는 규칙(박스 모델)을 모르면 원하는 대로 안 됩니다.',
+          '이 레슨에서는 CSS 선택자와 박스 모델 — 모든 요소가 네모 상자로 계산되는 방식을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '택배 상자 — 내용물 → 완충재 → 상자 → 상자 사이 간격',
+        p: [
+          '택배 상자를 뜯어 보면 순서가 있습니다. 맨 안쪽에 내용물(content), 그 둘레에 완충재(padding), 그리고 단단한 상자 벽(border), 마지막으로 다른 상자와의 사이 간격(margin)이 있죠.',
+          'CSS도 모든 요소를 이 네 겹의 상자로 계산합니다. padding은 내용물과 테두리 사이의 "안쪽 여백"이라 배경색이 그 안까지 칠해집니다. margin은 테두리 "바깥쪽" 간격이라 다른 요소와 벌리는 역할만 합니다.',
+          '기본 설정에서는 width가 내용물(content)의 너비만 뜻해서, padding과 border를 더하면 상자가 계산보다 커집니다. box-sizing: border-box를 켜면 width가 테두리까지 포함해 계산이 훨씬 쉬워집니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '선택자가 "누구에게"를 정하고, 박스 모델이 "얼마나"를 정한다',
+        p: [
+          'CSS 규칙은 "선택자 { 속성: 값; }" 모양입니다. .card는 class가 card인 모든 요소, #header는 id가 header인 단 하나의 요소, p는 모든 문단 태그를 고릅니다.',
+          'class는 여러 요소에 같은 이름표처럼 붙여 공통 스타일을 입힐 때 쓰고, id는 문서에 하나뿐인 특별한 요소를 가리킬 때 씁니다. 그래서 보통 스타일은 class로 합니다.',
+          '박스 모델의 계산 순서는 content → padding → border → margin입니다. border-box를 쓰면 width: 100%에 padding을 줘도 전체 너비가 100%를 넘지 않아, 가로 스크롤이 생기는 사고를 막아 줍니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '카드 하나에 스타일 입히기',
+        p: '한 줄씩 무슨 여백이고 어느 쪽을 꾸미는지 확인해 봅시다.',
+        code: `.card {
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid #ddd;
+  margin: 12px;
+  width: 100%;
+}`,
+        breakdown: [
+          ['.card', 'class가 card인 모든 요소에 이 규칙을 적용합니다. 점(.)이 class 표시입니다.'],
+          [
+            'box-sizing: border-box;',
+            'width 안에 padding과 border를 포함해 계산합니다. 너비 계산이 쉬워집니다.'
+          ],
+          ['padding: 16px;', '테두리 안쪽 여백. 배경색이 이 안까지 채워집니다.'],
+          ['border: 1px solid #ddd;', '1px 두께의 실선 테두리, 색은 #ddd(연한 회색)입니다.'],
+          ['margin: 12px;', '요소 바깥 간격. 이웃한 카드와 이만큼 벌어집니다.'],
+          ['width: 100%;', '부모 너비에 맞춥니다. border-box 덕분에 넘치지 않습니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'padding과 margin을 헷갈리거나, 점을 빼먹기',
+        p: 'CSS는 틀린 곳을 조용히 무시하는 경우가 많아서, "왜 안 먹지?" 하는 상황이 자주 생깁니다. 선택자와 box-sizing부터 확인하세요.',
+        mistakes: [
+          [
+            'padding과 margin을 바꿔 씀',
+            'padding은 테두리 안쪽(배경 포함), margin은 바깥쪽(이웃과의 간격)입니다.'
+          ],
+          [
+            'card { ... } (점 없음)',
+            '점을 빼면 class가 아니라 <card>라는 태그 이름을 찾습니다. 아무 요소도 안 바뀝니다.'
+          ],
+          [
+            'width: 100%; padding: 16px; (border-box 없음)',
+            '실제 너비가 100% + 32px이 되어 가로 스크롤이 생깁니다.'
+          ]
+        ],
         compare: [
-          ['padding vs margin', 'padding은 배경색이 채워지는 내부 여백, margin은 요소 밖 다른 요소와의 간격입니다.'],
-          ['#id vs .class', '#id는 유일한 1개 요소, .class는 여러 요소 공통 스타일입니다.']
+          [
+            '#id vs .class',
+            '#id는 문서에 딱 하나인 요소, .class는 여러 요소에 공통으로 붙이는 이름표입니다.'
+          ],
+          [
+            'padding vs margin',
+            'padding은 테두리 안쪽 여백(배경이 채워짐), margin은 테두리 바깥 간격입니다.'
+          ]
         ]
       }
     ],
@@ -1269,9 +3196,89 @@ window.WEB_AI_LESSONS = [
     title: 'Flexbox와 CSS Grid 레이아웃', est: '6분',
     concepts: [
       {
-        h: '1차원 정렬 vs 2차원 격자',
-        p: 'Flexbox(display: flex)는 한 줄 가로/세로 정렬, Grid(display: grid)는 행·열 2차원 배치에 최적입니다.',
-        code: `.row { display: flex; justify-content: space-between; gap: 12px; }\n.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }`
+        kind: 'question',
+        h: '메뉴를 가로로 고르게, 카드 9장을 3×3 격자로 — 어떻게 배치할까?',
+        p: [
+          '위아래로만 쌓이는 기본 배치로는 "가로 메뉴"나 "3열 카드 격자"를 만들기 어렵습니다. float 같은 옛 기법은 미묘한 버그가 많고요.',
+          '이 레슨에서는 현대 CSS 레이아웃의 양대 도구, Flexbox와 CSS Grid를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '한 줄로 선 사람들의 간격 맞추기(Flex) · 모눈종이 칸 나누기(Grid)',
+        p: [
+          'Flexbox는 사진 촬영처럼 사람들을 한 줄로 세워 놓고 "양 끝에 서, 사이는 균등하게, 세로로는 가운데"를 정하는 도구입니다. 방향은 한 가지(가로 또는 세로)입니다.',
+          'Grid는 모눈종이에 칸을 그려 놓고 "3열, 같은 크기로"라고 선을 긋는 도구입니다. 행과 열을 동시에 정할 수 있어 2차원입니다.',
+          '그래서 메뉴 바, 버튼 한 줄, 로고 옆에 메뉴 붙이기는 Flexbox가 편하고, 갤러리·대시보드처럼 카드를 격자로 까는 일은 Grid가 편합니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '주축과 교차축 · fr 단위 · gap',
+        p: [
+          'Flexbox에는 주축과 교차축이 있습니다. 기본(flex-direction: row)에서는 가로가 주축이라 justify-content가 가로 정렬, align-items가 세로 정렬을 맡습니다. 세로로 쌓고 싶으면 flex-direction: column으로 방향을 바꿉니다.',
+          'Grid에서는 grid-template-columns로 열 크기를 정합니다. repeat(3, 1fr)은 "같은 크기의 열 3개를 만들고, 남는 공간을 1몫씩 나눠 가져라"는 뜻입니다. 1fr이 "공간 1몫"이라는 단위라서 화면이 좁아져도 비율이 유지됩니다.',
+          'gap은 자식들 사이의 최소 간격을 한 번에 정합니다. 예전에는 자식마다 margin을 붙여야 했지만, 이제는 gap 한 줄이면 끝입니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: '가로 메뉴(Flex)와 3열 카드 격자(Grid)',
+        p: '두 레이아웃을 나란히 놓고 각 속성이 어느 방향을 제어하는지 봅시다.',
+        code: `.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}`,
+        breakdown: [
+          ['display: flex;', '자식들을 한 줄로 나란히 배치합니다. 기본 방향은 가로(row)입니다.'],
+          [
+            'justify-content: space-between;',
+            '주축(가로) 정렬. 양 끝에 붙이고 사이를 균등하게 벌립니다.'
+          ],
+          ['align-items: center;', '교차축(세로) 정렬. 높이가 다른 자식들을 세로 가운데로 맞춥니다.'],
+          ['gap: 12px;', '자식 사이 최소 간격 12px. 마지막 자식에 여분 margin을 안 줘도 됩니다.'],
+          ['display: grid;', '격자 레이아웃을 시작합니다.'],
+          [
+            'grid-template-columns: repeat(3, 1fr);',
+            '같은 크기의 열 3개를 만듭니다. 각 열은 남는 공간을 1몫씩 가집니다.'
+          ]
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: 'flex-direction을 잊거나 fr을 오해하기',
+        p: 'Flexbox 기본 방향이 가로라는 사실과, fr이 "몇 열"이 아니라 "몇 몫"이라는 점을 헷갈리면 배치가 어긋납니다.',
+        mistakes: [
+          [
+            'display: flex만 주고 세로로 쌓이길 기대',
+            'flex 기본 방향은 row(가로)입니다. 세로로 쌓으려면 flex-direction: column을 씁니다.'
+          ],
+          [
+            'grid-template-columns: 3fr;',
+            '3fr은 "1열이 3몫"이라는 뜻입니다. 3열은 repeat(3, 1fr)입니다.'
+          ],
+          [
+            '자식이 컨테이너보다 넓어 화면 밖으로 넘침',
+            'flex 자식은 기본적으로 줄어들지 않으려 합니다. min-width: 0이나 flex-wrap: wrap을 확인하세요.'
+          ]
+        ],
+        compare: [
+          [
+            'Flexbox vs CSS Grid',
+            'Flexbox는 1차원(한 방향) 정렬, Grid는 행과 열을 함께 다루는 2차원 배치입니다.'
+          ],
+          [
+            'justify-content vs align-items',
+            'justify-content는 주축(기본 가로) 정렬, align-items는 교차축(기본 세로) 정렬입니다.'
+          ]
+        ]
       }
     ],
     questions: [
@@ -1289,8 +3296,96 @@ window.WEB_AI_LESSONS = [
     title: '반응형 웹 · 접근성 · 기초 JS DOM', est: '6분',
     concepts: [
       {
-        h: '모바일~PC 모두 깨지지 않게 + 클릭 동작 연결',
-        p: '@media (min-width: 768px) 미디어 쿼리로 화면 크기에 맞춰 레이아웃을 바꿉니다. JS에서는 document.querySelector()로 요소를 잡고 addEventListener("click", ...)로 동작을 붙입니다.'
+        kind: 'question',
+        h: '폰에서는 1열, PC에서는 3열이고, 버튼을 누르면 화면이 바뀌게 하려면?',
+        p: [
+          '화면이 넓으면 카드를 3열로, 좁으면 1열로 보여 주고 싶습니다. 그리고 "시작" 버튼을 누르면 글자가 바뀌는 같은 "동작"도 필요하죠.',
+          '이 레슨에서는 화면 크기에 따라 스타일을 바꾸는 미디어 쿼리, JavaScript로 HTML 요소를 찾아 이벤트를 붙이는 DOM 조작, 그리고 반응형·접근성의 기본 원칙을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '자동문과 리모컨 — 조건에 따라 다르게, 누르면 반응',
+        p: [
+          '건물 자동문은 "사람이 가까이 오면 열린다"는 조건에 따라 다르게 동작합니다. 미디어 쿼리도 "화면이 768px 이상이면 3열로"처럼 조건에 따라 CSS를 바꿉니다.',
+          '그리고 리모컨 버튼은 누르는 순간 그에 연결된 동작이 실행됩니다. JavaScript의 addEventListener("click", 함수)가 바로 이 리모컨 줄을 연결하는 일입니다.',
+          '자동문이 누구에게나 똑같이 편하도록, 웹도 "모두가 쓸 수 있게" 만드는 접근성이 중요합니다. 버튼은 손가락으로 누르기 쉽게(44px 이상), 글자는 배경과 충분히 대비되게, 이미지에는 alt를 붙입니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '조건부 CSS(@media)와 이벤트 기반 JS(DOM + addEventListener)',
+        p: [
+          '@media (min-width: 768px) { ... }는 "화면 너비가 768px 이상일 때만 안쪽 CSS를 적용하라"는 뜻입니다. 기본 스타일을 모바일용으로 먼저 쓰고, 넓은 화면용을 @media 안에 덧붙이는 "모바일 우선" 방식이 깔끔합니다.',
+          'JavaScript는 브라우저 안의 HTML을 트리 구조(DOM)로 보고 조작합니다. document.querySelector("#start")로 요소를 찾고, addEventListener로 클릭 같은 이벤트에 함수를 연결하면, 버튼을 누를 때 그 함수가 실행됩니다.',
+          '이벤트에 연결하는 함수는 보통 화살표 함수( () => { ... } )로 짧게 씁니다. DOM을 찾는 코드는 그 요소가 이미 만들어진 뒤에 실행돼야 해서, <script>는 보통 body 끝에 두거나 defer를 붙입니다.'
+        ]
+      },
+      {
+        kind: 'code',
+        h: 'JavaScript로 버튼 클릭에 동작 붙이기',
+        p: 'id가 start인 버튼을 찾아, 클릭하면 글자가 바뀌게 합니다.',
+        code: `const btn = document.querySelector("#start");
+btn.addEventListener("click", () => {
+  btn.textContent = "눌렸어요!";
+});`,
+        breakdown: [
+          [
+            'document.querySelector("#start")',
+            'DOM에서 id가 start인 요소를 찾습니다. CSS 선택자(#start)를 그대로 쓸 수 있습니다.'
+          ],
+          [
+            'addEventListener("click", ...)',
+            '이 요소의 클릭 이벤트에 함수를 연결합니다. 표준 API입니다.'
+          ],
+          ['() => { ... }', '화살표 함수. 클릭될 때마다 안의 코드가 실행됩니다.'],
+          ['btn.textContent = "눌렸어요!";', '버튼 안의 글자를 바꿉니다.']
+        ]
+      },
+      {
+        kind: 'code',
+        h: '미디어 쿼리로 모바일 1열 → PC 3열',
+        p: '기본은 1열, 768px 이상일 때만 3열로 바꾸는 모바일 우선 방식입니다.',
+        code: `.grid {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}`,
+        breakdown: [
+          ['grid-template-columns: 1fr;', '기본 스타일. 좁은 화면에서는 카드가 1열로 쌓입니다.'],
+          ['@media (min-width: 768px)', '화면 너비가 768px 이상일 때만 안쪽 규칙을 적용합니다.'],
+          ['.grid { ... }', '안쪽에서 같은 선택자를 다시 써서 열 구성을 덮어씁니다.'],
+          ['repeat(3, 1fr)', '넓은 화면에서는 같은 크기 3열로 바꿉니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '요소보다 위에 script를 두면 null · 터치 영역 24px',
+        p: 'DOM이 만들어지기 전에 요소를 찾으면 null이 되고, 손가락으로 누르기 어려운 작은 버튼은 사용자를 지치게 합니다.',
+        mistakes: [
+          [
+            '<script>를 <head>에 두고 querySelector 실행',
+            '그 시점에는 버튼이 아직 없어 null이 됩니다. body 끝에 두거나 defer를 붙이세요.'
+          ],
+          [
+            'onclick="..." 인라인 속성 남발',
+            '동작은 addEventListener로 붙이면 여러 핸들러 등록과 제거가 쉬워집니다.'
+          ],
+          ['버튼 높이 24px·연한 회색 글자', '터치 영역은 최소 44px, 글자 대비는 4.5:1 이상으로 맞춥니다.']
+        ],
+        compare: [
+          [
+            'min-width vs max-width',
+            'min-width는 "이상일 때"(모바일 우선), max-width는 "이하일 때"(PC 우선) 적용됩니다.'
+          ],
+          [
+            'querySelector vs getElementById',
+            '둘 다 첫 요소 하나를 찾지만, querySelector는 CSS 선택자를 쓸 수 있어 더 유연합니다.'
+          ]
+        ]
       }
     ],
     questions: [
@@ -1310,10 +3405,67 @@ window.WEB_AI_LESSONS = [
     title: 'AI · 머신러닝 · 딥러닝 포함 관계', est: '5분',
     concepts: [
       {
-        h: '세 개념의 정확한 범위',
-        p: 'AI(규칙 기반 포함 지능 구현 전체) ⊃ 머신러닝(데이터로 패턴 학습) ⊃ 딥러닝(다층 인공신경망 사용).',
+        kind: 'question',
+        h: '"AI"와 "머신러닝"과 "딥러닝"은 같은 말일까?',
+        p: [
+          '뉴스에서 AI, 머신러닝, 딥러닝이라는 말이 섞여 나옵니다. 셋을 같은 뜻으로 쓰면 대화가 금방 어긋납니다.',
+          '이 레슨에서는 세 개념이 어떤 포함 관계인지, 그리고 "규칙 기반"과 "학습 기반"의 차이를 정리합니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '러시아 인형 — 큰 동그라미 안의 작은 동그라미',
+        p: [
+          '러시아 전통 인형 마트료시카를 떠올려 보세요. 가장 큰 인형 안에 그보다 작은 인형이, 그 안에 더 작은 인형이 들어 있습니다.',
+          'AI라는 가장 큰 동그라미 안에 머신러닝이 들어가고, 머신러닝 안에 딥러닝이 들어갑니다. 즉 딥러닝은 AI의 한 종류이고, 머신러닝의 한 종류입니다.',
+          'AI 안에는 머신러닝 말고도 사람이 규칙을 직접 써 넣는 "규칙 기반" 방식이나, 길찾기(탐색) 같은 고전적 방법도 들어 있습니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '규칙을 사람이 쓰느냐, 데이터가 만들게 하느냐',
+        p: [
+          '규칙 기반 AI는 사람이 "적과의 거리가 2m 이내면 공격한다"처럼 조건문을 직접 씁니다. 명확하고 예측 가능하지만, 규칙이 복잡해지면 사람이 다 쓰기 어렵습니다.',
+          '머신러닝은 규칙을 사람이 쓰는 대신 (거리, 체력, 공격 여부) 같은 예시 데이터를 잔뜩 보여 주고, "이 데이터에서 공격 여부를 잘 맞히는 규칙"을 컴퓨터가 스스로 찾게 합니다. 그렇게 찾아낸 숫자들이 가중치(파라미터)입니다.',
+          '딥러닝은 그 머신러닝을 "여러 층의 인공신경망"으로 하는 방법입니다. 특히 이미지·음성·언어처럼 규칙을 사람이 적기 어려운 문제에서 힘을 발휘합니다. 머신러닝에는 신경망이 아닌 방법(결정 트리, 선형 회귀 등)도 많습니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '같은 문제("적이 가까우면 공격")를 세 방식으로',
+        p: '게임 몬스터의 행동 하나를 세 가지 방식으로 적어 보면 차이가 선명해집니다.',
+        code: `① 규칙 기반(AI):  if (dist < 2) Attack();
+② 머신러닝:  (거리, 체력, 공격여부) 표를
+             수천 개 보여 주고 기준을 학습
+③ 딥러닝:    그 학습을 여러 층 신경망으로`,
+        breakdown: [
+          ['① 규칙 기반', '사람이 조건문을 직접 씁니다. 규칙이 보이고 디버깅이 쉽습니다.'],
+          ['② 머신러닝', '정답이 붙은 예시 데이터에서 "어떤 기준으로 공격할지"를 컴퓨터가 찾습니다.'],
+          ['③ 딥러닝', '머신러닝의 한 갈래. 데이터 표현까지 여러 층으로 스스로 학습합니다.'],
+          ['AI', '가장 넓은 범위. 위 ①·②·③ 모두 AI에 들어갑니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '"AI = 챗봇", "딥러닝 = 머신러닝" 같은 등식의 함정',
+        p: '포함 관계를 반대로 외우거나 같은 말로 여기면 개념 문제에서 바로 틀립니다. 범위가 큰 쪽부터 기억하세요.',
+        mistakes: [
+          [
+            '딥러닝 = 머신러닝의 다른 말',
+            '딥러닝은 머신러닝의 부분집합입니다. 머신러닝에는 신경망을 쓰지 않는 방법도 많습니다.'
+          ],
+          ['AI = 챗봇', 'AI는 훨씬 넓습니다. 게임 속 길찾기·규칙 기반 봇도 AI입니다.'],
+          [
+            '규칙 기반과 머신러닝은 완전히 별개',
+            '실무에서는 둘을 섞어 쓰기도 합니다. 규칙으로 막고, 애매한 부분만 학습 모델에 맡기는 식이죠.'
+          ]
+        ],
         compare: [
-          ['규칙 기반 vs 머신러닝', '규칙 기반은 사람이 조건문을 직접 작성, 머신러닝은 데이터에서 파라미터를 자동 학습합니다.']
+          [
+            '규칙 기반 vs 머신러닝',
+            '규칙 기반은 사람이 조건문을 직접 쓰고, 머신러닝은 데이터에서 규칙(가중치)을 자동으로 학습합니다.'
+          ],
+          ['AI vs 머신러닝', 'AI가 더 큰 범위이고, 머신러닝은 그 안에서 "데이터로 배우는" 부분입니다.']
         ]
       }
     ],
@@ -1332,10 +3484,68 @@ window.WEB_AI_LESSONS = [
     title: '데이터 분할 · 학습 · 과적합', est: '5분',
     concepts: [
       {
-        h: 'Train / Validation / Test 3분할',
-        p: '훈련(Train)으로 가중치를 배우고, 검증(Val)으로 하이퍼파라미터를 고르고, 마지막 테스트(Test)로 실전 성능을 단 한 번 평가합니다.',
+        kind: 'question',
+        h: '시험 문제를 미리 다 외운 학생은 정말 실력이 좋을까?',
+        p: [
+          '훈련 데이터에서 정확도 99%를 낸 모델이 처음 보는 데이터에서는 58%밖에 못 맞히는 일이 흔합니다. "훈련을 잘했다"와 "실전에서 통한다"는 다른 얘기입니다.',
+          '이 레슨에서는 데이터를 훈련·검증·테스트로 나누는 이유와, 과적합(Overfitting)·과소적합(Underfitting)을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '문제집(훈련) · 실전 모의고사(검증) · 수능(테스트)',
+        p: [
+          '학생이 문제집을 풀며 공부합니다(훈련). 중간에 실전 모의고사로 "내 공부법이 맞나"를 점검합니다(검증). 마지막으로 수능 한 번을 봅니다(테스트).',
+          '수능 문제를 미리 보고 풀이를 외워 버리면 수능 점수는 실력이 아니라 암기를 잰 결과가 됩니다. 그래서 테스트 데이터는 마지막에 딱 한 번만 봐야 합니다.',
+          '과적합은 문제집 답을 통째로 외워 버린 상태입니다. 문제집 점수는 99점인데 처음 보는 문제에선 58점이죠. 반대로 과소적합은 공부를 거의 안 해서 문제집도 실전도 다 낮은 상태입니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '훈련으로 가중치를 배우고, 검증으로 설정을 고르고, 테스트는 한 번',
+        p: [
+          '훈련(Train) 데이터로 모델의 가중치를 배웁니다. 검증(Validation) 데이터는 학습률·모델 크기 같은 설정(하이퍼파라미터)을 고르고 과적합을 감시하는 데 씁니다. 테스트(Test)는 모든 선택이 끝난 뒤 최종 성능을 한 번만 재는 용도입니다.',
+          '과적합이 나면 보통 모델이 훈련 데이터를 너무 복잡하게 외운 것입니다. 대응은 데이터 늘리기, 드롭아웃(뉴런 일부를 끄기), 규제(가중치 크기 제한), 모델 단순화, 조기 종료(검증 점수가 떨어지기 시작하면 중단) 등이 있습니다.',
+          '과소적합은 훈련 정확도조차 낮은 경우로, 모델이 너무 단순하거나 학습이 부족한 것입니다. 이때는 모델을 키우거나 더 오래 학습합니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '"훈련 99% · 테스트 58%"라는 숫자 읽기',
+        p: '숫자 세 개를 보는 것만으로 모델의 상태를 진단해 봅시다.',
+        code: `훈련(Train)      80% → 가중치를 배운다
+검증(Validation) 10% → 설정·중단 시점을 고른다
+테스트(Test)     10% → 마지막에 딱 한 번 평가
+
+훈련 99% / 테스트 58% → 과적합 의심`,
+        breakdown: [
+          ['훈련 정확도 99%', '문제집을 거의 다 맞혔다는 뜻. 훈련 데이터에 지나치게 맞춰졌을 수 있습니다.'],
+          ['테스트 정확도 58%', '처음 보는 문제(cf. 일반화)에서는 절반 조금 넘음 → 일반화 실패, 과적합.'],
+          ['과적합 대응', '데이터 늘리기·드롭아웃·규제·모델 단순화·조기 종료.'],
+          ['과소적합', '훈련도 낮고 테스트도 낮음 → 모델이 너무 단순하거나 학습 부족.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '테스트로 설정 고르기 · 데이터를 다 훈련에 넣기',
+        p: '데이터 분할을 대충 하면 점수가 부풀려져 "실전에서 왜 이러지?" 하는 일이 생깁니다.',
+        mistakes: [
+          [
+            '테스트 데이터로 설정을 바꿔 가며 고름',
+            '테스트를 고르는 데 쓰면 더 이상 "처음 보는 문제"가 아닙니다. 설정은 검증 데이터로 고릅니다.'
+          ],
+          ['전체 데이터를 전부 훈련에 넣고 테스트', '본 적 있는 데이터로 시험 보면 점수가 부풀려집니다. 반드시 나눠 둡니다.'],
+          ['훈련 정확도만 보고 잘됐다 결론', '훈련 정확도는 암기도 올립니다. 검증·테스트 성능을 함께 봅니다.']
+        ],
         compare: [
-          ['과적합 vs 과소적합', '과적합은 훈련만 높고 실전에 약함(암기), 과소적합은 훈련·실전 모두 낮음(학습 부족).']
+          [
+            '과적합 vs 과소적합',
+            '과적합은 훈련만 높고 실전에 약함(암기), 과소적합은 훈련·실전 모두 낮음(학습 부족)입니다.'
+          ],
+          [
+            'Validation vs Test',
+            'Validation은 설정을 고르며 여러 번 봐도 되지만, Test는 마지막에 한 번만 봅니다.'
+          ]
         ]
       }
     ],
@@ -1354,10 +3564,60 @@ window.WEB_AI_LESSONS = [
     title: '지도 · 비지도 · 강화학습', est: '6분',
     concepts: [
       {
-        h: '학습 신호에 따른 3대 분류',
-        p: '지도학습은 정답 라벨(분류/회귀), 비지도학습은 정답 없이 군집·차원축소, 강화학습은 환경과 보상(Reward)을 통해 정책(Policy)을 학습합니다.',
+        kind: 'question',
+        h: '정답이 있는 문제, 없는 문제, 시행착오로 배우는 문제는 어떻게 다를까?',
+        p: [
+          '고양이 사진에 "고양이"라는 정답이 붙어 있는 데이터. 정답 없이 사진만 잔뜩 있는 데이터. 그리고 레벨을 깨면 점수를 받으며 배우는 게임. 학습 방식이 서로 다릅니다.',
+          '이 레슨에서는 지도학습, 비지도학습, 강화학습 세 갈래를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '정답지 있는 연습장 · 뒤죽박죽 상자 정리 · 게임하며 점수로 배우기',
+        p: [
+          '정답지가 붙은 연습장을 펴 놓고 공부하는 것 — 지도학습입니다. "이 사진은 고양이야"라는 정답을 계속 보며 맞히는 법을 익힙니다.',
+          '정답 없이 "비슷한 것끼리 상자에 나눠 담아"라고 하는 것 — 비지도학습입니다. 개미처럼 생긴 것들, 날개 달린 것들끼리 저절로 묶입니다.',
+          '그리고 게임을 하며 "이 행동으로 점수를 많이 얻었지"를 기억하는 것 — 강화학습입니다. 정답을 미리 알려 주지 않고, 보상만 받으며 스스로 행동을 고칩니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '학습 신호가 정답(라벨)이냐, 보상이냐, 아예 없느냐',
+        p: [
+          '지도학습은 (입력, 정답) 쌍이 있어야 합니다. 정답이 범주(고양이/개)면 분류, 연속된 숫자(가격·온도)면 회귀입니다.',
+          '비지도학습은 정답 없이 데이터 안의 구조를 찾습니다. 비슷한 것끼리 묶는 군집(Clustering), 특성이 너무 많을 때 중요한 몇 개로 줄이는 차원 축소가 대표적입니다.',
+          '강화학습은 에이전트가 환경에서 상태를 보고 행동을 고르면, 환경이 보상(+)이나 벌점(–)을 줍니다. 그 보상을 오래 누적해 가장 크게 받도록 정책(Policy: 어떤 상태에서 어떤 행동을 할지의 규칙)을 고쳐 갑니다. 게임 AI·로봇 제어·추천에 쓰입니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '세 학습을 한눈에 비교',
+        p: '입력, 정답 신호, 대표 문제를 나란히 놓고 봅시다.',
+        code: `지도학습:  사진 + "고양이" 라벨 → 분류·회귀
+비지도학습: 라벨 없는 사진들 → 비슷한 것 군집
+강화학습:  상태 → 행동 → 보상(±) → 정책 갱신`,
+        breakdown: [
+          ['지도학습', '(입력, 정답) 쌍으로 정답을 맞히는 법을 배웁니다. 분류·회귀.'],
+          ['비지도학습', '정답 없이 데이터의 구조(군집·차원 축소)를 찾습니다.'],
+          ['강화학습', '정답 대신 보상만 받습니다. 시행착오로 행동 규칙(정책)을 고칩니다.'],
+          ['분류 vs 회귀', '분류=범주(고양이/개, 스팸/정상), 회귀=연속 숫자(가격·온도).']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '"숫자 예측을 분류라고", "강화학습은 정답을 준다"',
+        p: '용어를 바꿔 쓰면 문제 유형을 잘못 판단하게 됩니다. 정답의 모양과 신호의 종류로 구분하세요.',
+        mistakes: [
+          ['가격 예측을 "분류"라고 부름', '연속된 숫자 예측은 회귀, 범주 예측은 분류입니다.'],
+          [
+            '라벨 없는 데이터에 지도학습',
+            '정답이 없으면 지도학습을 할 수 없습니다. 비지도(군집)로 먼저 묶거나 라벨을 만듭니다.'
+          ],
+          ['강화학습은 정답을 미리 알려 준다고 생각', '강화학습은 정답 대신 보상만 받습니다. 시행착오로 정책을 고쳐 나갑니다.']
+        ],
         compare: [
-          ['분류 vs 회귀', '분류는 범주 예측(스팸/정상), 회귀는 연속 숫자 예측(가격/온도).']
+          ['분류 vs 회귀', '분류는 범주 예측(스팸/정상), 회귀는 연속 숫자 예측(가격·온도)입니다.'],
+          ['지도 vs 강화', '지도는 "이 입력의 정답은 이것"이라고 알려 주고, 강화는 행동한 뒤 보상만 받습니다.']
         ]
       }
     ],
@@ -1376,8 +3636,69 @@ window.WEB_AI_LESSONS = [
     title: '퍼셉트론 · 활성화 함수 · 손실', est: '6분',
     concepts: [
       {
-        h: '뉴런 하나가 하는 일',
-        p: '입력(x)에 가중치(w)를 곱해 더하고 편향(b)을 더한 뒤, 비선형 활성화 함수(ReLU, Sigmoid)를 통과시킵니다. 비선형 함수가 없으면 층을 아무리 쌓아도 직선 계산과 똑같아집니다.'
+        kind: 'question',
+        h: '뉴런 하나는 숫자를 어떻게 "판단"할까?',
+        p: [
+          '딥러닝의 최소 단위는 인공 뉴런 하나입니다. 입력 숫자 몇 개를 받아 "출력" 하나를 내놓는데, 대체 어떻게 판단하는 걸까요?',
+          '이 레슨에서는 가중치·편향·활성화 함수·손실, 뉴런의 네 부품을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '투표 — 증거마다 중요도를 곱해 더하고, 기준선을 넘으면 찬성',
+        p: [
+          '회의에서 투표한다고 합시다. "날씨(비가 온다)" 증거의 중요도가 2이고, "우산이 없다" 증거는 1이라고 해 보세요. 각 증거에 중요도(가중치)를 곱해 모두 더합니다.',
+          '거기에 기본 성향(편향)을 하나 더합니다. "이 사람은 원래 찬성 쪽"이라면 양수죠. 합계가 기준선을 넘으면 "찬성", 아니면 "반대"라는 출력이 나옵니다.',
+          '뉴런도 똑같습니다. 입력 × 가중치를 다 더하고 편향을 더한 뒤, 마지막에 활성화 함수라는 장치를 통과시켜 출력을 냅니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '가중치 = 증거의 중요도 · 편향 = 기준선 · 활성화 함수 = 비선형성 · 손실 = 틀린 정도',
+        p: [
+          '가중치 w는 "이 입력이 얼마나 중요한가"를 나타내는 숫자이고, 학습으로 바뀌는 것이 바로 이 값입니다. 편향 b는 얼마나 쉽게 켜지는지를 정하는 기준선입니다.',
+          '활성화 함수가 없으면 층을 아무리 쌓아도 결국 "가중치 곱해서 더하기"의 반복이라 직선 하나와 똑같아집니다. 그래서 ReLU(max(0, x))나 Sigmoid(0~1로 압축) 같은 비선형 함수를 끼워, 곡선·복잡한 경계를 표현하게 합니다.',
+          '손실(Loss)은 예측과 정답의 차이를 숫자로 적은 것입니다. 회귀에는 차이의 제곱( (예측 - 정답)² ), 분류에는 교차 엔트로피가 많이 쓰입니다. 학습은 이 손실을 작게 만드는 과정입니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '숫자로 뉴런 1개 계산해 보기',
+        p: '입력 2개, 가중치 2개, 편향 1개짜리 뉴런을 직접 계산해 봅시다.',
+        code: `z = w·x + b
+  = 2×0.8 + (-1)×0.5 + 0.1 = 1.2
+
+출력 = ReLU(z) = max(0, 1.2) = 1.2
+손실 = (예측 - 정답)²`,
+        breakdown: [
+          ['w·x', '입력마다 가중치를 곱해 모두 더합니다. 여기서는 2×0.8 + (-1)×0.5 = 1.1.'],
+          ['+ b', '편향 0.1을 더해 기준선을 조절합니다. 합계 z = 1.2.'],
+          ['ReLU(z)', '0보다 작으면 0, 크면 그대로 내보냅니다. 여기서는 1.2.'],
+          ['손실 = (예측 - 정답)²', '예측이 정답과 얼마나 먼지의 제곱. 작을수록 좋습니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '활성화 함수 없이 층만 쌓기 · 손실은 작을수록 좋다',
+        p: '활성화 함수와 손실의 역할을 모르면 "층을 늘렸는데 왜 직선이지?" 같은 벽에 부딪힙니다.',
+        mistakes: [
+          [
+            '활성화 함수 없이 층만 여러 개 쌓기',
+            '선형 계산을 여러 번 해도 결국 직선 하나입니다. 비선형 활성화 함수가 필수입니다.'
+          ],
+          [
+            '깊은 층에 모두 Sigmoid 사용',
+            '출력이 0~1로 눌려 기울기가 사라지기 쉽습니다(기울기 소실). 요즘 은닉층엔 ReLU를 많이 씁니다.'
+          ],
+          ['"손실이 크면 좋다"고 생각', '손실은 틀린 정도라서 작을수록 좋습니다. 학습은 손실을 줄이는 방향으로 갑니다.']
+        ],
+        compare: [
+          [
+            'ReLU vs Sigmoid',
+            'ReLU는 0 이하를 0으로 잘라 계산이 빠르고 기울기가 잘 흐르며, Sigmoid는 0~1로 눌러 확률처럼 쓸 때 좋습니다.'
+          ],
+          ['가중치 vs 편향', '가중치는 각 입력의 중요도, 편향은 얼마나 쉽게 켜지는가를 정하는 기준선입니다.']
+        ]
       }
     ],
     questions: [
@@ -1395,10 +3716,65 @@ window.WEB_AI_LESSONS = [
     title: '역전파와 경사하강법', est: '6분',
     concepts: [
       {
-        h: '오차의 기울기를 따라 내려가며 가중치 수정',
-        p: '순전파로 예측값을 만들고 손실(Loss)을 계산한 뒤, 역전파(Backpropagation)로 각 가중치의 기울기를 구해 학습률(Learning Rate)만큼 반대 방향으로 이동합니다.',
+        kind: 'question',
+        h: '신경망은 "틀렸다"는 걸 어떻게 알고 스스로 고칠까?',
+        p: [
+          '신경망은 수천만 개의 가중치로 예측을 만듭니다. 틀렸을 때 그 수많은 숫자를 어느 방향으로 얼마나 바꿔야 할까요?',
+          '이 레슨에서는 오차를 거꾸로 되짚어 가중치의 기울기를 구하는 역전파와, 그 기울기를 따라 내려가는 경사하강법을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '안개 낀 산을 내려가기 — 발밑의 기울기대로 한 걸음',
+        p: [
+          '안개가 짙어 앞이 안 보이는 산 위에 있습니다. 목표는 가장 낮은 골짜기(손실이 가장 작은 곳)에 내려가는 것. 어떻게 내려갈까요?',
+          '발밑 지형이 어느 쪽으로 기울었는지 느껴 보고, 내려가는 쪽으로 한 걸음만 갑니다. 다시 기울기를 재고 또 한 걸음. 이게 경사하강법입니다.',
+          '한 걸음의 크기가 학습률(Learning Rate)입니다. 너무 크면 골짜기를 뛰어 넘어 반대편 산으로 올라가고, 너무 작으면 해가 질 때까지 산 위에 있습니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '순전파 → 손실 → 역전파(기울기) → 가중치 갱신',
+        p: [
+          '순전파: 입력이 층을 지나 예측값을 냅니다. 그다음 손실을 계산합니다. "예측이 0.3, 정답이 1이니 0.7만큼 모자라네."',
+          '역전파: 출력에서부터 입력 쪽으로 거꾸로 되짚으며, 각 가중치가 아주 조금 변하면 손실이 얼마나 변하는지(기울기)를 계산합니다. 미분의 연쇄 법칙을 층마다 적용하는 것입니다.',
+          '그 기울기의 "반대 방향"으로 가중치를 학습률만큼 옮기면 손실이 줄어듭니다. 이걸 데이터 전체에 대해 여러 번 반복합니다. 전체 데이터를 한 바퀴 도는 것이 1 에폭(Epoch), 한 번에 갱신할 때 쓰는 데이터 묶음이 배치(Batch)입니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '가중치 하나를 고치는 한 스텝',
+        p: '숫자 하나로 경사하강법의 한 걸음을 따라가 봅시다.',
+        code: `w_new = w_old - learningRate × (dLoss/dw)
+
+예: w = 1.0, lr = 0.1, 기울기 = 2.0
+    w_new = 1.0 - 0.1 × 2.0 = 0.8`,
+        breakdown: [
+          ['w_old', '지금 가중치 값. 예시에서는 1.0입니다.'],
+          ['dLoss/dw', '이 가중치가 조금 변할 때 손실이 얼마나 변하는지(기울기). 여기서는 2.0.'],
+          ['learningRate', '한 걸음의 크기(보폭). 예시에서는 0.1입니다.'],
+          ['- (빼기)', '손실이 줄어드는 반대 방향으로 움직입니다. 기울기가 +면 가중치를 줄입니다.'],
+          ['w_new = 0.8', '기존 1.0에서 0.2만큼 내려간 새 가중치입니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '학습률이 너무 크면 발산 · 에폭과 배치를 섞기',
+        p: '경사하강법은 "보폭"이 전부입니다. 너무 크거나 작으면 학습이 실패하고, 용어를 섞으면 학습 상태를 잘못 읽습니다.',
+        mistakes: [
+          ['학습률이 너무 큼', '보폭이 너무 커 최소점을 지나쳐 손실이 튀거나 발산합니다. 보통 줄여 가며 다시 시도합니다.'],
+          ['학습률이 너무 작음', '거의 안 움직여 학습이 끝나지 않습니다.'],
+          [
+            '에폭(Epoch)과 배치(Batch)를 같은 말로',
+            '에폭은 데이터 1바퀴, 배치는 한 번에 가중치를 갱신하는 데이터 묶음 크기입니다.'
+          ]
+        ],
         compare: [
-          ['에폭(Epoch) vs 배치(Batch)', '1 에폭은 전체 데이터 1회 학습, 배치는 한 번에 가중치를 업데이트하는 데이터 묶음 크기입니다.']
+          ['에폭 vs 배치', '에폭은 전체 데이터 1회 학습, 배치는 가중치를 한 번 갱신할 때 쓰는 데이터 묶음입니다.'],
+          [
+            '순전파 vs 역전파',
+            '순전파는 입력→출력으로 예측을 만들고, 역전파는 오차를 출력→입력으로 되짚어 기울기를 계산합니다.'
+          ]
         ]
       }
     ],
@@ -1417,10 +3793,69 @@ window.WEB_AI_LESSONS = [
     title: 'CNN · RNN · Transformer', est: '7분',
     concepts: [
       {
-        h: '이미지 · 시계열 · 언어의 대표 아키텍처',
-        p: 'CNN은 합성곱 필터로 공간 특징(이미지), RNN/LSTM은 순차 상태 전달(시계열), Transformer는 Self-Attention으로 문장 전체를 병렬 처리합니다.',
+        kind: 'question',
+        h: '"개"와 "고양이" 사진을 알아보고, 문장을 이해하는 신경망은 무엇이 다를까?',
+        p: [
+          '이미지, 시계열(음성·주식), 그리고 언어는 데이터의 생김새가 전혀 다릅니다. 그래서 각각에 맞는 신경망 구조가 발전했습니다.',
+          '이 레슨에서는 이미지의 CNN, 순서의 RNN, 그리고 오늘날 언어 모델의 기반인 Transformer를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '돋보기로 훑는 사진(CNN) · 한 글자씩 이어 듣기(RNN) · 회의 참석자 모두가 서로의 말을 동시에 참고(Transformer)',
+        p: [
+          'CNN은 작은 돋보기(필터)를 사진 위에 미끄러뜨리며 "여기는 세로선, 저기는 무늬"를 찾아냅니다. 작은 특징을 모아 점점 큰 특징(눈→얼굴→고양이)으로 쌓아 올리죠.',
+          'RNN은 단어를 한 개씩 읽으면서 "지금까지의 기억"을 다음 단어로 넘겨줍니다. 앞에서 읽은 내용이 뒤로 전달되는 식이라 순서가 있는 데이터에 잘 맞습니다.',
+          'Transformer는 문장 속 모든 단어가 다른 모든 단어를 한 번에 바라봅니다. "공원에서 강아지가 뛰놀았다"라면 "뛰놀았다"가 "강아지"를 직접 주목하는 식입니다. 그래서 병렬 처리에 유리하고 긴 문맥에도 강합니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'CNN은 공간의 지역 특징, RNN은 상태 전달, Transformer는 Self-Attention',
+        p: [
+          'CNN의 핵심은 "필터 하나를 사진 전체에 같이 쓴다"는 것입니다. 같은 무늬가 어느 위치에 있어도 같은 필터로 찾을 수 있고(가중치 공유), 파라미터가 적어 효율적입니다. 이미지 분류·객체 탐지에 특화돼 있습니다.',
+          'RNN은 이전 시점의 상태 h를 다음 시점으로 넘기며 순서를 기억합니다. 하지만 문장이 길어지면 앞쪽 정보가 흐려지는 장기 의존성 문제가 있어, 이를 보완한 LSTM·GRU가 나왔습니다.',
+          'Transformer의 Self-Attention은 각 토큰이 문장의 모든 토큰과 "얼마나 관련 있는지"를 점수로 계산해 문맥을 섞습니다. 처리 순서를 알 수 없으므로 위치 정보(위치 인코딩)를 토큰에 더해 주고, 층을 깊게 쌓아 LLM의 기반이 됩니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '세 구조가 입력을 처리하는 방식을 말로 해부',
+        p: '각 구조의 핵심 계산을 한 줄씩 적어 봅시다.',
+        code: `CNN:  3×3 필터가 이미지 위를 미끄러지며 특징 추출
+RNN:  h_t = f(입력_t, h_{t-1})  ← 앞 상태를 기억
+Transformer: 모든 토큰이 모든 토큰에 주목(Attention)`,
+        breakdown: [
+          ['3×3 필터', '작은 창으로 가장자리·무늬·모양 순서로 특징을 잡아냅니다.'],
+          ['가중치 공유', '같은 필터를 사진 전체에 돌려 쓰므로 어디에 있어도 같은 특징을 찾습니다.'],
+          ['h_{t-1}', '앞 시점의 기억을 다음 시점으로 넘깁니다. 순서대로 처리하는 방식입니다.'],
+          ['Self-Attention', '문장 안 모든 토큰 사이의 관계를 한 번에 계산합니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '데이터 종류와 구조를 안 맞추기 · Transformer는 순서를 자동으로 안다?',
+        p: '장르마다 잘 맞는 구조가 있습니다. 그리고 Attention은 "어디가 순서상 앞인지"를 스스로 모릅니다.',
+        mistakes: [
+          [
+            '문장 번역에 CNN만 쓰기',
+            '최신 언어 모델은 Transformer가 주력입니다. 이미지=CNN, 시계열·음성=RNN/LSTM 또는 Transformer, 언어=Transformer가 대표적입니다.'
+          ],
+          [
+            'RNN이 긴 문장도 잘 기억한다',
+            '길어질수록 앞쪽 정보가 흐려집니다(장기 의존성). LSTM·GRU, Transformer가 이를 보완합니다.'
+          ],
+          [
+            'Transformer는 순서를 자동으로 안다',
+            'Attention만으로는 순서 정보가 없어 위치 정보(위치 인코딩)를 더해 줍니다.'
+          ]
+        ],
         compare: [
-          ['RNN vs Transformer', 'RNN은 순차 처리라 병렬화가 어렵고 긴 문맥이 약함. Transformer는 모든 토큰 관계를 한 번에 계산합니다.']
+          [
+            'RNN vs Transformer',
+            'RNN은 순서대로 처리해 병렬화가 어렵고 긴 문맥이 약합니다. Transformer는 모든 토큰 관계를 한 번에 계산해 병렬 처리와 긴 문맥에 유리합니다.'
+          ],
+          ['CNN vs RNN', 'CNN은 공간(이미지)에, RNN은 시간 순서(시계열)에 특화돼 있습니다.']
         ]
       }
     ],
@@ -1439,8 +3874,66 @@ window.WEB_AI_LESSONS = [
     title: 'LLM · 토큰 · Temperature · 환각', est: '6분',
     concepts: [
       {
-        h: '다음 토큰 확률 분포 예측기',
-        p: 'LLM은 텍스트를 토큰으로 쪼개고 다음 토큰의 확률을 계산해 생성합니다. Temperature는 출력의 다양성/무작위성을 조절합니다.'
+        kind: 'question',
+        h: '챗봇은 다음에 올 단어를 어떻게 고를까?',
+        p: [
+          '사람처럼 문장을 이어 쓰는 LLM(대규모 언어 모델). 인터넷의 글을 잔뜩 읽고 다음에 올 말을 맞히는 연습을 한 모델이라고 합니다. 정확히 무엇을, 어떻게 계산하는 걸까요?',
+          '이 레슨에서는 토큰, 다음 토큰 확률, Temperature, 그리고 환각을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '자동완성 키보드 — 다음 말의 후보와 확률',
+        p: [
+          '휴대폰 자동완성을 떠올려 보세요. "오늘 날씨가"라고 치면 위에 "좋네요", "어때요" 같은 후보가 뜹니다. 키보드는 지금까지의 문장을 보고 다음 말로 올 가능성이 높은 것을 보여 줍니다.',
+          'LLM은 이 자동완성을 엄청나게 키운 것입니다. 지금까지의 글을 보고, 다음에 올 토큰(글자 조각)마다 "얼마나 그럴듯한가" 확률을 매긴 뒤 하나를 골라 이어 붙입니다.',
+          '그러고는 방금 고른 토큰까지 포함해 다시 다음 토큰을 고릅니다. 이 과정을 반복하며 문장이 길어집니다. 그래서 같은 질문에도 답이 매번 조금씩 달라질 수 있는 거죠.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '토큰 확률 분포 → Temperature로 뾰족하게 또는 평평하게 → 샘플링',
+        p: [
+          'LLM은 글자를 통째로 다루지 않고, 토큰이라는 조각 단위로 처리합니다. "안녕하세요"가 몇 개의 토큰으로 나뉠 수 있고, 한국어는 글자 수와 토큰 수가 다른 경우가 많습니다. 토큰 수가 비용과 길이 기준이 됩니다.',
+          '다음 토큰마다 확률이 계산됩니다. Temperature는 이 확률 분포를 얼마나 "뾰족하게(낮게)" 또는 "평평하게(높게)" 볼지 정합니다. 0에 가까우면 가장 확률 높은 토큰만 골라 항상 같은 답이 나오고, 1 이상이면 낮은 확률의 후보도 선택될 여지가 생겨 답이 다양해집니다.',
+          '환각(Hallucination)은 LLM이 사실이 아닌 내용을 그럴듯하고 자신 있게 만들어 내는 현상입니다. 모델은 "사실인지"가 아니라 "다음 토큰으로 그럴듯한지"를 맞히도록 학습됐기 때문에 생깁니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: 'Temperature에 따라 같은 질문의 답이 달라진다',
+        p: '"오늘 날씨는" 다음에 올 토큰 후보와 확률을 예시로 봅시다.',
+        code: `"오늘 날씨는" 다음 토큰 후보:
+  맑다 60% · 좋다 25% · 흐리다 15%
+
+Temperature 0.0 → 항상 "맑다" (일관·결정적)
+Temperature 1.0 → 확률대로 고름 (다양)`,
+        breakdown: [
+          ['토큰', 'LLM이 다루는 글자 조각. 단어보다 잘게 나뉠 수도 있습니다.'],
+          ['확률 분포', '후보마다 다음에 올 가능성. 합이 100%가 되게 정해져 있습니다.'],
+          ['Temperature 0', '가장 확률이 높은 후보만 고릅니다. 같은 질문엔 같은 답.'],
+          ['Temperature 높음', '낮은 확률의 후보도 선택될 여유가 생겨 답이 다양해집니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '코드 생성에 Temperature 1.5 · LLM 답을 그대로 사실로 믿기',
+        p: '일관성이 필요한 일과 다양성이 필요한 일은 Temperature 설정이 정반대입니다. 그리고 환각은 항상 염두에 둬야 합니다.',
+        mistakes: [
+          [
+            '코드·분류에 Temperature 1.5',
+            '일관성이 필요한 작업엔 낮은 값(0~0.2)을 씁니다. 높이면 같은 질문에도 답이 달라집니다.'
+          ],
+          ['LLM 답을 그대로 사실로 믿기', '환각이 있습니다. 중요한 사실·출처는 검증하거나 RAG로 근거를 붙입니다.'],
+          ['토큰 = 단어', '토큰은 단어보다 잘게 쪼개진 조각일 수 있습니다. 글자 수와 토큰 수는 다릅니다.']
+        ],
+        compare: [
+          [
+            'Temperature 낮음 vs 높음',
+            '낮음은 가장 확률 높은 토큰 위주(일관·정확), 높음은 다양한 토큰 가능(창의·무작위)입니다.'
+          ],
+          ['환각 vs 단순 오류', '환각은 사실이 아닌 내용을 자신 있게 그럴듯하게 만들어 내는 LLM 특유의 현상입니다.']
+        ]
       }
     ],
     questions: [
@@ -1458,10 +3951,67 @@ window.WEB_AI_LESSONS = [
     title: '임베딩 · 벡터 검색 · RAG', est: '7분',
     concepts: [
       {
-        h: '의미가 비슷한 문서를 찾아 근거로 붙이기',
-        p: '임베딩(Embedding)은 문장을 숫자 벡터로 바꿉니다. 질문 벡터와 코사인 유사도가 높은 문서를 DB에서 찾아 LLM 프롬프트에 삽입하는 전체 파이프라인이 RAG입니다.',
+        kind: 'question',
+        h: 'LLM에게 "우리 회사 규정"을 알려 주려면 매번 긴 문서를 붙여야 할까?',
+        p: [
+          'LLM은 학습할 때 본 것만 압니다. 어제 바뀐 사내 규정이나 어제 나온 뉴스는 모릅니다. 그렇다고 질문마다 문서 전체를 통째로 붙이면 토큰이 너무 많이 듭니다.',
+          '이 레슨에서는 문서를 의미 벡터로 바꾸는 임베딩, 비슷한 문서를 찾는 벡터 검색, 그리고 찾은 근거를 붙여 답하게 하는 RAG를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '도서관 — 질문과 "뜻이 비슷한" 책을 먼저 찾아 펼쳐 놓고 답한다',
+        p: [
+          '사서에게 "환불은 언제까지 돼요?"라고 물으면, 사서는 규정집 전체를 다 읽어 주지 않습니다. 질문과 관련된 몇 쪽을 먼저 찾아 펼쳐 놓고, 그 내용을 보고 대답합니다.',
+          '임베딩은 책의 각 쪽을 "의미 지도 위의 좌표(숫자 벡터)"로 바꿔 두는 일입니다. "환불"과 "반품"은 단어는 다르지만 뜻이 가까워서 지도에서 가깝게 위치합니다.',
+          '질문도 같은 지도에 찍어 보고, 가장 가까운 쪽(문서)을 찾아 LLM에게 "이 근거를 보고 답해"라고 함께 건네는 것 — 이게 RAG입니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '임베딩 → 코사인 유사도 → top-k 검색 → 프롬프트에 근거 첨부',
+        p: [
+          '임베딩 모델은 문장을 수백~수천 차원의 숫자 벡터로 바꿉니다. 의미가 비슷한 문장일수록 벡터의 방향이 비슷해집니다. 그 방향이 얼마나 비슷한지 재는 지표가 코사인 유사도(–1~1)입니다.',
+          '미리 문서들을 잘게 나눠 임베딩해 벡터 DB에 저장해 둡니다. 질문이 들어오면 질문을 임베딩하고, 유사도가 높은 문서 top-k개를 찾아냅니다. 이 과정이 벡터 검색입니다.',
+          '찾은 문서들을 질문과 함께 프롬프트에 넣어 LLM이 근거에 기반해 답하게 합니다. RAG는 모델을 다시 학습하지 않으므로 최신 사실·출처가 중요한 곳에 맞고, 특정 출력 형식이나 작업 패턴을 내재화하는 것은 Fine-tuning이 맞습니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: 'RAG 파이프라인 4단계',
+        p: '문서가 들어와서 답이 나오기까지의 순서를 따라가 봅시다.',
+        code: `1) 문서 → 조각내기 → 임베딩 → 벡터 DB 저장
+2) 질문 → 임베딩
+3) 코사인 유사도로 top-k 문서 검색
+4) [검색문서 + 질문] → LLM → 답변`,
+        breakdown: [
+          ['1) 문서 → 임베딩', '문서를 적당한 조각으로 나눠 숫자 벡터로 바꿔 저장합니다. 이 과정은 미리 해 둡니다.'],
+          ['2) 질문 → 임베딩', '질문도 같은 임베딩 모델로 벡터로 바꿉니다.'],
+          ['3) top-k 검색', '질문 벡터와 방향이 비슷한 k개 문서를 찾아냅니다.'],
+          ['4) LLM에 전달', '근거 문서와 질문을 함께 넣어, 근거를 바탕으로 답하게 합니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '자주 바뀌는 사실을 Fine-tuning으로 · 검색 결과 맹신',
+        p: 'RAG와 Fine-tuning은 바꿔 쓰면 비용과 결과가 모두 나빠집니다. 그리고 검색이 틀리면 답도 틀립니다.',
+        mistakes: [
+          [
+            '자주 바뀌는 사실을 Fine-tuning으로',
+            '최신 사실·출처는 RAG가 맞습니다. 파인튜닝은 모델을 다시 학습해야 해 비용과 시점 부담이 큽니다.'
+          ],
+          ['검색된 문서를 검증 없이 신뢰', '잘못 검색되면 잘못 답합니다. 검색 품질이 RAG 품질을 좌우합니다.'],
+          [
+            '문서를 무작정 크게 잘라 임베딩',
+            '너무 큰 조각은 의미가 뭉개지고, 너무 작으면 문맥이 끊깁니다. 적절한 크기와 겹침이 중요합니다.'
+          ]
+        ],
         compare: [
-          ['RAG vs Fine-tuning', '자주 바뀌는 최신 사실·출처 검증은 RAG, 특정 출력 형식·작업 패턴 내재화는 Fine-tuning이 적합합니다.']
+          [
+            'RAG vs Fine-tuning',
+            'RAG는 외부 문서를 검색해 근거로 붙이기(최신 사실·출처), Fine-tuning은 모델 가중치를 추가 학습(형식·패턴 내재화)입니다.'
+          ],
+          ['임베딩 vs 토큰', '토큰은 텍스트 조각 단위, 임베딩은 문장의 의미를 숫자 벡터로 표현한 것입니다.']
         ]
       }
     ],
@@ -1480,10 +4030,71 @@ window.WEB_AI_LESSONS = [
     title: '모델 평가(정밀도·재현율)와 경량화', est: '7분',
     concepts: [
       {
-        h: '정확도(Accuracy) 하나만 보면 속는다',
-        p: '정상 99% · 불량 1% 데이터에서 무조건 "정상"만 찍어도 정확도는 99%입니다. 그래서 정밀도(Precision), 재현율(Recall), F1-score와 추론 지연(Latency)을 함께 평가합니다. 배포 시엔 양자화(Quantization)로 용량을 줄입니다.',
+        kind: 'question',
+        h: '정확도 99% 모델이 사실은 쓸모없을 수 있다?',
+        p: [
+          '정상 99%, 불량 1%인 공장 데이터에서 "무조건 정상"이라고만 찍는 모델을 만든다고 합시다. 정확도는 99%입니다. 그런데 불량을 하나도 못 잡으니 쓸모가 없죠.',
+          '이 레슨에서는 정확도의 함정을 피하는 정밀도·재현율·F1-score, 그리고 배포를 위한 경량화(양자화)를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '소방관 — 놓치지 않았는가(재현율), 잘못 외쳤는가(정밀도)',
+        p: [
+          '소방관이 "불이야!"라고 외치는 상황을 상상해 보세요. 진짜 불이 난 집을 하나도 놓치지 않았는지가 재현율이고, "불이다"라고 외친 집 중 정말 불이었던 비율이 정밀도입니다.',
+          '모든 집에 "불이다"라고 외치면 놓치는 집은 0이라 재현율은 100%지만, 정밀도는 끔찍하게 낮습니다. 반대로 확실할 때만 외치면 정밀도는 높지만 진짜 불을 놓칩니다.',
+          '그래서 문제에 따라 무엇을 더 중시할지 정합니다. 암 진단처럼 놓치면 큰일 나는 경우는 재현율, 스팸 필터처럼 잘못 걸러내면 불편한 경우는 정밀도를 더 봅니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '혼동행렬(TP·FP·FN)에서 지표가 나온다',
+        p: [
+          '양성/음성 예측과 실제를 표로 정리하면 네 칸이 나옵니다. TP(양성을 양성으로 맞힘), FP(음성을 양성이라 잘못), FN(양성을 음성이라 놓침), TN(음성을 음성으로 맞힘)입니다.',
+          '정밀도 = TP / (TP + FP). "양성이라고 한 것 중 진짜 양성의 비율"입니다. 재현율 = TP / (TP + FN). "실제 양성 중 찾아낸 비율"입니다. 둘은 서로 당기는 관계라, 한쪽을 올리면 다른 쪽이 내려가는 트레이드오프가 있습니다.',
+          'F1-score는 정밀도와 재현율의 조화평균으로, 둘을 한 숫자로 요약합니다. 그리고 배포할 때는 정확도뿐 아니라 추론 지연(Latency)과 모델 크기도 봅니다. 양자화(Quantization)는 가중치를 FP16에서 INT8·INT4처럼 낮은 정밀도로 바꿔 용량과 속도를 개선합니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '"불량 100개 중 80개를 잡았지만 40개를 잘못 지목했다"',
+        p: '숫자를 직접 대입해 정밀도와 재현율을 계산해 봅시다.',
+        code: `불량 100개 중 80개 검출
+  TP = 80, FN = 20
+'불량'이라 한 120개 중 진짜 80개
+  FP = 40
+
+정밀도 = 80 / 120 = 67%
+재현율 = 80 / 100 = 80%`,
+        breakdown: [
+          ['TP = 80', '진짜 불량을 불량이라고 맞힌 개수입니다.'],
+          ['FN = 20', '불량인데 정상이라고 놓친 개수입니다.'],
+          ['FP = 40', '정상인데 불량이라고 잘못 지목한 개수입니다.'],
+          ['정밀도', '불량이라고 한 120개 중 진짜 불량 80개의 비율 = 67%.'],
+          ['재현율', '실제 불량 100개 중 잡아낸 80개의 비율 = 80%.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '정확도만 보기 · 정밀도와 재현율을 둘 다 올리려 하기',
+        p: '불균형 데이터에서는 정확도가 착각을 부립니다. 그리고 어떤 실수가 더 치명적인지부터 정해야 지표를 고를 수 있습니다.',
+        mistakes: [
+          [
+            '정확도(Accuracy)만 보고 배포',
+            '불균형 데이터에서는 정확도가 높아도 쓸모없을 수 있습니다. 정밀도·재현율·F1을 함께 봅니다.'
+          ],
+          [
+            '정밀도와 재현율을 둘 다 올리려 함',
+            '둘은 당기는 관계(트레이드오프)입니다. 어떤 실수가 더 치명적인지로 기준을 정합니다.'
+          ],
+          ['양자화 후 성능 확인을 안 함', '양자화는 용량·속도 이득 대신 정확도가 조금 떨어질 수 있어 평가가 필요합니다.']
+        ],
         compare: [
-          ['정밀도 vs 재현율', '정밀도 = 참으로 예측한 것 중 진짜 참 비율. 재현율 = 실제 참인 것 중 찾아낸 비율.']
+          ['정밀도 vs 재현율', '정밀도는 양성으로 예측한 것 중 진짜 양성 비율, 재현율은 실제 양성 중 찾아낸 비율입니다.'],
+          [
+            '정확도 vs F1-score',
+            '정확도는 전체 중 맞힌 비율(불균형에 속기 쉬움), F1은 정밀도·재현율의 조화평균입니다.'
+          ]
         ]
       }
     ],
@@ -1499,67 +4110,667 @@ window.WEB_AI_LESSONS = [
   }
 ];
 
+</script>
+<script>
 // 게임 기획 (10레슨) + 게임개발 용어 (72개) + 헷갈림 VS (22쌍)
 window.DESIGN_AND_TERMS = {
   DESIGN_LESSONS: [
     {
       id: 'gd1', track: 'design', sub: '기획', level: '기초', badge: '기획 1',
       title: '게임의 정의: 목표 · 규칙 · 피드백', est: '5분',
-      concepts: [{ h: '놀이와 게임의 경계', p: '명확한 목표, 자발적 제약(규칙), 행동 결과를 즉시 알리는 피드백이 있어야 게임입니다.', compare: [['장난감 vs 게임', '장난감은 승패·목표가 자유롭고, 게임은 규칙 안에서 목표를 달성합니다.']] }],
+      concepts: [
+      {
+        kind: 'question',
+        h: '아이들이 노는 술래잡기는 "장난감"과 무엇이 다를까?',
+        p: [
+          '공은 장난감이지만, "골대에 넣으면 점수"라는 규칙이 붙는 순간 축구라는 게임이 됩니다. 그렇다면 무엇이 있어야 "놀이"가 "게임"이 되는 걸까요?',
+          '이 레슨에서는 게임을 게임답게 만드는 세 가지 — 목표, 규칙, 피드백 — 을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '축구 — 골대(목표), 오프사이드(규칙), 휘슬과 골 세리머니(피드백)',
+        p: [
+          '축구에는 골대에 공을 넣겠다는 목표가 있습니다. 손을 쓰지 못하고, 오프사이드가 있다는 규칙이 있죠. 공을 넣으면 심판의 휘슬과 득점판, 관중의 소리로 "해냈다"는 결과를 즉시 알려 줍니다.',
+          '이 셋 중 하나만 빠져도 이상해집니다. 목표가 없으면 왜 뛰는지 모르고, 규칙이 없으면 무엇을 해도 똑같아 선택에 의미가 없으며, 피드백이 없으면 잘하고 있는지 알 수 없습니다.',
+          '게임 기획의 출발점은 내 게임의 목표·규칙·피드백이 무엇인지 한 문장으로 말할 수 있는 것입니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '규칙(제약)이 있어야 선택이 의미를 갖는다',
+        p: [
+          '목표는 플레이어가 향하는 방향입니다. "성을 지켜라", "가장 빨리 골인하라"처럼 끝났을 때 무엇이 성공인지 알려 줍니다.',
+          '규칙은 할 수 있는 것과 없는 것의 경계입니다. 탄약 30발, 3번 맞으면 패배 — 제약이 있기 때문에 "언제 쏠까, 어떻게 피할까"라는 선택이 생기고, 그 선택의 결과에 긴장이 생깁니다.',
+          '피드백은 행동 직후 결과를 알려 주는 신호입니다. 명중음, 체력바 감소, 화면이 흔들림, 점수 표시. 즉각적일수록 플레이어는 빨리 배우고 다음 행동을 조절하며 몰입합니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '게임 3요소를 하나의 게임에 대입해 보기',
+        p: '간단한 디펜스 게임을 세 요소로 쪼개 봅시다.',
+        code: `목표: 성을 지켜라
+규칙: 탄약 30발, 3번 맞으면 패배
+피드백: 명중음 · 체력바 감소 · 화면 흔들림
+(판매 가격은 게임의 정의 요소가 아니다)`,
+        breakdown: [
+          ['목표', '플레이어가 향하는 방향이자 성공의 기준입니다.'],
+          ['규칙(제약)', '할 수 있는 것/없는 것의 경계. 선택에 의미를 만듭니다.'],
+          ['피드백', '행동의 결과를 즉시 알려 주는 시각·청각·진동 신호입니다.'],
+          ['판매 가격', '시장 요소일 뿐, 게임을 게임답게 만드는 요소가 아닙니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '규칙 없는 자유 놀이를 게임이라고 부르기 · 피드백을 결과 화면에만',
+        p: '게임의 정의를 흐리게 잡으면 "이 게임은 뭐가 재미있죠?"라는 질문에 답하지 못합니다.',
+        mistakes: [
+          ['규칙 없는 자유 놀이를 게임이라고 함', '목표·규칙·피드백이 갖춰져야 게임입니다. 자유 놀이는 장난감에 가깝습니다.'],
+          ['피드백을 결과 화면에만 넣음', '즉각적이어야 합니다. 행동과 결과 사이가 멀수록 배우기 어렵고 재미도 줄어듭니다.'],
+          ['규칙이 많을수록 좋은 게임', '규칙은 "의미 있는 선택"을 만드는 만큼만 필요합니다.']
+        ],
+        compare: [
+          ['장난감 vs 게임', '장난감은 목표·승패가 자유롭고, 게임은 규칙 안에서 목표를 달성합니다.'],
+          ['규칙 vs 벌칙', '규칙은 가능성을 좁혀 선택에 의미를 주는 장치, 벌칙은 규칙을 어겼을 때의 결과입니다.']
+        ]
+      }
+    ],
       questions: [{ id: 'gd1_q1', kind: 'mc', prompt: '장난감과 게임을 구분하는 핵심 요소가 아닌 것은?', options: ['명확한 목표', '규칙과 제약', '즉각적 피드백', '판매 가격'], answer: 3, explain: '목표·규칙·피드백이 게임을 정의합니다.' }]
     },
     {
       id: 'gd2', track: 'design', sub: '기획', level: '기초', badge: '기획 2',
       title: '코어 루프와 메타 루프', est: '5분',
-      concepts: [{ h: '단기 조작 재미 vs 장기 유지 동기', p: '코어 루프는 [도전→행동→보상] 단기 고리, 메타 루프는 여러 판에 걸친 영구 성장·수집 고리입니다.', compare: [['코어 루프 vs 메타 루프', '코어 = "지금 한 판이 재밌는가", 메타 = "내일 다시 켤 이유".']] }],
+      concepts: [
+      {
+        kind: 'question',
+        h: '왜 어떤 게임은 한 판만 하고 접는데, 어떤 게임은 밤새 하게 될까?',
+        p: [
+          '한 판의 재미만 있으면 금방 지치고, 보상만 늘어놓으면 숙제처럼 느껴집니다. 오래 붙드는 게임에는 두 겹의 고리가 있습니다.',
+          '이 레슨에서는 단기 조작 재미를 만드는 코어 루프와, 장기 유지 동기를 만드는 메타 루프를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '라면 한 그릇(코어)과 냉장고 채우기(메타)',
+        p: [
+          '라면을 끓여 먹는 과정을 떠올려 보세요. 물 끓이기(도전) → 면 넣고 끓이기(행동) → 먹기(보상). 몇 분 안에 완결되는 짧은 고리죠. 이게 코어 루프입니다.',
+          '그런데 라면만 계속 먹으면 지겨워집니다. 냉장고에 재료가 쌓이고, 요리 실력이 늘고, 새로운 레시피가 열리는 장기적인 변화가 있으면 "내일은 뭐 해 먹지?"라는 이유가 생깁니다. 이게 메타 루프입니다.',
+          '게임에서도 똑같습니다. 한 판의 전투가 재미있어야 하고(코어), 여러 판을 넘어 장비·랭크·해금이 쌓여야(메타) 오래 하게 됩니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '코어 루프는 "지금 한 판이 재밌는가", 메타 루프는 "내일 다시 켤 이유"',
+        p: [
+          '코어 루프는 도전 → 행동 → 보상 → (다음 도전)의 짧은 반복입니다. 30초에서 몇 분 안에 완결되고, 보상이 다음 도전을 조금 더 어렵게 만들거나 변화를 줍니다. 이 고리가 재미없으면 어떤 보상도 소용없습니다.',
+          '메타 루프는 여러 판을 넘어 남는 영구적 성장·수집·랭크입니다. 사망 후에도 해금이 남고, 시즌 장비가 쌓이고, 랭킹이 오르는 것들이 "지금 한 판이 끝나도 남는 이유"를 만듭니다.',
+          '좋은 게임은 두 고리가 서로를 먹여 살립니다. 코어에서 얻은 재미가 메타의 성장으로 이어지고, 메타의 성장이 다시 코어에 새로운 도전(강한 적, 새 무기)을 줍니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '대표 장르의 코어 루프와 메타 루프를 나눠 보기',
+        p: '두 장르를 예로 들어 각각의 고리를 적어 봅시다.',
+        code: `로그라이크
+  코어: 방 입장 → 전투 → 보상 선택
+  메타: 사망 후 영구 해금 · 장비
+
+리듬게임
+  코어: 곡 선택 → 연주 → 랭크
+  메타: 악보 해금 · 시즌 랭킹`,
+        breakdown: [
+          ['코어 루프', '한 판 안에서 몇 번이고 반복되는 짧은 고리입니다.'],
+          ['메타 루프', '여러 판을 넘어 누적되는 자산·성장·해금입니다.'],
+          ['해금', '다음 판을 기대하게 만드는 대표적 동기입니다.'],
+          ['랭킹', '다른 사람과 비교하며 오래 붙들게 하는 장기 동기입니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '코어가 재미없는데 보상만 늘리기 · 루프를 문서에 안 적기',
+        p: '보상은 재미를 대신하지 못합니다. 그리고 코어 루프를 말로 설명하지 못하면 시스템이 어긋나기 시작합니다.',
+        mistakes: [
+          ['코어 루프가 재미없는데 메타 보상만 늘림', '보상이 끝나면 이탈합니다. 조작 자체의 재미(코어)가 먼저입니다.'],
+          ['메타 루프 없이 코어만 있음', '한 판의 재미는 있어도 오래 붙드는 이유가 부족합니다.'],
+          ['코어 루프를 문서에 안 적음', '"방 입장→전투→보상"을 한 줄로 적지 못하면 시스템이 엉뚱하게 커집니다.']
+        ],
+        compare: [
+          ['코어 루프 vs 메타 루프', '코어는 지금 한 판의 재미(단기), 메타는 내일 다시 켤 이유(장기)입니다.'],
+          ['보상 vs 보상 선택', '보상은 주는 것, 보상 선택은 무엇을 받을지 고르게 해 선택의 묘미를 더합니다.']
+        ]
+      }
+    ],
       questions: [{ id: 'gd2_q1', kind: 'mc', prompt: '여러 판을 돌며 장비·랭크를 누적 성장시키는 장기 고리는?', options: ['메타 루프', '히트스톱', '그레이박싱', '컬링'], answer: 0, explain: '장기 리텐션은 메타 루프가 담당합니다.' }]
     },
     {
       id: 'gd3', track: 'design', sub: '기획', level: '초중급', badge: '기획 3',
       title: '타깃 · 핵심 경험 · USP', est: '5분',
-      concepts: [{ h: '한 문장 콘셉트 잡기', p: '누구를 위해(타깃), 어떤 감정을 주며(핵심 경험), 기존작과 무엇이 다른가(USP)를 명확히 해야 개발 방향이 흔들리지 않습니다.' }],
+      concepts: [
+      {
+        kind: 'question',
+        h: '"누구나 재밌는 게임"을 만들면 왜 흔들릴까?',
+        p: [
+          '모두에게 재밌으려고 하면 난이도, 그림체, 이야기, 속도감이 전부 중간값이 됩니다. 그리고 "이 게임은 어떤 경험을 주는 게임인가?"라는 질문에도 답하지 못하죠.',
+          '이 레슨에서는 타깃, 핵심 경험, USP를 정해 한 문장 콘셉트로 만드는 법을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '엘리베이터 피치 — 30초 안에 설명하지 못하면 흔들린다',
+        p: [
+          '엘리베이터에서 투자자나 친구를 만났을 때 30초 안에 "누구를 위한, 어떤 재미의 게임인지" 말해야 한다고 해 봅시다. "누구나 재밌어요"로는 30초를 못 채웁니다.',
+          '대신 "바쁜 직장인이 3분 안에 즐기는, 숨 막히는 속도감의 로그라이트 액션"처럼 말하면 듣는 사람 머릿속에 그림이 그려집니다. 누가(타깃), 어떤 감정(핵심 경험), 남과 다른 점(USP)이 한 문장에 들어 있죠.',
+          '이 한 문장은 나중에 수치·아트·UI를 고를 때마다 "이게 우리 콘셉트에 맞나?"를 판단하는 기준이 됩니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '타깃이 시간 제약을 만들고, 핵심 경험이 결정 기준이 된다',
+        p: [
+          '타깃은 "게임을 고를 사람과 그 상황"입니다. "바쁜 직장인, 3분 플레이"라고 정하면 한 판 길이, 세이브 방식, 조작 난이도가 저절로 좁혀집니다. 타깃은 취향이 아니라 설계 제약을 주는 도구입니다.',
+          '핵심 경험은 그 사람에게 남길 감정 한 가지입니다. "숨 막히는 속도감"이라고 정하면 화면 흔들림, 이펙트, 사운드는 그 감정을 강화하는 방향으로만 고릅니다. 여러 감정을 욕심내면 어느 것도 또렷하지 않습니다.',
+          'USP(Unique Selling Point)는 경쟁작 대신 이 게임을 고를 이유입니다. "재미있다"는 모든 게임의 기본이지 USP가 아닙니다. "짧은 회차 + 고유 시스템"처럼 남과 다른 점을 한 줄로 적을 수 있어야 합니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '한 문장 콘셉트를 세 조각으로 해부',
+        p: '한 문장 콘셉트를 쪼개면 타깃·핵심 경험·USP가 나옵니다.',
+        code: `"바쁜 직장인이 3분 안에 즐기는,
+ 숨 막히는 속도감의 로그라이트 액션"
+
+타깃:       바쁜 직장인 · 3분 플레이
+핵심 경험:  숨 막히는 속도감
+USP:        짧은 회차 + 고유 시스템`,
+        breakdown: [
+          ['타깃', '게임을 고를 사람과 그 사람의 상황(시간·기기·목적)입니다.'],
+          ['핵심 경험', '그 사람에게 남길 감정 한 가지입니다.'],
+          ['USP', '경쟁작 대신 이 게임을 고를 이유, 차별점입니다.'],
+          ['3분 플레이', '타깃의 시간 제약이 그대로 설계 제약(회차 길이)이 됩니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '타깃을 "모두"로 · USP가 "재미있다"',
+        p: '콘셉트가 뿌옇면 개발 중간에 방향이 흔들리고, 팀원마다 다른 게임을 상상하게 됩니다.',
+        mistakes: [
+          ['타깃을 "모두"로 둠', '모두를 위한 게임은 누구의 것도 아니게 됩니다. 구체적인 한 사람을 그립니다.'],
+          ['USP가 "재미있다"', '재미있다는 기본입니다. "다른 게임과 무엇이 다른가"를 봐야 USP입니다.'],
+          ['핵심 경험을 여러 개로', '한 가지 감정에 집중해야 결정이 일관됩니다.']
+        ],
+        compare: [
+          ['타깃 vs 핵심 유저', '타깃은 겨냥한 사람과 상황, 핵심 유저는 가장 많이·오래 즐길 사람입니다.'],
+          ['USP vs 기능', '기능은 "무엇이 있나", USP는 "그래서 남과 무엇이 다른가"입니다.']
+        ]
+      }
+    ],
       questions: [{ id: 'gd3_q1', kind: 'mc', prompt: '경쟁작 대비 고유한 차별점을 뜻하는 용어는?', options: ['USP', 'FPS', 'GC', 'API'], answer: 0, explain: 'USP(Unique Selling Point)는 핵심 차별 포인트입니다.' }]
     },
     {
       id: 'gd4', track: 'design', sub: '기획', level: '초중급', badge: '기획 4',
       title: '역기획서와 GDD 문서 작성법', est: '6분',
-      concepts: [{ h: '의도("왜?")와 예외 케이스까지', p: '역기획서는 타깃·시스템·설계 의도·개선안을 분석합니다. 팀 공유용 GDD에는 수치, 상태 흐름, 예외/경계 조건을 빠짐없이 적어야 합니다.' }],
+      concepts: [
+      {
+        kind: 'question',
+        h: '기획서를 받은 프로그래머가 "이거 무슨 뜻이죠?" 묻는 일을 줄이려면?',
+        p: [
+          '"타격감이 좋게 만들어 주세요"라고 적힌 기획서를 받으면 프로그래머는 무엇을 만들어야 할지 막막합니다. 반대로 이미 나온 게임을 뜯어보며 "왜 이렇게 만들었을까"를 적는 역기획서는 배우는 데 큰 힘이 됩니다.',
+          '이 레슨에서는 역기획서와 GDD(게임 기획 문서)에 무엇을 적어야 하는지 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '요리 레시피 — "적당히"가 아니라 숫자와 순서로',
+        p: [
+          '레시피에 "물을 적당히 넣고 적당히 끓인다"라고만 적혀 있으면 사람마다 전혀 다른 음식이 나옵니다. "물 200ml, 중불 5분, 눌러서 안 뭉개지면 완성"이라고 적어야 누가 만들어도 같습니다.',
+          'GDD는 이 레시피입니다. 수치(마나 30, 쿨타임 4초), 상태 흐름(마나 부족하면 버튼 비활성), 예외(쿨타임 중 다시 누르면 무시), 경계(딱 0일 때)를 빠짐없이 적습니다.',
+          '역기획서는 다른 요리집 메뉴를 먹어 보고 "이 국물에 무슨 재료가, 왜 들어갔을까"를 분석해 적는 노트입니다. 의도(왜)와 시스템, 그리고 내가 개선할 점까지 적습니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '의도("왜?")와 예외·경계 조건이 재작업을 줄인다',
+        p: [
+          '구현자는 "왜"를 몰라도 수치대로 만들 수는 있습니다. 하지만 의도를 알아야 예상 못 한 상황에서 올바르게 판단할 수 있습니다. 그래서 GDD에는 의도 한 줄과 명세로 적습니다.',
+          '버그는 대부분 "정상이 아닐 때" 생깁니다. 마나가 딱 0일 때, 쿨타임이 3.99초 남았을 때, 같은 버튼을 연속으로 눌렀을 때, 최대치를 넘겨 회복할 때. 이런 경계·예외 조건을 미리 적어 두면 프로그래머가 추측하지 않아도 됩니다.',
+          '역기획서는 "타깃 → 시스템 → 설계 의도 → 개선안" 순서로 적는 것이 일반적입니다. 남의 게임을 해부해 보는 훈련은 내 게임의 문제를 알아보는 눈을 길러 줍니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: 'GDD의 한 항목을 써 보면',
+        p: '스킬 하나를 GDD 형식으로 적어 봅시다.',
+        code: `[스킬: 화염구]
+ · 마나 30, 쿨타임 4초, 사거리 8m
+ · 맞으면 2초간 화상(초당 5 피해)
+ · 예외: 마나가 부족하면 버튼 비활성
+ · 경계: 쿨타임 3.99초에 다시 누르면 무시`,
+        breakdown: [
+          ['수치', '"조금 세게" 대신 숫자로 적습니다. 밸런스 조정도 쉬워집니다.'],
+          ['상태 흐름', '언제 켜지고 언제 꺼지는지, 어떤 순서로 굴러가는지를 적습니다.'],
+          ['예외', '정상이 아닐 때의 처리(마나 부족 → 버튼 비활성)를 적습니다.'],
+          ['경계 조건', '딱 그 순간(3.99초)에 입력이 들어오면 어떻게 할지 적습니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '"타격감 좋게" 같은 감상만 적기 · 성공 케이스만 적기',
+        p: '문서를 읽는 사람은 "나"가 아니라 구현하는 동료입니다. 그 사람이 추측해야 할 부분을 남기지 않는 것이 좋은 문서입니다.',
+        mistakes: [
+          ['"타격감이 좋게"처럼 감상만 적음', '구현자는 못 만듭니다. 수치·연출·타이밍으로 번역해야 합니다.'],
+          [
+            '성공 케이스만 적음',
+            '실패·취소·중복 입력·최대값 같은 예외가 버그와 재작업을 만듭니다. 예외 항목을 반드시 넣습니다.'
+          ],
+          ['역기획서에 게임 소개만 적음', '핵심은 "왜 이렇게 설계했는지"와 "내가 개선할 점"입니다.']
+        ],
+        compare: [
+          [
+            '역기획서 vs GDD',
+            '역기획서는 남의 게임을 분석해 배우는 문서, GDD는 내 게임을 구현하기 위한 설계 문서입니다.'
+          ],
+          ['기획 의도 vs 구현 명세', '의도는 "왜", 명세는 "어떻게·얼마나"입니다. 둘 다 있어야 오해가 줄어듭니다.']
+        ]
+      }
+    ],
       questions: [{ id: 'gd4_q1', kind: 'mc', prompt: 'GDD 문서에서 구현자의 오해를 줄이기 위해 꼭 들어가야 할 내용은?', options: ['구체적 수치와 예외 조건', '추상적 감상평만', '팀원 사진', '슬로건만'], answer: 0, explain: '경계값·예외 처리를 문서에 적어야 버그와 재작업을 줄입니다.' }]
     },
     {
       id: 'gd5', track: 'design', sub: '기획', level: '중급', badge: '기획 5',
       title: '전투 수치: DPS · TTK · 방어 공식', est: '6분',
-      concepts: [{ h: '감 대신 공식으로 템포 맞추기', p: 'DPS = 공격력 × 초당 공격횟수, TTK = 적 HP ÷ DPS. 방어력 공식은 단순 뺄셈(음수 위험)보다 비율 감소(데미지 × 100 / (100 + 방어력))가 안정적입니다.', code: `감소율 = 100 / (100 + 방어력)\n최종피해 = 공격력 * 감소율` }],
+      concepts: [
+      {
+        kind: 'question',
+        h: '"체감상 적당한데요" 대신 "3초 만에 죽게"라고 말하려면?',
+        p: [
+          '전투의 템포는 게임의 재미를 좌우합니다. 그런데 "적당히 센 느낌"으로는 프로그래머도, 기획자도 같은 그림을 그릴 수 없습니다.',
+          '이 레슨에서는 DPS, TTK, 방어 공식을 숫자로 계산해 템포를 맞추는 법을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '수도꼭지(DPS)로 욕조(HP)를 채우는 시간(TTK)',
+        p: [
+          '욕조에 물을 채운다고 해 봅시다. 수도꼭지에서 1초에 물이 얼마나 나오는지가 DPS이고, 욕조에 담긴 물의 양이 적의 HP입니다. 가득 채우는 데 걸리는 시간이 TTK입니다.',
+          '물이 세게 나올수록 시간이 짧아지죠. 즉 TTK = HP ÷ DPS. "적을 3초 만에 죽게 하고 싶다"면 HP와 DPS를 조정해 그 시간을 맞춥니다.',
+          '방어력은 수도꼭지에 붙은 여과기입니다. 뺄셈처럼 "물을 몇 리터 빼기"로 하면 물이 남지 않거나(피해 0) 오히려 음수가 될 수 있습니다. "기존 물줄기의 몇 %만 통과"시키는 비율 감소가 안전합니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'DPS = 공격력 × 공속 · TTK = HP ÷ DPS · 방어는 비율로',
+        p: [
+          'DPS(Damage Per Second)는 1초 동안 넣는 평균 피해입니다. 공격력 40짜리 무기를 1초에 1.5번 휘두르면 DPS는 60입니다. 공속을 빼먹으면 빠른 무기와 느린 무기의 차이를 못 맞춥니다.',
+          'TTK(Time To Kill)는 적을 쓰러뜨리는 데 걸리는 시간입니다. 적 HP 300을 DPS 60으로 패면 5초. 원하는 TTK를 먼저 정하고 HP나 DPS를 역산하면 템포를 정확하게 잡을 수 있습니다.',
+          '방어력은 "받는 피해 비율 = 100 / (100 + 방어력)"로 계산하는 비율 감소가 표준입니다. 방어력이 0이면 100%, 100이면 50%, 300이면 25%를 받습니다. 아무리 높아도 0이 되지는 않아 곡선이 매끄럽습니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '공격력 40, 초당 1.5회로 HP 300 적을 잡으면?',
+        p: 'DPS, TTK, 방어력 감소까지 숫자로 직접 계산해 봅시다.',
+        code: `DPS = 40 × 1.5 = 60
+TTK = 300 ÷ 60 = 5초
+
+방어력 100일 때:
+받는 피해 비율 = 100 / (100 + 100) = 0.5
+최종 피해 = 40 × 0.5 = 20`,
+        breakdown: [
+          ['40', '공격력입니다. 한 번 때릴 때의 피해입니다.'],
+          ['1.5', '초당 공격 횟수(공속)입니다.'],
+          ['DPS = 60', '1초에 넣는 평균 피해입니다.'],
+          ['TTK = 5초', '적 HP 300을 DPS 60으로 나눈 시간입니다.'],
+          ['100 / (100 + 방어)', '방어력이 높을수록 1에 가까워지지만 0이 되지는 않는 비율 곡선입니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '방어력을 뺄셈으로 · TTK에서 공속을 빼먹기',
+        p: '전투 수식은 "0이나 음수가 나오는 순간" 이상한 버그가 됩니다. 그리고 TTK를 말로만 정하고 표로 안 남기면 밸런싱이 안 됩니다.',
+        mistakes: [
+          ['피해 = 공격력 - 방어력', '방어가 공격보다 크면 0이나 음수(오히려 회복!)가 됩니다. 비율 감소가 안전합니다.'],
+          ['TTK를 공격력만으로 계산', '초당 공격 횟수를 빼먹으면 느린 무기와 빠른 무기의 차이를 못 맞춥니다.'],
+          ['수치를 표로 안 남김', '목표 TTK를 정했으면 DPS·HP·방어 표를 문서에 남겨야 나중에 조정할 수 있습니다.']
+        ],
+        compare: [
+          ['DPS vs TTK', 'DPS는 1초에 넣는 피해량, TTK는 적을 쓰러뜨리는 데 걸리는 시간입니다.'],
+          ['뺄셈 방어 vs 비율 방어', '뺄셈은 0 이하·급변 위험이 있고, 비율은 부드럽게 눌러 주며 음수가 될 수 없습니다.']
+        ]
+      }
+    ],
       questions: [{ id: 'gd5_q1', kind: 'mc', prompt: '공격력 40, 초당 1.5회 공격 무기로 HP 300 적을 잡는 TTK는?', options: ['3초', '4초', '5초', '6초'], answer: 2, explain: 'DPS = 60, TTK = 300 ÷ 60 = 5초입니다.' }]
     },
     {
       id: 'gd6', track: 'design', sub: '기획', level: '중급', badge: '기획 6',
       title: '확률 · 기댓값 · 천장(Pity) 시스템', est: '6분',
-      concepts: [{ h: '운이 나쁜 유저의 이탈 막기', p: '독립 시행 확률만 두면 최악의 불운 유저가 생깁니다. 기댓값을 먼저 계산한 뒤 일정 횟수 실패 시 확정 보상을 주는 천장(Pity)으로 최악의 경험을 잘라냅니다.' }],
+      concepts: [
+      {
+        kind: 'question',
+        h: '성공 확률 20%를 "20번 중 1번"이라고 말하면 왜 틀린 말일까?',
+        p: [
+          '뽑기에서 "성공 확률 20%"라고 적혀 있으면 "그럼 다섯 번이면 나오겠네"라고 생각하기 쉽습니다. 그런데 20번을 시도해도 한 번도 못 나올 사람이 실제로 있습니다.',
+          '이 레슨에서는 확률의 진짜 의미(기댓값), 그리고 최악의 불운을 잘라 내는 천장(Pity) 시스템을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '동전 2번 던져 앞면이 "꼭" 한 번 나온다고 말할 수 없다',
+        p: [
+          '동전을 2번 던져 앞면이 딱 한 번 나올 확률은 절반이고, 두 번 다 뒷면이 나올 수도 있습니다. "50%니까 두 번 중 한 번은 반드시"라는 말은 틀립니다.',
+          '많이 던질수록 평균은 50%에 가까워지지만, 짧은 시도에서는 결과가 들쭉날쭉합니다. 확률 20%도 마찬가지로, 시도할 때마다 독립적으로 20%일 뿐입니다.',
+          '그래서 어떤 유저는 3번에 나오고, 어떤 유저는 40번을 써도 못 나옵니다. 후자의 유저가 이탈하지 않도록 "일정 횟수 실패하면 확정 지급"하는 안전장치가 천장입니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '독립 시행 · 기댓값 = Σ(확률 × 값) · 천장으로 최악을 자른다',
+        p: [
+          '독립 시행은 매번 같은 확률이고 이전 결과가 다음에 영향을 주지 않는 것입니다. "5번 실패했으니 이제 나올 때"는 없습니다(기본 규칙에서는).',
+          '기댓값은 "평균적으로 기대할 수 있는 결과"입니다. 성공 확률 20%, 성공 보상 100, 실패 보상 0이면 1회 기댓값 = 0.2 × 100 + 0.8 × 0 = 20입니다. 시도 횟수의 기댓값은 1 ÷ 0.2 = 5회.',
+          '그런데 20번 시도해도 한 번도 성공 못 할 확률은 0.8^20 ≈ 1.15%입니다. 1000명 중 11명꼴이죠. 이 소수의 불운한 유저가 크게 화가 나서 이탈합니다. 천장(Pity)은 N회 실패 시 확정 지급으로 이 최악의 경험을 잘라 냅니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '기댓값과 "남는 경우의 수"를 숫자로 보기',
+        p: '확률 20%의 뽑기를 예시로 기댓값과 불운의 크기를 계산해 봅시다.',
+        code: `성공 20%, 보상 100 / 실패 0
+1회 기댓값 = 0.2 × 100 + 0.8 × 0 = 20
+
+20번 시도해도 한 번도 성공 못 할 확률
+= 0.8^20 ≈ 1.15%  → 1000명 중 약 11명`,
+        breakdown: [
+          ['확률 20%', '매 시도 성공 가능성이 20%이고, 매번 독립입니다.'],
+          ['기댓값 20', '여러 번 했을 때 평균적으로 기대할 수 있는 결과입니다.'],
+          ['0.8^20', '실패 확률 0.8을 20번 곱한 값. 한 번도 못 성공할 확률입니다.'],
+          ['천장(Pity)', '일정 횟수 실패 시 확정 지급으로 최악의 경험을 잘라 내는 장치입니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '"20%니까 5번이면 나온다" · 실패할수록 확률이 오른다?',
+        p: '확률과 기댓값을 섞으면 유저 기대와 실제가 어긋나 분쟁이 생깁니다. 독립 시행과 천장을 구분해 설명할 수 있어야 합니다.',
+        mistakes: [
+          ['"확률 20% → 5번이면 뽑힌다"', '평균이 5회일 뿐, 5번에 반드시 성공하지는 않습니다. 독립 시행입니다.'],
+          [
+            '실패할수록 확률이 오른다고 설명',
+            '그건 확률 보정(천장)을 넣었을 때만 맞습니다. 기본 독립 시행은 매번 20%입니다.'
+          ],
+          ['천장을 재화 소비 장치로만 봄', '천장은 최악의 경험을 막아 이탈을 줄이는 안전장치이기도 합니다.']
+        ],
+        compare: [
+          ['기댓값 vs 확률', '확률은 한 번의 가능성, 기댓값은 여러 번 시도했을 때의 평균 결과입니다.'],
+          [
+            '독립 시행 vs 천장(Pity)',
+            '독립 시행은 매번 같은 확률, 천장은 실패가 누적되면 확정 지급을 주는 안전장치입니다.'
+          ]
+        ]
+      }
+    ],
       questions: [{ id: 'gd6_q1', kind: 'mc', prompt: '성공 확률 20%에서 성공 보상 100, 실패 보상 0일 때 1회 시도의 기댓값은?', options: ['10', '20', '50', '100'], answer: 1, explain: '0.2 × 100 + 0.8 × 0 = 20입니다.' }]
     },
     {
       id: 'gd7', track: 'design', sub: '기획', level: '중급', badge: '기획 7',
       title: '레벨 디자인 · 어포던스 · 동선', est: '6분',
-      concepts: [{ h: '그레이박싱과 시선 유도', p: '회색 도형으로 동선·시야각을 먼저 테스트하고, 조명·색 대비·보상 배치(어포던스)로 글 없이도 목표를 찾게 만듭니다.' }],
+      concepts: [
+      {
+        kind: 'question',
+        h: '설명 없이 플레이어가 "저기로 가야겠다"고 느끼게 하려면?',
+        p: [
+          '좋은 레벨은 안내문을 읽지 않아도 플레이어가 저절로 길을 찾습니다. 그런데 그 "저절로"는 우연이 아니라 설계입니다.',
+          '이 레슨에서는 그레이박싱, 어포던스, 동선 — 레벨이 말 없이 의도를 전달하는 방법을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '마트 진열 — 동선은 이어지고, 인기 상품은 눈높이에',
+        p: [
+          '마트에 들어가면 아무도 설명하지 않아도 동선이 이어집니다. 입구에서 시작해 과일, 채소, 고기 순서로 지나가고, 인기 상품은 눈높이에 놓여 있습니다.',
+          '게임 레벨도 같습니다. 밝은 곳, 큰 물체, 움직이는 것, 보상이 있는 곳으로 사람의 시선과 발이 먼저 향합니다. 그 성질을 이용해"저쪽에 뭔가 있다"는 신호를 놓는 것이 어포던스입니다.',
+          '그리고 먼저 회색 도형으로 복도와 방을 만들어 동선을 걸어 보는 게 그레이박싱입니다. 예쁜 아트를 입히기 전에 "어디서 헤매는지"를 싸게 확인하는 거죠.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '그레이박싱은 수정 비용을 줄이고, 어포던스는 몸으로 알게 한다',
+        p: [
+          '아트가 다 들어간 뒤에 동선이 잘못된 걸 알면 고치는 비용이 큽니다. 회색 도형(박스)만으로 먼저 걸어 보고 시야·높이·전투 리듬이 맞는지 확인하면, 수정은 박스를 옮기는 일로 끝납니다.',
+          '어포던스(Affordance)는 "설명 없이 단서만으로 행동을 유도하는 설계"입니다. 빛나는 상자, 손잡이가 달린 문, 높은 곳에서 보이는 탑처럼 보는 것만으로 "가고 싶다, 열고 싶다"는 행동을 떠올리게 합니다.',
+          '동선은 시선과 발의 흐름입니다. 목표가 보이는 곳에 보상이나 다음 길을 두고, 막힌 길은 시각적으로도 막혀 보이게 합니다. 보이지 않는 벽은 답답함을 만듭니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '같은 복도, 두 가지 배치',
+        p: '배치만 바꿨는데 플레이어 행동이 어떻게 달라지는지 비교해 봅시다.',
+        code: `A) 어두운 복도 + 문 3개 (같은 밝기)
+   → 어디로 갈지 모른다 (서성임)
+
+B) 어두운 복도 + 멀리서 빛나는 상자
+   → 90%의 플레이어가 상자 쪽으로 간다`,
+        breakdown: [
+          ['A의 문제', '정보가 없어도 선택은 생깁니다. 하지만 그건 선택이 아니라 헤매기입니다.'],
+          ['빛나는 상자', '밝은 대비와 보상이 "가고 싶다"는 신호를 만듭니다(어포던스).'],
+          ['서성임', '플레이어가 길을 몰라 왔다 갔다 하는 것은 동선 설계 실패의 신호입니다.'],
+          ['배치', '레벨의 의도는 글자가 아니라 배치로 말합니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '아트부터 완성하고 동선 보기 · 보이지 않는 벽',
+        p: '레벨은 "만든 사람은 항상 길을 아는" 함정이 있습니다. 처음 보는 사람의 눈으로 확인해야 합니다.',
+        mistakes: [
+          ['아트를 다 입힌 뒤에 동선을 확인', '수정 비용이 큽니다. 그레이박스로 먼저 검증합니다.'],
+          ['보이지 않는 벽으로 길 막기', '왜 못 가는지 보이지 않으면 답답합니다. 시각적 단서로 막습니다.'],
+          ['플레이어 테스트를 안 함', '만든 사람은 길을 압니다. 처음 보는 사람 3명만 지켜봐도 헤매는 곳이 보입니다.']
+        ],
+        compare: [
+          ['어포던스 vs 표지판', '표지판은 글자로 설명하고, 어포던스는 형태·빛·배치로 말 없이 유도합니다.'],
+          ['그레이박싱 vs 완성 아트', '그레이박싱은 동선 검증용 도형, 완성 아트는 마지막에 입히는 옷입니다.']
+        ]
+      }
+    ],
       questions: [{ id: 'gd7_q1', kind: 'mc', prompt: '아트 투입 전 기본 도형으로 레벨·동선을 먼저 검증하는 단계는?', options: ['그레이박싱', '로컬라이제이션', '양자화', '배칭'], answer: 0, explain: '그레이박싱은 수정 비용을 극적으로 줄여 줍니다.' }]
     },
     {
       id: 'gd8', track: 'design', sub: '기획', level: '중급', badge: '기획 8',
       title: '게임 경제(소스/싱크)와 인플레 제어', est: '6분',
-      concepts: [{ h: '유입과 유출의 균형', p: '소스(Faucet/Source)는 골드·재화가 들어오는 곳, 싱크(Sink)는 사라지는 곳입니다. 소스가 계속 크면 인플레이션이 발생합니다.' }],
+      concepts: [
+      {
+        kind: 'question',
+        h: '시간이 지날수록 골드가 넘쳐서 물가가 무너지면?',
+        p: [
+          '게임을 오래 한 유저는 골드가 수만 개 쌓이는데, 새로 시작한 유저는 100골드가 아깝습니다. 시장에 재화가 넘치면 물건의 가치가 뚝 떨어지고, 경제는 무너집니다.',
+          '이 레슨에서는 재화가 들어오는 곳(소스)과 나가는 곳(싱크), 그리고 인플레이션을 다스리는 법을 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '목욕탕 — 수도꼭지(소스)와 배수구(싱크)',
+        p: [
+          '욕조에 물을 받는다고 해 봅시다. 수도꼭지에서 물이 들어오고(소스), 배수구로 빠져나갑니다(싱크). 들어오는 양이 빠지는 양보다 많으면 물이 넘쳐 바닥이 젖습니다.',
+          '게임 경제도 같습니다. 퀘스트 보상·몬스터 처치·상자 열기가 수도꼭지, 강화 비용·수리비·수수료가 배수구입니다. 수도꼭지가 계속 크면 재화가 넘쳐서 인플레이션이 옵니다.',
+          '인플레이션이 오면 "이 게임에서 돈은 별 의미 없구나"가 되고, 신규 유저는 기존 유저의 재산을 따라갈 수 없어 이탈합니다. 그래서 소스와 싱크를 숫자로 맞춰 두어야 합니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '소스 > 싱크가 누적되면 인플레이션, 싱크가 과하면 시장이 얼어붙는다',
+        p: [
+          '소스(Source/Faucet)는 재화가 들어오는 모든 곳입니다. 일일 퀘스트, 몬스터 처치, 로그인 보상, 상자. 싱크(Sink)는 재화가 영구히 사라지는 곳입니다. 장비 강화, 수리, 거래소 수수료, 상점 구매.',
+          '하루 기준 소스와 싱크의 차이를 적어 두면 추세가 보입니다. 하루 +200골드라면 한 달이면 6000골드가 더해집니다. 이 추세를 보고 비용을 올리거나 보상을 줄입니다.',
+          '반대로 싱크가 너무 세면 유저가 너무 가난해져 강화를 못 하고 진행이 막힙니다. 경제 설계는 "소스와 싱크의 균형" 그리고 "신규 유저가 따라올 수 있는 속도"를 함께 보는 일입니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '1일 수입·지출을 숫자로 맞춰 보기',
+        p: '하루 기준 소스와 싱크를 표처럼 적어 차이를 확인해 봅시다.',
+        code: `1일 소스: 퀘스트 500 + 처치 300 + 상자 200 = 1000G
+1일 싱크: 강화 400 + 수리 300 + 수수료 100 =  800G
+→ 하루 +200G씩 쌓임 (인플레이션)
+
+해결: 강화 비용을 400 → 600으로 올림 → 균형`,
+        breakdown: [
+          ['1일 소스 1000G', '하루에 유입되는 재화의 합계입니다.'],
+          ['1일 싱크 800G', '하루에 빠지는 재화의 합계입니다.'],
+          ['+200G', '하루 차이. 한 달이면 6000G가 더해집니다.'],
+          ['싱크 조정', '강화 비용을 올리거나 보상을 줄여 소스와 싱크를 맞춥니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '소스만 늘리고 · 싱크를 너무 세게',
+        p: '경제는 숫자로 적어야 보입니다. "많이 준다"로는 조정이 안 됩니다.',
+        mistakes: [
+          ['소스만 늘리고 싱크를 안 늘림', '초반 쾌감은 좋지만 후반에 재화 가치가 0이 됩니다.'],
+          ['싱크를 너무 세게', '이번엔 유저가 너무 가난해져 강화를 못 하고 이탈합니다.'],
+          ['소스·싱크를 숫자로 안 적음', '"많이"가 아니라 표로 적어야 차이가 보입니다.']
+        ],
+        compare: [
+          ['소스 vs 싱크', '소스는 재화 유입, 싱크는 재화 회수(소비)입니다. 둘의 균형이 경제의 핵심입니다.'],
+          [
+            '인플레이션 vs 디플레이션',
+            '인플레이션은 재화가 넘쳐 값어치가 떨어짐, 디플레이션은 재화가 모자라 시장이 얼어붙음입니다.'
+          ]
+        ]
+      }
+    ],
       questions: [{ id: 'gd8_q1', kind: 'mc', prompt: '재화 과잉 공급을 막기 위해 강화 비용·거래소 수수료 등을 두는 설계는?', options: ['싱크(Sink)', '소스(Source)', '어포던스', '히트스톱'], answer: 0, explain: '재화를 시장에서 영구 회수하는 소비처가 싱크입니다.' }]
     },
     {
       id: 'gd9', track: 'design', sub: '기획', level: '마스터', badge: '기획 9',
       title: 'BM(수익화)과 공정성 설계', est: '6분',
-      concepts: [{ h: '패키지 · F2P · 구독 · 시즌패스', p: 'BM은 장르·타깃과 맞아야 합니다. Pay-to-Win 거부감을 줄이기 위해 외형·편의성·시즌 패스 중심 설계가 보편화되어 있습니다.' }],
+      concepts: [
+      {
+        kind: 'question',
+        h: '무료 게임은 어떻게 돈을 벌고, 왜 "이기는 유료"는 싫어할까?',
+        p: [
+          '앱스토어의 대부분 게임은 무료로 받을 수 있습니다. 그런데 개발사는 돈을 벌어야 하죠. 어떻게 벌고, 무엇이 플레이어를 화나게 할까요?',
+          '이 레슨에서는 BM(수익 모델), 핵심 수익 지표(ARPU·ARPPU), 그리고 공정성 설계를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '놀이공원 — 입장 무료, 간식·패스트패스로 수익',
+        p: [
+          '놀이공원에 입장할 때는 돈을 안 내고 들어갑니다. 대신 간식, 기념품, 줄을 안 서는 패스트패스로 돈을 법니다. 무료 게임(F2P)도 비슷합니다.',
+          '패스트패스가 "기구를 타는 데 성공했는지"를 돈으로 정하도록 해 버리면 어떨까요? 그럼 돈을 안 쓴 사람은 이기는 재미가 사라집니다. 이게 Pay-to-Win이고, 플레이어가 싫어하는 구조입니다.',
+          '대신 외형(스킨), 편의 기능, 시즌 패스처럼 "재미는 누구나, 추가 즐거움은 과금"하는 설계가 보편화되어 있습니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: 'BM은 장르·타깃과 맞아야 하고, 경쟁의 의미를 지켜야 한다',
+        p: [
+          'BM은 패키지(한 번 사기), F2P(무료 + 아이템·시즌패스·구독), 구독(월정액) 등이 있습니다. 경쟁이 핵심인 게임에 과한 확률형 아이템을 붙이면 핵심 유저가 떠나고, 힐링 게임에 강한 경쟁 과금을 붙이면 어색해집니다.',
+          '수익 지표는 분모가 중요합니다. ARPU는 총 매출 ÷ 전체 유저, ARPPU는 총 매출 ÷ 결제 유저입니다. 전환율은 전체 유저 중 결제로 넘어간 비율로 보통 1~5%입니다. ARPU와 ARPPU를 섞으면 "결제 유저가 얼마나 쓰는지"를 잘못 읽게 됩니다.',
+          '가장 중요한 원칙은 공정성입니다. 돈을 쓰면 실력과 무관하게 유리해지면 경쟁 자체가 무의미해집니다. 경쟁 게임일수록 과금은 "보기·편하게"에 두고, 실력 차이는 실력으로 나게 해야 합니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '핵심 수익 지표를 숫자로 이해하기',
+        p: '같은 매출도 분모에 따라 전혀 다른 그림을 보여 줍니다.',
+        code: `ARPDAU = 총 매출 ÷ 활성 유저 수
+ARPPU  = 총 매출 ÷ 결제 유저 수
+전환율  = 결제 유저 ÷ 전체 유저 (보통 1~5%)
+
+예: 매출 100만 원, 유저 10000명, 결제 300명
+ARPU  = 100만 ÷ 10000 = 100원
+ARPPU = 100만 ÷ 300  ≈ 3333원`,
+        breakdown: [
+          ['ARPU', '전체 유저 1인당 평균 매출입니다. 분모가 전체 유저입니다.'],
+          ['ARPPU', '결제한 유저 1인당 평균 매출입니다. 분모가 결제 유저입니다.'],
+          ['전환율', '무료 유저 중 결제로 넘어가는 비율입니다. 보통 1~5% 정도입니다.'],
+          ['Pay-to-Win', '돈을 쓰면 실력과 무관하게 유리해지는 구조입니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '장르에 안 맞는 BM · ARPU와 ARPPU를 섞기',
+        p: '수익 설계는 장르와 타깃의 성격에 맞아야 하고, 지표는 분모를 확인해야 합니다.',
+        mistakes: [
+          ['장르에 안 맞는 BM', '하드코어 경쟁 게임에 과한 광고·확률형 아이템은 핵심 유저를 떠나게 합니다.'],
+          ['ARPU와 ARPPU를 섞음', 'ARPU는 전체 유저 기준, ARPPU는 결제 유저 기준입니다. 분모가 다릅니다.'],
+          ['확률형 아이템만으로 수익 설계', '규제·거부감이 큽니다. 과금 후회를 줄이는지, 비과금 유저도 재미있는지 점검합니다.']
+        ],
+        compare: [
+          ['ARPU vs ARPPU', 'ARPU는 전체 유저 평균 매출, ARPPU는 결제 유저 평균 매출입니다.'],
+          ['F2P vs 패키지', 'F2P는 무료로 시작해 계속 과금, 패키지는 한 번 가격을 받고 판매합니다.']
+        ]
+      }
+    ],
       questions: [{ id: 'gd9_q1', kind: 'mc', prompt: '전체 유저 기준 1인당 평균 매출과 결제 유저 기준 평균 매출을 순서대로 짝지은 것은?', options: ['ARPU / ARPPU', 'DAU / MAU', 'DPS / TTK', 'CPI / LTV'], answer: 0, explain: 'ARPU(전체 유저 평균), ARPPU(결제 유저 평균)입니다.' }]
     },
     {
       id: 'gd10', track: 'design', sub: '기획', level: '마스터', badge: '기획 10',
       title: '게임 필(Juice) · QA · 라이브 KPI', est: '7분',
-      concepts: [{ h: '손맛과 데이터 기반 개선', p: '히트스톱·화면 흔들림·사운드 레이어링으로 조작감을 올리고, 출시 후엔 D1/D7/D30 리텐션·퍼널 이탈률·LTV/CPI로 패치 우선순위를 정합니다.' }],
+      concepts: [
+      {
+        kind: 'question',
+        h: '같은 총인데 어떤 총은 "찰지게" 느껴지고 어떤 총은 "심심한" 이유는?',
+        p: [
+          '총의 공격력·연사 속도 같은 수치가 같아도, 어떤 게임의 총은 손맛이 좋고 어떤 총은 밋밋합니다. 그리고 게임을 출시한 뒤에는 어떤 숫자를 보며 패치를 정할까요?',
+          '이 레슨에서는 손맛을 만드는 게임 필(Juice), 체계적 점검(QA), 출시 후의 라이브 KPI를 배웁니다.'
+        ]
+      },
+      {
+        kind: 'analogy',
+        h: '요리의 간과 식감 — 맛(시스템)은 같아도 소리·온도·그릇이 경험을 바꾼다',
+        p: [
+          '같은 재료로 만든 요리라도 소리가 나는 철판에 담느냐, 차가운 접시에 담느냐에 따라 맛이 다르게 느껴집니다. 식감과 소리, 온도가 경험을 바꾸는 거죠.',
+          '게임의 필(Juice, Game Feel)도 같습니다. 타격 순간 아주 짧게 화면을 멈추는 히트스톱, 화면 흔들림, 파티클, 겹쳐 쌓는 사운드가 총의 "찰진" 느낌을 만듭니다.',
+          '그리고 식당이 손님 반응을 보고 메뉴를 고치듯, 게임은 출시 후 리텐션·퍼널·LTV 같은 KPI를 보며 다음 패치의 우선순위를 정합니다.'
+        ]
+      },
+      {
+        kind: 'why',
+        h: '필은 짧고 절제되게 · QA는 반복 체크리스트 · KPI는 질문을 만드는 도구',
+        p: [
+          '필의 대표 기법은 히트스톱(피격 순간 몇 프레임 정지), 카메라 셰이크, 파티클, 사운드 레이어링입니다. 핵심은 "짧고 절제"입니다. 모든 효과를 최대로 하면 시야를 가리고 피로해집니다.',
+          'QA(Quality Assurance)는 버그를 체계적으로 찾는 일입니다. 재현 절차 → 기대 결과 → 실제 결과를 적고, 업데이트·이벤트 직전처럼 결정적 시점마다 체크리스트로 반복합니다.',
+          '라이브 KPI는 D1/D7/D30 리텐션(가입 후 1일·7일·30일 뒤 다시 온 비율), 퍼널 이탈률(단계별로 몇 %가 떠나는지), LTV(유저 한 명이 평생 쓰는 돈), CPI(유저 한 명을 데려오는 비용)입니다. LTV가 CPI보다 커야 광고·마케팅이 수익이 됩니다.'
+        ]
+      },
+      {
+        kind: 'example',
+        h: '타격 한 번에 넣는 필 3가지',
+        p: '총 한 발이 적에게 맞는 순간에 무엇을 겹치는지 적어 봅시다.',
+        code: `1) 히트스톱: 피격 순간 0.06초 정지
+2) 카메라 셰이크: 0.1초, 세기 0.2
+3) 사운드: 타격음 + 잔향 + 피격자 음성`,
+        breakdown: [
+          ['히트스톱', '타격의 "멈칫"으로 무게감을 줍니다. 너무 길면 답답해집니다.'],
+          ['카메라 셰이크', '화면이 짧게 흔들려 충격을 몸으로 느끼게 합니다.'],
+          ['사운드 레이어링', '여러 소리를 겹쳐 풍성하게 만듭니다. 발사음·타격음·빗나간 소리.'],
+          ['절제', '필은 한두 가지에 집중하고 과하지 않게. 과하면 피로와 시야 방해가 됩니다.']
+        ]
+      },
+      {
+        kind: 'pitfall',
+        h: '모든 효과를 최대로 · D1이 낮은데 원인을 안 봄',
+        p: '필은 과하면 독이 되고, KPI는 숫자만 보면 답이 아니라 질문만 줍니다. 원인을 단계별로 좁혀야 합니다.',
+        mistakes: [
+          ['모든 효과를 최대로 넣음', '과하면 시야를 가리고 피로해집니다. 필은 짧고 절제가 핵심입니다.'],
+          [
+            'KPI 숫자만 보고 원인을 안 봄',
+            'D1이 낮으면 온보딩 퍼널과 코어 재미를 먼저 봅니다. 지표는 질문을 만드는 도구입니다.'
+          ],
+          ['QA를 출시 직전에 한 번', '업데이트·이벤트 직전처럼 결정적 시점마다 체크리스트로 반복해야 합니다.']
+        ],
+        compare: [
+          [
+            'D1 리텐션 vs DAU',
+            'D1 리텐션은 가입 다음 날 다시 온 비율(온보딩·첫 재미), DAU는 하루 방문자 수입니다.'
+          ],
+          [
+            'LTV vs CPI',
+            'LTV는 유저 한 명이 평생 쓰는 돈, CPI는 유저 한 명을 데려오는 비용입니다. LTV > CPI여야 수익이 납니다.'
+          ]
+        ]
+      }
+    ],
       questions: [{ id: 'gd10_q1', kind: 'mc', prompt: '신규 유저가 가입 다음 날 다시 접속하는 비율을 뜻하는 지표는?', options: ['D1 리텐션', 'GC 빈도', 'Draw Call', 'Latency'], answer: 0, explain: 'D1 리텐션은 초반 온보딩과 코어 재미를 보여 주는 핵심 KPI입니다.' }]
     }
   ],
@@ -1829,6 +5040,7 @@ function startLesson(lessonId) {
 
   state.session = {
     type: 'lesson', lesson, step: 'concept', qList, idx: 0,
+    conceptIdx: 0, sheetLast: 0, sheetIdx: null,
     answered: false, isCorrect: false, selected: null,
     codeVal: '', showHint: false, checkResults: null, unsure: false,
     retryIds: new Set(),
@@ -1844,6 +5056,7 @@ function startReview(track = null) {
   const qList = due.slice(0, 8).map(x => ({ ...getQuestionById(x.qid), isInjectedReview: true }));
   state.session = {
     type: 'review', lesson: null, step: 'quiz', qList, idx: 0,
+    conceptIdx: 0, sheetLast: 0, sheetIdx: null,
     answered: false, isCorrect: false, selected: null,
     codeVal: qList[0]?.starter || '', showHint: false, checkResults: null, unsure: false,
     retryIds: new Set(), stats: { correct: 0, wrong: 0, xp: 0, reviewCount: qList.length }
@@ -1857,6 +5070,7 @@ function startTermQuiz(cat = '전체') {
   const qList = [...pool].sort(() => Math.random() - 0.5).slice(0, 8).map(getTermQuestion);
   state.session = {
     type: 'termquiz', lesson: null, step: 'quiz', qList, idx: 0,
+    conceptIdx: 0, sheetLast: 0, sheetIdx: null,
     answered: false, isCorrect: false, selected: null,
     codeVal: '', showHint: false, checkResults: null, unsure: false,
     retryIds: new Set(), stats: { correct: 0, wrong: 0, xp: 0, reviewCount: 0 }
@@ -1878,10 +5092,12 @@ function render() {
   if (state.session) {
     nav.style.display = 'none';
     app.style.paddingBottom = 'calc(36px + env(safe-area-inset-bottom))';
+    document.body.style.overflow = state.session.sheetIdx != null ? 'hidden' : '';
     app.innerHTML = renderSession();
     bindSession();
     return;
   }
+  document.body.style.overflow = '';
 
   nav.style.display = 'flex';
   app.style.paddingBottom = 'calc(92px + env(safe-area-inset-bottom))';
@@ -1892,6 +5108,111 @@ function render() {
 }
 
 const LEVELS = ['기초', '초중급', '중급', '마스터'];
+
+// ===================== CONCEPT SLIDES =====================
+const STEP_META = {
+  question: { mark: '①', name: '질문', cls: 'blue' },
+  analogy:  { mark: '②', name: '비유', cls: 'purple' },
+  why:      { mark: '③', name: '원리', cls: 'green' },
+  code:     { mark: '④', name: '코드 해부', cls: 'amber' },
+  example:  { mark: '④', name: '예시 해부', cls: 'amber' },
+  pitfall:  { mark: '⑤', name: '흔한 실수', cls: 'red' },
+  recap:    { mark: '✦', name: '한눈에 정리', cls: '' }
+};
+
+function renderConceptCard(c) {
+  const meta = STEP_META[c.kind] || { mark: '', name: '개념', cls: '' };
+  const paras = Array.isArray(c.p) ? c.p : (c.p ? [c.p] : []);
+  return `
+    <div class="slide-body">
+      <span class="step-pill ${meta.cls}">${esc(meta.mark)} ${esc(meta.name)}</span>
+      <h2 class="slide-title">${esc(c.h)}</h2>
+      ${paras.map(t => `<p>${esc(t)}</p>`).join('')}
+      ${c.code ? `<pre class="code">${esc(c.code)}</pre>` : ''}
+      ${c.breakdown && c.breakdown.length ? `
+        <div class="breakdown">
+          <div class="breakdown-head">한 줄씩 해부하기</div>
+          ${c.breakdown.map(([tok, desc]) => `<div class="bd-row"><code class="bd-tok">${esc(tok)}</code><span class="bd-desc">${esc(desc)}</span></div>`).join('')}
+        </div>
+      ` : ''}
+      ${c.compare && c.compare.length ? `
+        <div class="compare-box">
+          <p class="compare-head">헷갈리는 개념 비교</p>
+          ${c.compare.map(([title, desc]) => `<div class="compare-item"><b>${esc(title)}</b><span>${esc(desc)}</span></div>`).join('')}
+        </div>
+      ` : ''}
+      ${c.mistakes && c.mistakes.length ? `
+        <div class="mistake-box">
+          <div class="mistake-head">흔한 실수 · 오답 노트</div>
+          <ul class="mistake-list">
+            ${c.mistakes.map(m => Array.isArray(m)
+              ? `<li><code class="mistake-bad">${esc(m[0])}</code><span>${esc(m[1])}</span></li>`
+              : `<li><span>${esc(m)}</span></li>`).join('')}
+          </ul>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderConceptStep(s) {
+  const l = s.lesson;
+  const cs = l.concepts || [];
+  const n = cs.length;
+  const idx = Math.max(0, Math.min(s.conceptIdx || 0, n - 1));
+  const isFirst = idx === 0, isLast = idx === n - 1;
+  return `
+    <div class="study-head">
+      <button class="icon-btn" id="btn-exit" aria-label="뒤로"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg></button>
+      <div class="study-prog">
+        <div class="study-prog-text"><span>${esc(l.level)} · ${esc(l.badge)}</span><span>개념 ${idx + 1} / ${n}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(((idx + 1) / n) * 100)}%"></div></div>
+      </div>
+    </div>
+    <div class="slide-dots" aria-hidden="true">${cs.map((_, i) => `<span class="${i === idx ? 'on' : (i < idx ? 'past' : '')}"></span>`).join('')}</div>
+    <article class="card slide-card" id="slide-card">
+      <span class="tag ${l.track === 'school' ? 'blue' : 'purple'}">${esc(l.badge)} · ${esc(l.level)} · ${esc(l.est)}</span>
+      <p class="slide-lesson-name">${esc(l.title)}</p>
+      ${renderConceptCard(cs[idx])}
+    </article>
+    ${s.stats.reviewCount > 0 && isLast ? `<div class="hint-box">이전 복습 문제 ${s.stats.reviewCount}개가 실습 중간에 자동으로 포함돼요.</div>` : ''}
+    <div class="slide-nav">
+      <button class="btn-sub" id="btn-concept-prev" ${isFirst ? 'disabled' : ''}>이전</button>
+      <button class="btn-main" id="btn-concept-next">${isLast ? `실습 시작하기 (${s.qList.length}문제)` : '다음'}</button>
+    </div>
+  `;
+}
+
+function renderConceptSheet(s) {
+  if (s.sheetIdx === null || s.sheetIdx === undefined) return '';
+  const l = s.lesson;
+  if (!l) return '';
+  const cs = l.concepts || [];
+  if (!cs.length) return '';
+  const n = cs.length;
+  const idx = Math.max(0, Math.min(s.sheetIdx, n - 1));
+  return `
+    <div class="sheet-backdrop" id="sheet-backdrop">
+      <section class="sheet" role="dialog" aria-modal="true" aria-label="개념 다시 보기">
+        <div class="sheet-head">
+          <div class="sheet-head-txt">
+            <p class="sheet-title">개념 다시 보기 · ${esc(l.badge)}</p>
+            <p class="sheet-sub">${esc(l.title)} · ${idx + 1} / ${n}</p>
+          </div>
+          <button class="sheet-close" id="btn-sheet-close" aria-label="개념 닫기">닫기</button>
+        </div>
+        <div class="bar-track" style="margin:0 16px 8px"><div class="bar-fill" style="width:${Math.round(((idx + 1) / n) * 100)}%"></div></div>
+        <div class="sheet-body" id="sheet-body">
+          <article class="card slide-card">${renderConceptCard(cs[idx])}</article>
+        </div>
+        <div class="sheet-foot">
+          <button class="btn-sub" id="btn-sheet-prev" ${idx === 0 ? 'disabled' : ''}>이전</button>
+          <button class="btn-main" id="btn-sheet-next">${idx === n - 1 ? '실습으로 돌아가기' : '다음'}</button>
+        </div>
+      </section>
+    </div>
+  `;
+}
 
 function renderRoadmap(lessons) {
   const nextId = (lessons.find(l => !isLessonDone(l.id)) || lessons[0])?.id;
@@ -2122,35 +5443,7 @@ function renderTerms() {
 function renderSession() {
   const s = state.session;
   if (s.step === 'concept') {
-    const l = s.lesson;
-    return `
-      <div class="study-head">
-        <button class="icon-btn" id="btn-exit" aria-label="뒤로"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg></button>
-        <div class="study-prog">
-          <div class="study-prog-text"><span>${esc(l.level)} · ${esc(l.badge)}</span><span>${s.qList.length}문제</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
-        </div>
-      </div>
-      <article class="card">
-        <span class="tag ${l.track === 'school' ? 'blue' : 'purple'}">${esc(l.badge)} · ${esc(l.level)} · ${esc(l.est)}</span>
-        <h1 class="concept-title">${esc(l.title)}</h1>
-        ${l.concepts.map(c => `
-          <section class="concept-block">
-            <h3>${esc(c.h)}</h3>
-            <p>${esc(c.p)}</p>
-            ${c.code ? `<pre class="code">${esc(c.code)}</pre>` : ''}
-            ${c.compare && c.compare.length ? `
-              <div class="compare-box">
-                <p class="compare-head">헷갈리는 개념 비교</p>
-                ${c.compare.map(([title, desc]) => `<div class="compare-item"><b>${esc(title)}</b><span>${esc(desc)}</span></div>`).join('')}
-              </div>
-            ` : ''}
-          </section>
-        `).join('')}
-        ${s.stats.reviewCount > 0 ? `<div class="hint-box">이전 복습 문제 ${s.stats.reviewCount}개가 세션 중간에 자동 포함됐어요.</div>` : ''}
-        <button class="btn-main" id="btn-begin-quiz">실습 시작하기 (${s.qList.length}문제)</button>
-      </article>
-    `;
+    return renderConceptStep(s);
   }
 
   if (s.step === 'quiz') {
@@ -2200,6 +5493,10 @@ function renderSession() {
         </div>
       </div>
 
+      ${s.type === 'lesson' && s.lesson && s.lesson.concepts && s.lesson.concepts.length ? `
+        <button class="btn-sub concept-peek" id="btn-review-concept"><svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-book"></use></svg>개념 다시 보기 · ${s.lesson.concepts.length}장</button>
+      ` : ''}
+
       <article class="card">
         <span class="q-kind ${q.isRetry ? 'retry' : (q.isInjectedReview ? 'review' : (isCode ? 'code' : ''))}">
           ${q.isRetry ? '방금 틀린 문제 다시!' : (q.isInjectedReview ? '중간 복습' : (isCode ? (isHTML ? 'HTML 직접 작성' : 'C# 직접 작성') : '개념 확인'))}
@@ -2222,6 +5519,7 @@ function renderSession() {
           <button class="btn-main" id="btn-next">${isLast ? '결과 보기' : '계속하기'}</button>
         `}
       </article>
+      ${s.type === 'lesson' ? renderConceptSheet(s) : ''}
     `;
   }
 
@@ -2289,13 +5587,67 @@ function updateHtmlPreview() {
   frame.srcdoc = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>body{font-family:Pretendard,system-ui,sans-serif;padding:10px;margin:0;color:#111;line-height:1.45;font-size:14px}h1{font-size:20px;margin:0 0 6px}p{margin:0 0 8px}button{padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#f4f4f5}</style></head><body>${state.session?.codeVal || ''}</body></html>`;
 }
 
+function beginQuiz(s) {
+  s.step = 'quiz'; s.codeVal = s.qList[0]?.starter || ''; s.showHint = false; s.checkResults = null; s.sheetIdx = null;
+  s.conceptIdx = 0; s.sheetLast = 0;
+  render(); window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function bindSwipe(el, onLeft, onRight) {
+  if (!el) return;
+  let sx = 0, sy = 0, tracking = false;
+  el.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+  }, { passive: true });
+  el.addEventListener('touchend', (e) => {
+    if (!tracking) return; tracking = false;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) < 64 || Math.abs(dy) > 48) return;
+    if (dx < 0) onLeft(); else onRight();
+  }, { passive: true });
+}
+
 function bindSession() {
   const s = state.session;
   document.getElementById('btn-exit')?.addEventListener('click', () => { state.session = null; render(); });
-  document.getElementById('btn-begin-quiz')?.addEventListener('click', () => {
-    s.step = 'quiz'; s.codeVal = s.qList[0]?.starter || ''; s.showHint = false; s.checkResults = null;
-    render(); window.scrollTo({ top: 0, behavior: 'instant' });
+  document.getElementById('btn-begin-quiz')?.addEventListener('click', () => beginQuiz(s));
+
+  // Concept step slides
+  document.getElementById('btn-concept-prev')?.addEventListener('click', () => {
+    if ((s.conceptIdx || 0) > 0) { s.conceptIdx--; render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
   });
+  document.getElementById('btn-concept-next')?.addEventListener('click', () => {
+    const n = (s.lesson?.concepts || []).length || 1;
+    if ((s.conceptIdx || 0) < n - 1) { s.conceptIdx++; render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+    else beginQuiz(s);
+  });
+  bindSwipe(document.getElementById('slide-card'),
+    () => document.getElementById('btn-concept-next')?.click(),
+    () => document.getElementById('btn-concept-prev')?.click());
+
+  // Concept review sheet ("개념 다시 보기")
+  const scrollSheetTop = () => { const sb = document.getElementById('sheet-body'); if (sb) sb.scrollTop = 0; };
+  document.getElementById('btn-review-concept')?.addEventListener('click', () => {
+    const n = (s.lesson?.concepts || []).length || 1;
+    s.sheetIdx = Math.min(s.sheetLast || 0, n - 1);
+    render(); scrollSheetTop();
+  });
+  document.getElementById('btn-sheet-close')?.addEventListener('click', () => { s.sheetIdx = null; render(); });
+  document.getElementById('sheet-backdrop')?.addEventListener('click', (e) => { if (e.target.id === 'sheet-backdrop') { s.sheetIdx = null; render(); } });
+  document.getElementById('btn-sheet-prev')?.addEventListener('click', () => {
+    if ((s.sheetIdx || 0) > 0) { s.sheetIdx--; s.sheetLast = s.sheetIdx; render(); scrollSheetTop(); }
+  });
+  document.getElementById('btn-sheet-next')?.addEventListener('click', () => {
+    const n = (s.lesson?.concepts || []).length || 1;
+    if ((s.sheetIdx || 0) < n - 1) { s.sheetIdx++; s.sheetLast = s.sheetIdx; render(); scrollSheetTop(); }
+    else { s.sheetIdx = null; render(); }
+  });
+  bindSwipe(document.getElementById('sheet-body'),
+    () => document.getElementById('btn-sheet-next')?.click(),
+    () => document.getElementById('btn-sheet-prev')?.click());
+
   document.querySelectorAll('[data-opt]').forEach(el => el.addEventListener('click', () => { if (s.answered) return; s.selected = Number(el.dataset.opt); render(); }));
   const area = document.getElementById('code-input');
   if (area) { area.addEventListener('input', (e) => { s.codeVal = e.target.value; updateHtmlPreview(); }); updateHtmlPreview(); }
